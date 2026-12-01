@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopVanta — Shop Smart. Live Better.</title>
+  <meta name="description" content="ShopVanta multi-category e-commerce platform for Men's & Women's Fashion, Electronics, Beauty, Home & Living, Footwear, Accessories, and Kids Collection." />
+  <link rel="icon" href="./public/images/shopvanta-icon.png" type="image/png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "ShopVanta",
+    "description": "Shop Smart. Live Better. Multi-category shopping platform.",
+    "telephone": "+91-7202011313",
+    "email": "rajkalola082@gmail.com",
+    "hasMap": "https://share.google/HxGW1BwMgitnkKbUF",
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61596894008911",
+      "https://www.instagram.com/shopvanta_ec",
+      "https://wa.me/917202011313",
+      "https://share.google/HxGW1BwMgitnkKbUF"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Khorasa Gir, Ta. Madiya Hatina",
+      "addressLocality": "Junagadh",
+      "addressRegion": "Gujarat",
+      "postalCode": "362255",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --black: #0a0a0a;
+      --charcoal: #171717;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --orange-soft: #fff7ed;
+      --border: #e5e5e5;
+      --muted: #6b7280;
+      --emerald: #047857;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--black);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top bar */
+    .top-bar {
+      background: var(--black);
+      color: #e5e5e5;
+      font-size: 12px;
+      padding: 7px 0;
+    }
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-bar strong { color: var(--orange); }
+    .top-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .top-social a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #e5e5e5;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .top-social a:hover { color: var(--orange); }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 74px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: -0.02em;
+    }
+    .logo span.accent { color: var(--orange); }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #3f3f46;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+    .nav a:hover { background: var(--orange-soft); color: var(--orange-dark); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-input {
+      width: 210px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-input:focus { border-color: var(--orange); background: #fff; }
+
+    .btn-cart {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--black);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-cart:hover { background: var(--orange-dark); }
+    .cart-badge {
+      background: var(--orange);
+      color: #fff;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .menu-toggle {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Social Icon Buttons */
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      border: 1px solid #3f3f46;
+      background: #171717;
+      color: #fff;
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .social-pill:hover {
+      border-color: var(--orange);
+      background: var(--orange-dark);
+      color: #fff;
+    }
+    .social-pill.wa:hover {
+      border-color: #25d366;
+      background: #25d366;
+      color: #fff;
+    }
+    .social-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid #2e2e32;
+      background: #171717;
+      color: #e5e5e5;
+      transition: all 0.2s;
+    }
+    .social-circle:hover {
+      border-color: var(--orange);
+      background: var(--orange-dark);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .social-circle.wa:hover {
+      border-color: #25d366;
+      background: #25d366;
+    }
+    .share-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #27272a;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .share-pill:hover {
+      border-color: var(--orange);
+      color: var(--orange-dark);
+    }
+    .share-pill.wa:hover {
+      border-color: #25d366;
+      color: #16a34a;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--black);
+      color: #fff;
+      padding: 64px 0;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      color: #fb923c;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 18px 0;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p { color: #d4d4d8; font-size: 17px; max-width: 540px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #3f3f46;
+      background: #171717;
+      color: #fff;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline-light:hover { border-color: #fff; }
+    .hero-img {
+      width: 100%;
+      border-radius: 26px;
+      border: 1px solid #27272a;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Section helpers */
+    .section { padding: 64px 0; }
+    .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-dark { background: var(--black); color: #fff; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .section-head h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    /* Category & Product Cards */
+    .card {
+      background: #fff;
+      color: var(--black);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.16);
+      border-color: #d4d4d8;
+    }
+    .card-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #f5f5f5;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-media.cat-media { aspect-ratio: 11 / 9; }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+    .card:hover .card-media img { transform: scale(1.05); }
+    .badge-discount {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--orange-dark);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange-dark);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 4px;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    .card-title:hover { color: var(--orange-dark); }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price-now { font-size: 18px; font-weight: 900; }
+    .price-was { font-size: 12px; color: #9ca3af; text-decoration: line-through; margin-left: 6px; }
+    .btn-add {
+      background: var(--black);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-add:hover { background: var(--orange-dark); }
+
+    /* Filters bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #27272a;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip.active, .chip:hover {
+      background: var(--black);
+      color: #fff;
+      border-color: var(--black);
+    }
+    .filter-select {
+      margin-left: auto;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      background: var(--surface);
+    }
+
+    /* Special offer banner */
+    .offer-banner {
+      background: linear-gradient(95deg, #ea580c, #f97316);
+      border-radius: 26px;
+      padding: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    /* Contact & About cards */
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+    }
+    .field-group { margin-bottom: 14px; }
+    .field-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #52525b;
+      margin-bottom: 6px;
+    }
+    .field-group input, .field-group textarea, .field-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #d4d4d8;
+      font-size: 14px;
+      outline: none;
+    }
+    .field-group input:focus, .field-group textarea:focus { border-color: var(--orange); }
+
+    /* Drawer & Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .backdrop.open { display: flex; }
+    .backdrop.drawer-mode { justify-content: flex-end; padding: 0; }
+
+    .drawer {
+      background: #fff;
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+    }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 26px;
+      padding: 28px;
+      position: relative;
+    }
+    .close-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 6px;
+      gap: 10px;
+    }
+    .qty-box button {
+      background: none;
+      border: none;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      color: #a1a1aa;
+      padding: 56px 0 32px;
+      font-size: 14px;
+    }
+    footer h4 { color: #fff; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+    footer ul { list-style: none; display: grid; gap: 9px; }
+    footer a:hover { color: var(--orange); }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border-radius: 999px;
+      background: #25d366;
+      color: #fff;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 12px 26px rgba(22, 163, 74, 0.32);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .whatsapp-float:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+    }
+    @media (max-width: 520px) {
+      .whatsapp-float { padding: 13px; }
+      .whatsapp-float span { display: none; }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      right: 24px;
+      z-index: 80;
+      background: var(--black);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-left: 4px solid var(--orange);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav, .search-input { display: none; }
+      .nav.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        padding: 14px 20px;
+        align-items: flex-start;
+      }
+      .menu-toggle { display: inline-flex; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* Admin Dashboard Workspace */
+    body.admin-mode .top-bar,
+    body.admin-mode .header,
+    body.admin-mode main,
+    body.admin-mode footer,
+    body.admin-mode .whatsapp-float {
+      display: none !important;
+    }
+    .admin-workspace {
+      display: none;
+      min-height: 100vh;
+      background: #f5f5f7;
+    }
+    body.admin-mode .admin-workspace {
+      display: flex;
+    }
+    .admin-sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      background: var(--black);
+      color: #d4d4d8;
+      border-right: 1px solid #27272a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 16px;
+    }
+    .admin-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .admin-badge {
+      background: rgba(249, 115, 22, 0.18);
+      color: #fb923c;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .admin-nav {
+      display: grid;
+      gap: 4px;
+    }
+    .admin-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: #a1a1aa;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+    }
+    .admin-nav-btn:hover {
+      background: #171717;
+      color: #fff;
+    }
+    .admin-nav-btn.active {
+      background: var(--orange-dark);
+      color: #fff;
+      font-weight: 700;
+    }
+    .admin-nav-count {
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .admin-main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 32px 64px;
+      max-width: 1320px;
+    }
+    .admin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .admin-kpi {
+      border-radius: 20px;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+    .admin-kpi.dark {
+      background: var(--black);
+      color: #fff;
+      border-color: var(--black);
+    }
+    .admin-kpi.orange {
+      background: var(--orange-dark);
+      color: #fff;
+      border-color: var(--orange-dark);
+    }
+    .admin-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .admin-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    .admin-table th {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .admin-table td {
+      padding: 12px;
+      border-bottom: 1px solid #f1f1f2;
+      vertical-align: middle;
+    }
+    .admin-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+    .admin-pill.green { background: #dcfce7; color: #166534; }
+    .admin-pill.orange { background: #ffedd5; color: #c2410c; }
+    .admin-pill.red { background: #fee2e2; color: #b91c1c; }
+    .admin-pill.gray { background: #f4f4f5; color: #3f3f46; }
+    .admin-btn-sm {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--black);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .admin-btn-sm:hover { border-color: var(--orange); color: var(--orange-dark); }
+    .admin-btn-sm.danger:hover { border-color: #dc2626; color: #dc2626; }
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .admin-input, .admin-select, .admin-textarea {
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid #d4d4d8;
+      font-size: 13px;
+      background: #fff;
+      outline: none;
+    }
+    .admin-input:focus, .admin-select:focus, .admin-textarea:focus {
+      border-color: var(--orange);
+    }
+    @media (max-width: 960px) {
+      body.admin-mode .admin-workspace { flex-direction: column; }
+      .admin-sidebar { width: 100%; border-right: none; border-bottom: 1px solid #27272a; }
+      .admin-nav { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+      .admin-main { padding: 20px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>Free Express Shipping on orders above <strong>&#8377;999</strong> &middot; Easy 14-Day Returns</span>
+      <div class="top-social">
+        <a href="https://www.facebook.com/profile.php?id=61596894008911" target="_blank" rel="noopener noreferrer" aria-label="ShopVanta Facebook">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.7v3h2.6v8h3.2z"/></svg>
+          Facebook
+        </a>
+        <a href="https://www.instagram.com/shopvanta_ec" target="_blank" rel="noopener noreferrer" aria-label="ShopVanta Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a>
+        <a href="https://wa.me/917202011313?text=Hello%20ShopVanta!%20I%20have%20a%20question%20about%20your%20products." target="_blank" rel="noopener noreferrer" aria-label="ShopVanta WhatsApp">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.82 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.24-6.2-3.5-8.42zM12.06 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.61-.24-.37a9.9 9.9 0 0 1-1.52-5.27c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.48-4.46 9.92-9.95 9.92zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.1 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://share.google/HxGW1BwMgitnkKbUF" target="_blank" rel="noopener noreferrer" aria-label="ShopVanta Google Business Profile">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 12.23c0-.72-.06-1.41-.18-2.08H12v3.94h5.5a4.7 4.7 0 0 1-2.04 3.09v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.51z"/><path d="M12 22c2.76 0 5.07-.91 6.76-2.47l-3.3-2.56c-.91.61-2.08.98-3.46.98-2.66 0-4.91-1.8-5.71-4.21H2.88v2.64A10.22 10.22 0 0 0 12 22z"/><path d="M6.29 13.74A6.14 6.14 0 0 1 5.97 12c0-.61.11-1.19.32-1.74V7.62H2.88A10.22 10.22 0 0 0 1.8 12c0 1.65.4 3.21 1.08 4.38l3.41-2.64z"/><path d="M12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.06 2.99 14.75 2 12 2 8.01 2 4.55 4.29 2.88 7.62l3.41 2.64C7.09 7.85 9.34 6.05 12 6.05z"/></svg>
+          Google Profile
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="menu-toggle" type="button" onclick="toggleMobileNav()">Menu</button>
+        <a href="#home" class="logo" aria-label="ShopVanta Home">
+          <img src="./public/images/shopvanta-logo.png" alt="ShopVanta — Elevate Your Every Purchase" style="height:56px; width:auto; display:block;" />
+        </a>
+      </div>
+
+      <nav id="mainNav" class="nav" aria-label="Main Navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#blog">Blog</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <input id="globalSearch" class="search-input" type="search" placeholder="Search products..." oninput="handleSearch(this.value)" />
+        <button type="button" class="share-pill" onclick="openAccountModal()">Account</button>
+        <button type="button" class="share-pill" style="background:#0a0a0a; color:#fff; border-color:#0a0a0a;" onclick="openAdminPanel()">Admin Panel</button>
+        <button class="btn-cart" type="button" onclick="openCart()">
+          Cart <span id="cartCount" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Season Drop 2026 &middot; Up to 31% Off</span>
+          <h1>Shop Smart. <span>Live Better.</span></h1>
+          <p>
+            Discover curated Men&rsquo;s &amp; Women&rsquo;s Fashion, Electronics, Beauty, Home &amp; Living, Footwear, Accessories, and Kids Essentials in one sleek shopping destination.
+          </p>
+          <div class="hero-ctas">
+            <a href="#shop" class="btn-primary">Shop Collection &rarr;</a>
+            <a href="#categories" class="btn-outline-light">Explore 8 Categories</a>
+          </div>
+        </div>
+        <div>
+          <img class="hero-img" src="./public/images/hero-showcase.jpg" alt="ShopVanta curated headphones, smartwatch, and sneakers" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">8 Curated Departments</span>
+            <h2>Shop by Category</h2>
+          </div>
+        </div>
+        <div id="categoryGrid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- Featured & Catalog -->
+    <section id="shop" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Multi-Category Storefront</span>
+            <h2 id="catalogHeading">Explore All Products</h2>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div id="categoryChips" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+          <select id="sortSelect" class="filter-select" onchange="renderCatalog()">
+            <option value="featured">All &amp; Featured First</option>
+            <option value="featured-only">Featured Products Only</option>
+            <option value="trending">Trending Products</option>
+            <option value="bestseller">Best Sellers</option>
+            <option value="new">New Arrivals</option>
+            <option value="sale">Special Offers</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div id="productGrid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section id="offers" class="section section-dark">
+      <div class="container">
+        <div class="offer-banner">
+          <div>
+            <span class="pill" style="background:rgba(10,10,10,0.22); color:#fff; border-color:transparent;">Limited-Time Deals</span>
+            <h2 style="font-size:30px; font-weight:900; margin-top:8px;">Special Offers &amp; Best Sellers</h2>
+            <p style="color:#fff7ed; font-size:14px; margin-top:4px;">Flagship headphones, tailored linen, and skincare at member savings.</p>
+          </div>
+          <a href="#shop" onclick="document.getElementById('sortSelect').value='sale'; renderCatalog();" class="btn-outline-light" style="background:#0a0a0a;">View All Offers</a>
+        </div>
+        <div id="offersGrid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Trusted by Shoppers</span>
+            <h2>Customer Testimonials</h2>
+          </div>
+          <a href="https://share.google/HxGW1BwMgitnkKbUF" target="_blank" rel="noopener noreferrer" class="share-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color:#ea580c;"><path d="M21.8 12.23c0-.72-.06-1.41-.18-2.08H12v3.94h5.5a4.7 4.7 0 0 1-2.04 3.09v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.51z"/><path d="M12 22c2.76 0 5.07-.91 6.76-2.47l-3.3-2.56c-.91.61-2.08.98-3.46.98-2.66 0-4.91-1.8-5.71-4.21H2.88v2.64A10.22 10.22 0 0 0 12 22z"/><path d="M6.29 13.74A6.14 6.14 0 0 1 5.97 12c0-.61.11-1.19.32-1.74V7.62H2.88A10.22 10.22 0 0 0 1.8 12c0 1.65.4 3.21 1.08 4.38l3.41-2.64z"/><path d="M12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.06 2.99 14.75 2 12 2 8.01 2 4.55 4.29 2.88 7.62l3.41 2.64C7.09 7.85 9.34 6.05 12 6.05z"/></svg>
+            View &amp; Review on Google &rarr;
+          </a>
+        </div>
+        <div class="grid-3">
+          <div class="panel">
+            <p style="color:#f97316; font-weight:900;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <p style="margin-top:10px; font-size:14px; color:#3f3f46;">&ldquo;VantaSound ANC headphones rival double the price tag, delivery reached me in 36 hours, and checkout was effortless.&rdquo;</p>
+            <p style="margin-top:16px; font-size:13px; font-weight:800;">Ananya Deshmukh &middot; Mumbai</p>
+          </div>
+          <div class="panel">
+            <p style="color:#f97316; font-weight:900;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <p style="margin-top:10px; font-size:14px; color:#3f3f46;">&ldquo;AeroStride Cloud Runners have clean styling and responsive cushioning. ShopVanta is my go-to for essentials.&rdquo;</p>
+            <p style="margin-top:16px; font-size:13px; font-weight:800;">Karthik Subramanian &middot; Bengaluru</p>
+          </div>
+          <div class="panel">
+            <p style="color:#f97316; font-weight:900;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <p style="margin-top:10px; font-size:14px; color:#3f3f46;">&ldquo;The European flax linen dress feels super breathable and packaging was plastic-free. Customer care responded in minutes.&rdquo;</p>
+            <p style="margin-top:16px; font-size:13px; font-weight:800;">Neha Malhotra &middot; New Delhi</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ShopVanta Journal</span>
+            <h2>Buying Guides &amp; Editorial</h2>
+          </div>
+        </div>
+        <div id="blogGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="section">
+      <div class="container grid-2" style="align-items:center;">
+        <div>
+          <span class="eyebrow">About ShopVanta</span>
+          <h2 style="font-size:32px; font-weight:900; margin-bottom:14px;">Built to Replace Endless Scrolling with Confident Decisions</h2>
+          <p style="color:#52525b; margin-bottom:14px;">
+            Founded in Junagadh, Gujarat, ShopVanta brings together vetted fashion, electronics, clean skincare, homeware, footwear, and kids essentials under one roof—backed by honest pricing, real-time stock tracking, and 14-day hassle-free returns.
+          </p>
+          <p style="color:#52525b;">
+            <strong>Our Mission:</strong> Deliver reliable quality with transparent value. <strong>Our Vision:</strong> Make everyday shopping calmer, smarter, and more rewarding.
+          </p>
+        </div>
+        <div class="grid-2" style="gap:16px;">
+          <div class="panel" style="background:#0a0a0a; color:#fff;">
+            <p style="font-size:32px; font-weight:900; color:#f97316;">99.2%</p>
+            <p style="font-size:13px; color:#d4d4d8;">On-time dispatch across 8 categories</p>
+          </div>
+          <div class="panel">
+            <p style="font-size:32px; font-weight:900;">4.8&#9733;</p>
+            <p style="font-size:13px; color:#52525b;">Verified customer rating</p>
+          </div>
+          <div class="panel">
+            <p style="font-size:32px; font-weight:900;">14 Days</p>
+            <p style="font-size:13px; color:#52525b;">Easy return policy</p>
+          </div>
+          <div class="panel" style="background:#ea580c; color:#fff; border-color:#ea580c;">
+            <p style="font-size:32px; font-weight:900;">&#8377;999+</p>
+            <p style="font-size:13px; color:#fff7ed;">Free express delivery</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us & Newsletter -->
+    <section id="contact" class="section section-alt">
+      <div class="container grid-2">
+        <form class="panel" onsubmit="handleContactSubmit(event)">
+          <span class="eyebrow">Customer Support</span>
+          <h2 style="font-size:26px; font-weight:900; margin-bottom:18px;">Contact Us</h2>
+          <div class="field-group">
+            <label>Full Name *</label>
+            <input id="cName" type="text" required placeholder="Priya Nair" />
+          </div>
+          <div class="grid-2" style="gap:12px;">
+            <div class="field-group">
+              <label>Email *</label>
+              <input id="cEmail" type="email" required placeholder="priya@example.com" />
+            </div>
+            <div class="field-group">
+              <label>Phone *</label>
+              <input id="cPhone" type="tel" required placeholder="+91 9876543210" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Message *</label>
+            <textarea id="cMsg" rows="4" required minlength="10" placeholder="How can we help you today?"></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Message</button>
+          <p id="contactStatus" style="margin-top:12px; font-size:13px; font-weight:600;"></p>
+        </form>
+
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="panel" style="background:#0a0a0a; color:#fff;">
+            <h3 style="font-size:20px; font-weight:800; margin-bottom:12px;">ShopVanta Headquarters</h3>
+            <p style="font-size:14px; color:#d4d4d8; margin-bottom:8px;">Khorasa Gir, Ta. Madiya Hatina, Junagadh Gujarat, 362255</p>
+            <p style="font-size:14px; color:#d4d4d8; margin-bottom:8px;">Phone: <a href="tel:+917202011313" style="color:#fb923c;">+91 7202011313</a> &middot; Email: <a href="mailto:rajkalola082@gmail.com" style="color:#fb923c;">rajkalola082@gmail.com</a></p>
+            <p style="font-size:14px; color:#d4d4d8; margin-bottom:8px;">WhatsApp: <a href="https://wa.me/917202011313?text=Hello%20ShopVanta!%20I%20have%20a%20question%20about%20your%20products." target="_blank" rel="noopener noreferrer" style="color:#4ade80; font-weight:700;">+91 7202011313 (Chat Now)</a></p>
+            <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+              <a href="https://www.facebook.com/profile.php?id=61596894008911" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.7v3h2.6v8h3.2z"/></svg>
+                Facebook
+              </a>
+              <a href="https://www.instagram.com/shopvanta_ec" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                Instagram
+              </a>
+              <a href="https://wa.me/917202011313?text=Hello%20ShopVanta!%20I%20have%20a%20question%20about%20your%20products." target="_blank" rel="noopener noreferrer" class="social-pill wa">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.82 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.24-6.2-3.5-8.42zM12.06 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.61-.24-.37a9.9 9.9 0 0 1-1.52-5.27c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.48-4.46 9.92-9.95 9.92zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.1 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+                WhatsApp
+              </a>
+              <a href="https://share.google/HxGW1BwMgitnkKbUF" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 12.23c0-.72-.06-1.41-.18-2.08H12v3.94h5.5a4.7 4.7 0 0 1-2.04 3.09v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.51z"/><path d="M12 22c2.76 0 5.07-.91 6.76-2.47l-3.3-2.56c-.91.61-2.08.98-3.46.98-2.66 0-4.91-1.8-5.71-4.21H2.88v2.64A10.22 10.22 0 0 0 12 22z"/><path d="M6.29 13.74A6.14 6.14 0 0 1 5.97 12c0-.61.11-1.19.32-1.74V7.62H2.88A10.22 10.22 0 0 0 1.8 12c0 1.65.4 3.21 1.08 4.38l3.41-2.64z"/><path d="M12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.06 2.99 14.75 2 12 2 8.01 2 4.55 4.29 2.88 7.62l3.41 2.64C7.09 7.85 9.34 6.05 12 6.05z"/></svg>
+                Google Profile
+              </a>
+            </div>
+          </div>
+
+          <div class="panel" style="padding:0; overflow:hidden;">
+            <div style="height:230px;">
+              <iframe
+                title="ShopVanta Office Map"
+                src="https://www.google.com/maps?q=Khorasa%20Gir%2C%20Ta.%20Madiya%20Hatina%2C%20Junagadh%2C%20Gujarat%20362255&output=embed"
+                width="100%"
+                height="100%"
+                style="border:0;"
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding:12px 18px; border-top:1px solid var(--border); font-size:12px;">
+              <span style="font-weight:700; color:#3f3f46;">ShopVanta on Google Business Profile</span>
+              <a href="https://share.google/HxGW1BwMgitnkKbUF" target="_blank" rel="noopener noreferrer" style="color:var(--orange-dark); font-weight:800;">Open Listing &amp; Reviews &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="grid-4" style="gap:32px; margin-bottom:36px;">
+        <div>
+          <div style="display:inline-flex; background:#F4F5EF; border-radius:14px; padding:8px 12px; margin-bottom:14px;">
+            <img src="./public/images/shopvanta-logo.jpg" alt="ShopVanta — Elevate Your Every Purchase" style="height:60px; width:auto; display:block;" />
+          </div>
+          <p style="margin-bottom:10px;">Shop Smart. Live Better. Curated everyday fashion, tech, beauty, and home essentials.</p>
+          <p style="font-size:12px; color:#d4d4d8; margin-bottom:14px;">
+            <a href="tel:+917202011313">+91 7202011313</a> &middot; <a href="mailto:rajkalola082@gmail.com">rajkalola082@gmail.com</a>
+            <br />
+            <a href="https://wa.me/917202011313?text=Hello%20ShopVanta!%20I%20have%20a%20question%20about%20your%20products." target="_blank" rel="noopener noreferrer" style="color:#4ade80;">WhatsApp: +91 7202011313</a>
+            &middot; <a href="https://share.google/HxGW1BwMgitnkKbUF" target="_blank" rel="noopener noreferrer" style="color:#fb923c;">Google Business Profile</a>
+          </p>
+          <div style="display:flex; gap:10px;">
+            <a href="https://www.facebook.com/profile.php?id=61596894008911" target="_blank" rel="noopener noreferrer" aria-label="ShopVanta Facebook" class="social-circle">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.7v3h2.6v8h3.2z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/shopvanta_ec" target="_blank" rel="noopener noreferrer" aria-label="ShopVanta Instagram" class="social-circle">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://wa.me/917202011313?text=Hello%20ShopVanta!%20I%20have%20a%20question%20about%20your%20products." target="_blank" rel="noopener noreferrer" aria-label="ShopVanta WhatsApp (+91 7202011313)" class="social-circle wa">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.82 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.24-6.2-3.5-8.42zM12.06 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.61-.24-.37a9.9 9.9 0 0 1-1.52-5.27c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.48-4.46 9.92-9.95 9.92zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.1 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+            </a>
+            <a href="https://share.google/HxGW1BwMgitnkKbUF" target="_blank" rel="noopener noreferrer" aria-label="ShopVanta Google Business Profile" title="Google Business Profile" class="social-circle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 12.23c0-.72-.06-1.41-.18-2.08H12v3.94h5.5a4.7 4.7 0 0 1-2.04 3.09v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.51z"/><path d="M12 22c2.76 0 5.07-.91 6.76-2.47l-3.3-2.56c-.91.61-2.08.98-3.46.98-2.66 0-4.91-1.8-5.71-4.21H2.88v2.64A10.22 10.22 0 0 0 12 22z"/><path d="M6.29 13.74A6.14 6.14 0 0 1 5.97 12c0-.61.11-1.19.32-1.74V7.62H2.88A10.22 10.22 0 0 0 1.8 12c0 1.65.4 3.21 1.08 4.38l3.41-2.64z"/><path d="M12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.06 2.99 14.75 2 12 2 8.01 2 4.55 4.29 2.88 7.62l3.41 2.64C7.09 7.85 9.34 6.05 12 6.05z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4>Categories</h4>
+          <ul id="footerCats"></ul>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#admin" onclick="openAdminPanel(); return false;">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Newsletter</h4>
+          <form onsubmit="handleNewsletter(event)" style="display:flex; gap:8px; margin-top:8px;">
+            <input id="newsEmail" type="email" required placeholder="Your email" style="flex:1; padding:10px 12px; border-radius:999px; border:1px solid #27272a; background:#171717; color:#fff; font-size:13px;" />
+            <button type="submit" class="btn-primary" style="padding:10px 16px; font-size:12px;">Join</button>
+          </form>
+        </div>
+      </div>
+      <div style="border-top:1px solid #27272a; padding-top:20px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:12px;">
+        <span>&copy; 2026 ShopVanta Retail Pvt. Ltd. All rights reserved.</span>
+        <span>Standalone HTML Preview &middot; Run <code>npm run dev</code> for Supabase DB &amp; Razorpay</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cartBackdrop" class="backdrop drawer-mode" onclick="if(event.target===this) closeCart()">
+    <aside class="drawer" aria-label="Shopping Cart">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--border);">
+        <strong style="font-size:18px;">Your Cart (<span id="drawerCount">0</span>)</strong>
+        <button class="close-btn" type="button" onclick="closeCart()">&times;</button>
+      </div>
+      <div id="drawerItems" style="flex:1; overflow-y:auto; padding:16px 22px;"></div>
+      <div id="drawerFooter" style="border-top:1px solid var(--border); background:var(--surface); padding:18px 22px;"></div>
+    </aside>
+  </div>
+
+  <!-- Product / Blog / Checkout Modal -->
+  <div id="modalBackdrop" class="backdrop" onclick="if(event.target===this) closeModal()">
+    <div id="modalContent" class="modal"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <a href="https://wa.me/917202011313?text=Hello%20ShopVanta!%20I%20have%20a%20question%20about%20your%20products." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat with ShopVanta on WhatsApp (+91 7202011313)" title="Chat on WhatsApp: +91 7202011313">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.82 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.24-6.2-3.5-8.42zM12.06 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.61-.24-.37a9.9 9.9 0 0 1-1.52-5.27c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.48-4.46 9.92-9.95 9.92zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.1 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+    <span>WhatsApp Us</span>
+  </a>
+
+  <!-- Admin Dashboard Workspace -->
+  <section id="adminWorkspace" class="admin-workspace" aria-label="ShopVanta Admin Dashboard">
+    <aside class="admin-sidebar">
+      <div>
+        <div class="admin-brand-row">
+          <div style="display:inline-flex; background:#F4F5EF; border-radius:12px; padding:5px 9px;">
+            <img src="./public/images/shopvanta-logo.jpg" alt="ShopVanta Admin" style="height:40px; width:auto; display:block;" />
+          </div>
+          <span class="admin-badge">Admin</span>
+        </div>
+        <nav id="adminNav" class="admin-nav" aria-label="Admin Navigation"></nav>
+      </div>
+      <div style="border-top:1px solid #27272a; padding-top:16px; display:grid; gap:6px; margin-top:20px;">
+        <button type="button" class="admin-nav-btn" onclick="closeAdminPanel()">&larr; View Storefront</button>
+        <a href="http://localhost:3000/admin" class="admin-nav-btn" target="_blank" rel="noopener noreferrer">Next.js Live /admin &rarr;</a>
+        <button type="button" class="admin-nav-btn" style="color:#fb923c;" onclick="resetAdminData()">Reset Demo Data</button>
+      </div>
+    </aside>
+    <div id="adminMain" class="admin-main"></div>
+  </section>
+
+  <script>
+    const FB_ICON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.7v3h2.6v8h3.2z"/></svg>`;
+    const IG_ICON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`;
+    const WA_ICON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.82 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.24-6.2-3.5-8.42zM12.06 21.84h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.61-.24-.37a9.9 9.9 0 0 1-1.52-5.27c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.48-4.46 9.92-9.95 9.92zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.1 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>`;
+    const waChatUrl = (msg = "Hello ShopVanta! I have a question about your products.") =>
+      `https://wa.me/917202011313?text=${encodeURIComponent(msg)}`;
+
+    const esc = (v) =>
+      String(v ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+    const slugify = (v) =>
+      String(v || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "item-" + Date.now();
+    const safeImg = (src, fallback = "./public/images/og-default.jpg") => {
+      const s = String(src || "").trim();
+      return (s.startsWith("./") || s.startsWith("/") || s.startsWith("https://") || s.startsWith("http://") || s.startsWith("data:image/")) ? s : fallback;
+    };
+
+    const ADMIN_STORAGE_KEY = "shopvanta_html_admin_v1";
+
+    const DEFAULT_CATEGORIES = [
+      { slug: "mens-fashion", name: "Men's Fashion", desc: "Tailored overshirts, chinos, and smart essentials.", img: "./public/images/categories/mens-fashion.jpg" },
+      { slug: "womens-fashion", name: "Women's Fashion", desc: "European flax linen dresses and structured blazers.", img: "./public/images/categories/womens-fashion.jpg" },
+      { slug: "electronics", name: "Electronics", desc: "ANC studio headphones, AMOLED smartwatches, 100W GaN chargers.", img: "./public/images/categories/electronics.jpg" },
+      { slug: "beauty-personal-care", name: "Beauty & Personal Care", desc: "Stabilized Vitamin C serums and ceramide creams.", img: "./public/images/categories/beauty-personal-care.jpg" },
+      { slug: "home-living", name: "Home & Living", desc: "Architectural dimmable lamps and matte stoneware.", img: "./public/images/categories/home-living.jpg" },
+      { slug: "shoes-footwear", name: "Shoes & Footwear", desc: "Carbon cloud runners and handcrafted leather loafers.", img: "./public/images/categories/shoes-footwear.jpg" },
+      { slug: "accessories", name: "Accessories", desc: "Weatherproof 24L packs and polarized UV400 eyewear.", img: "./public/images/categories/accessories.jpg" },
+      { slug: "kids-collection", name: "Kids Collection", desc: "Soft organic cotton outfits and play-ready sneakers.", img: "./public/images/categories/kids-collection.jpg" },
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      { id: "p1", sku: "SV-101", featured: true, name: "VantaApex Tailored Merino Overshirt", cat: "mens-fashion", catName: "Men's Fashion", regular: 3999, discount: 2999, stock: 34, desc: "Breathable brushed merino-cotton overshirt with concealed placket.", imgs: ["./public/images/products/mens-overshirt-1.jpg", "./public/images/categories/mens-fashion.jpg"] },
+      { id: "p2", sku: "SV-102", featured: false, name: "Obsidian Selvedge Stretch Chinos", cat: "mens-fashion", catName: "Men's Fashion", regular: 2799, discount: 2199, stock: 48, desc: "Tapered smart-casual chinos with 4-way comfort stretch.", imgs: ["./public/images/products/mens-chinos-1.jpg", "./public/images/blog/capsule-wardrobe.jpg"] },
+      { id: "p3", sku: "SV-103", featured: true, name: "Sienna Belted Linen Midi Dress", cat: "womens-fashion", catName: "Women's Fashion", regular: 4499, discount: 3499, stock: 27, desc: "European flax linen midi dress with sculpted waist tie.", imgs: ["./public/images/products/womens-dress-1.jpg", "./public/images/categories/womens-fashion.jpg"] },
+      { id: "p4", sku: "SV-104", featured: false, name: "Atelier Double-Breasted Wool Blazer", cat: "womens-fashion", catName: "Women's Fashion", regular: 5999, discount: 4799, stock: 9, desc: "Structured ivory-lined blazer with peak lapels.", imgs: ["./public/images/products/womens-blazer-1.jpg", "./public/images/blog/capsule-wardrobe.jpg"] },
+      { id: "p5", sku: "SV-105", featured: true, name: "VantaSound ANC Studio Headphones", cat: "electronics", catName: "Electronics", regular: 12999, discount: 8999, stock: 42, desc: "45dB hybrid active noise cancellation with 50-hour battery.", imgs: ["./public/images/products/electronics-headphones-1.jpg", "./public/images/blog/audio-buying-guide.jpg"] },
+      { id: "p6", sku: "SV-106", featured: true, name: "PulseWatch AMOLED Smart Titanium", cat: "electronics", catName: "Electronics", regular: 9999, discount: 7499, stock: 30, desc: "1.43-inch sapphire AMOLED smartwatch with dual-band GPS.", imgs: ["./public/images/products/electronics-watch-1.jpg", "./public/images/hero-showcase.jpg"] },
+      { id: "p7", sku: "SV-107", featured: false, name: "VoltCore 100W GaN Fast Charger", cat: "electronics", catName: "Electronics", regular: 3499, discount: 2499, stock: 65, desc: "4-port USB-C PD 3.0 compact GaN travel adapter.", imgs: ["./public/images/products/electronics-charger-1.jpg", "./public/images/categories/electronics.jpg"] },
+      { id: "p8", sku: "SV-108", featured: true, name: "LumiGlow Vitamin C 15% + Ferulic Serum", cat: "beauty-personal-care", catName: "Beauty & Personal Care", regular: 1499, discount: 1099, stock: 85, desc: "Stabilized brightening serum for radiance and even skin tone.", imgs: ["./public/images/products/beauty-serum-1.jpg", "./public/images/blog/skincare-routine.jpg"] },
+      { id: "p9", sku: "SV-109", featured: false, name: "PureBotanics Ceramide Barrier Cream", cat: "beauty-personal-care", catName: "Beauty & Personal Care", regular: 1199, discount: 899, stock: 72, desc: "72-hour deep hydration with 5 bio-identical ceramides.", imgs: ["./public/images/products/beauty-cream-1.jpg", "./public/images/categories/beauty-personal-care.jpg"] },
+      { id: "p10", sku: "SV-110", featured: true, name: "NordicArc Matte Desk & Reading Lamp", cat: "home-living", catName: "Home & Living", regular: 4299, discount: 3299, stock: 8, desc: "Stepless warm-to-daylight dimmable LED architectural lamp.", imgs: ["./public/images/products/home-lamp-1.jpg", "./public/images/blog/home-living-upgrades.jpg"] },
+      { id: "p11", sku: "SV-111", featured: false, name: "Kanso Stoneware 12-Piece Dinner Set", cat: "home-living", catName: "Home & Living", regular: 5499, discount: 4199, stock: 22, desc: "Kiln-fired matte white & terracotta rim ceramic tableware.", imgs: ["./public/images/products/home-stoneware-1.jpg", "./public/images/categories/home-living.jpg"] },
+      { id: "p12", sku: "SV-112", featured: true, name: "AeroStride Carbon Cloud Runners", cat: "shoes-footwear", catName: "Shoes & Footwear", regular: 5499, discount: 3999, stock: 40, desc: "Responsive dual-density foam running & training sneakers.", imgs: ["./public/images/products/shoes-runners-1.jpg", "./public/images/categories/shoes-footwear.jpg"] },
+      { id: "p13", sku: "SV-113", featured: false, name: "Verona Handcrafted Leather Loafers", cat: "shoes-footwear", catName: "Shoes & Footwear", regular: 4999, discount: 3899, stock: 24, desc: "Supple full-grain penny loafers with orthotic insole.", imgs: ["./public/images/products/shoes-loafers-1.jpg", "./public/images/categories/shoes-footwear.jpg"] },
+      { id: "p14", sku: "SV-114", featured: true, name: "NomadPro 24L Weatherproof Laptop Pack", cat: "accessories", catName: "Accessories", regular: 3999, discount: 2999, stock: 55, desc: "Ballistic nylon commuter backpack with 16-inch sleeve.", imgs: ["./public/images/products/accessories-backpack-1.jpg", "./public/images/categories/accessories.jpg"] },
+      { id: "p15", sku: "SV-115", featured: false, name: "Helios Polarized Acetate Sunglasses", cat: "accessories", catName: "Accessories", regular: 2199, discount: 1599, stock: 60, desc: "UV400 polarized Japanese TAC lenses in bio-acetate.", imgs: ["./public/images/products/accessories-sunglasses-1.jpg", "./public/images/categories/accessories.jpg"] },
+      { id: "p16", sku: "SV-116", featured: false, name: "LittleExplorer Organic Knit Pullover Set", cat: "kids-collection", catName: "Kids Collection", regular: 1999, discount: 1499, stock: 52, desc: "100% GOTS organic cotton knit play set for kids.", imgs: ["./public/images/products/kids-set-1.jpg", "./public/images/categories/kids-collection.jpg"] },
+      { id: "p17", sku: "SV-117", featured: false, name: "JuniorDash Canvas Cloud Sneakers", cat: "kids-collection", catName: "Kids Collection", regular: 1799, discount: 1349, stock: 6, desc: "Easy-on lightweight kids canvas sneakers.", imgs: ["./public/images/products/kids-shoes-1.jpg", "./public/images/categories/kids-collection.jpg"] },
+    ];
+
+    const DEFAULT_BLOGS = [
+      { id: "b1", cat: "Fashion", author: "Ananya Sharma", date: "Nov 14, 2026", title: "How to Build a Versatile Capsule Wardrobe for Work and Weekends", img: "./public/images/blog/capsule-wardrobe.jpg", excerpt: "Discover the 10 timeless pieces across men's and women's fashion that maximize outfit combinations.", body: "Anchor your closet with breathable flax linen, brushed merino overshirts, and tailored neutral trousers. Pair crisp white, obsidian black, and warm sand with subtle burnt-orange accents to create over 25 sharp outfits from 10 garments." },
+      { id: "b2", cat: "Tech & Gadgets", author: "Vikram Rao", date: "Nov 16, 2026", title: "ANC Headphones vs Earbuds: Choosing the Right Audio Companion", img: "./public/images/blog/audio-buying-guide.jpg", excerpt: "From battery endurance and active noise cancellation to lossless USB-C listening.", body: "Over-ear studio headphones deliver larger 40mm drivers, superior passive isolation, and 50-hour endurance—making them ideal for commutes, flights, and focused studio work." },
+      { id: "b3", cat: "Home Living", author: "Meera Krishnan", date: "Nov 18, 2026", title: "5 Minimalist Home & Living Upgrades That Transform Any Room", img: "./public/images/blog/home-living-upgrades.jpg", excerpt: "Warm CRI 95+ architectural lighting and tactile stoneware make spaces feel calmer.", body: "Swap harsh overhead bulbs for dimmable warm-to-daylight architectural lamps and elevate everyday meals with kiln-fired matte stoneware." },
+      { id: "b4", cat: "Beauty", author: "Dr. Kavya Iyer", date: "Nov 19, 2026", title: "Smart Skincare Layering: Morning vs Evening Routine Explained", img: "./public/images/blog/skincare-routine.jpg", excerpt: "Maximize radiance by pairing stabilized Vitamin C in the morning with ceramides at night.", body: "Apply stabilized 15% Vitamin C + Ferulic serum before moisturizer and SPF in the morning, and lock in overnight hydration with a five-ceramide barrier cream." },
+    ];
+
+    const DEFAULT_ORDERS = [
+      { id: "o1", orderNumber: "SV-2026-1041", customer: "Ananya Deshmukh", email: "ananya.d@example.com", phone: "+91 9820112233", city: "Mumbai, MH", itemsSummary: "VantaSound ANC Studio Headphones x1", paymentMethod: "razorpay", paymentStatus: "paid", orderStatus: "delivered", total: 8999, date: "Nov 26, 2026" },
+      { id: "o2", orderNumber: "SV-2026-1042", customer: "Karthik Subramanian", email: "karthik.s@example.com", phone: "+91 9845098765", city: "Bengaluru, KA", itemsSummary: "AeroStride Carbon Cloud Runners x1", paymentMethod: "cod", paymentStatus: "pending", orderStatus: "shipped", total: 3999, date: "Nov 28, 2026" },
+      { id: "o3", orderNumber: "SV-2026-1043", customer: "Neha Malhotra", email: "neha.m@example.com", phone: "+91 9811223344", city: "New Delhi, DL", itemsSummary: "Sienna Belted Linen Midi Dress x1, Vitamin C Serum x1", paymentMethod: "razorpay", paymentStatus: "paid", orderStatus: "confirmed", total: 4598, date: "Nov 29, 2026" },
+      { id: "o4", orderNumber: "SV-2026-1044", customer: "Aarav Mehta", email: "aarav.m@example.com", phone: "+91 9725011223", city: "Junagadh, GJ", itemsSummary: "VantaApex Tailored Merino Overshirt x1", paymentMethod: "cod", paymentStatus: "pending", orderStatus: "pending", total: 2999, date: "Nov 30, 2026" },
+    ];
+
+    const DEFAULT_CUSTOMERS = [
+      { id: "c1", name: "Raj Kalola", email: "rajkalola082@gmail.com", phone: "+91 7202011313", role: "admin", city: "Khorasa Gir, GJ", joined: "Nov 01, 2026" },
+      { id: "c2", name: "Ananya Deshmukh", email: "ananya.d@example.com", phone: "+91 9820112233", role: "customer", city: "Mumbai, MH", joined: "Nov 10, 2026" },
+      { id: "c3", name: "Karthik Subramanian", email: "karthik.s@example.com", phone: "+91 9845098765", role: "customer", city: "Bengaluru, KA", joined: "Nov 14, 2026" },
+      { id: "c4", name: "Neha Malhotra", email: "neha.m@example.com", phone: "+91 9811223344", role: "customer", city: "New Delhi, DL", joined: "Nov 19, 2026" },
+      { id: "c5", name: "Aarav Mehta", email: "aarav.m@example.com", phone: "+91 9725011223", role: "customer", city: "Junagadh, GJ", joined: "Nov 25, 2026" },
+    ];
+
+    const DEFAULT_MESSAGES = [
+      { id: "m1", name: "Priya Nair", email: "priya.nair@example.com", phone: "+91 9895012345", message: "Do you ship VantaSound ANC Headphones with a 1-year warranty across Gujarat?", status: "new", date: "Nov 30, 2026" },
+      { id: "m2", name: "Rohan Joshi", email: "rohan.j@example.com", phone: "+91 9824112233", message: "Looking for bulk corporate order pricing on 25 NomadPro 24L Laptop Packs.", status: "new", date: "Nov 29, 2026" },
+      { id: "m3", name: "Meera Shah", email: "meera.shah@example.com", phone: "+91 9724098761", message: "Received my Sienna Linen Dress today—fabric quality is lovely!", status: "resolved", date: "Nov 27, 2026" },
+    ];
+
+    const cloneData = (v) => JSON.parse(JSON.stringify(v));
+
+    function loadAdminStore() {
+      const defaults = {
+        categories: cloneData(DEFAULT_CATEGORIES),
+        products: cloneData(DEFAULT_PRODUCTS),
+        blogs: cloneData(DEFAULT_BLOGS),
+        orders: cloneData(DEFAULT_ORDERS),
+        customers: cloneData(DEFAULT_CUSTOMERS),
+        messages: cloneData(DEFAULT_MESSAGES),
+      };
+      try {
+        const raw = localStorage.getItem(ADMIN_STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return {
+          categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : defaults.categories,
+          products: Array.isArray(parsed.products) ? parsed.products : defaults.products,
+          blogs: Array.isArray(parsed.blogs) ? parsed.blogs : defaults.blogs,
+          orders: Array.isArray(parsed.orders) ? parsed.orders : defaults.orders,
+          customers: Array.isArray(parsed.customers) ? parsed.customers : defaults.customers,
+          messages: Array.isArray(parsed.messages) ? parsed.messages : defaults.messages,
+        };
+      } catch {
+        return defaults;
+      }
+    }
+
+    let STORE = loadAdminStore();
+    let CATEGORIES = STORE.categories;
+    let PRODUCTS = STORE.products;
+    let BLOGS = STORE.blogs;
+    let ORDERS = STORE.orders;
+    let CUSTOMERS = STORE.customers;
+    let MESSAGES = STORE.messages;
+
+    function saveAdminStore() {
+      STORE = {
+        categories: CATEGORIES,
+        products: PRODUCTS,
+        blogs: BLOGS,
+        orders: ORDERS,
+        customers: CUSTOMERS,
+        messages: MESSAGES,
+      };
+      try { localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(STORE)); } catch {}
+    }
+
+    let activeCat = "all";
+    let searchTerm = "";
+    let activeAdminTab = "overview";
+    let adminSearch = "";
+    let adminCatFilter = "";
+    let adminFeaturedOnly = false;
+    let adminOrderFilter = "all";
+    let adminMsgFilter = "all";
+    let editingProductId = null;
+    let showProductForm = false;
+    let editingCategorySlug = null;
+    let editingBlogId = null;
+    let showBlogForm = false;
+    let pendingImgDataUrl = "";
+    let pendingCatImgDataUrl = "";
+    let pendingBlogImgDataUrl = "";
+
+    let cart = [];
+    try {
+      cart = JSON.parse(localStorage.getItem("shopvanta_html_cart") || "[]");
+    } catch { cart = []; }
+
+    const inr = (n) => "&#8377;" + Number(n).toLocaleString("en-IN");
+    const rsText = (n) => "\u20B9" + Number(n).toLocaleString("en-IN");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function toggleMobileNav() {
+      document.getElementById("mainNav").classList.toggle("mobile-open");
+    }
+
+    function saveCart() {
+      try { localStorage.setItem("shopvanta_html_cart", JSON.stringify(cart)); } catch {}
+      renderCartUI();
+    }
+
+    function addToCart(productId, qty = 1, open = true) {
+      const p = PRODUCTS.find((x) => x.id === productId);
+      if (!p) return;
+      const existing = cart.find((c) => c.id === productId);
+      if (existing) {
+        existing.qty = Math.min(p.stock, existing.qty + qty);
+      } else {
+        cart.push({ id: p.id, qty: Math.min(p.stock, qty) });
+      }
+      saveCart();
+      showToast(`Added "${p.name}" to cart`);
+      if (open) openCart();
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find((c) => c.id === id);
+      if (!item) return;
+      const p = PRODUCTS.find((x) => x.id === id);
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((c) => c.id !== id);
+      } else if (p) {
+        item.qty = Math.min(item.qty, p.stock);
+      }
+      saveCart();
+    }
+
+    function computeTotals() {
+      let subtotal = 0;
+      let discounted = 0;
+      let count = 0;
+      for (const item of cart) {
+        const p = PRODUCTS.find((x) => x.id === item.id);
+        if (!p) continue;
+        count += item.qty;
+        subtotal += p.regular * item.qty;
+        discounted += p.discount * item.qty;
+      }
+      const savings = subtotal - discounted;
+      const shipping = discounted === 0 ? 0 : discounted >= 999 ? 0 : 99;
+      return { count, subtotal, savings, shipping, total: discounted + shipping };
+    }
+
+    function renderCartUI() {
+      const t = computeTotals();
+      document.getElementById("cartCount").textContent = t.count;
+      document.getElementById("drawerCount").textContent = t.count;
+
+      const listEl = document.getElementById("drawerItems");
+      const footEl = document.getElementById("drawerFooter");
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center; color:#6b7280; padding:48px 10px;">Your cart is empty. Add items from the catalog to get started.</p>`;
+        footEl.innerHTML = "";
+        return;
+      }
+
+      listEl.innerHTML = cart.map((item) => {
+        const p = PRODUCTS.find((x) => x.id === item.id);
+        if (!p) return "";
+        return `
+          <div style="display:flex; gap:12px; padding:12px 0; border-bottom:1px solid #f1f1f1;">
+            <img src="${p.imgs[0]}" alt="${p.name}" width="68" height="68" style="border-radius:12px; object-fit:cover; border:1px solid #e5e5e5;" />
+            <div style="flex:1;">
+              <div style="font-size:13px; font-weight:700;">${p.name}</div>
+              <div style="font-size:12px; color:#ea580c; font-weight:700; margin:4px 0;">${inr(p.discount * item.qty)}</div>
+              <div class="qty-box">
+                <button type="button" onclick="updateQty('${p.id}', -1)">-</button>
+                <span style="font-size:12px; font-weight:700;">${item.qty}</span>
+                <button type="button" onclick="updateQty('${p.id}', 1)">+</button>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+
+      footEl.innerHTML = `
+        <div style="display:grid; gap:6px; font-size:13px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between;"><span>Subtotal</span><span>${inr(t.subtotal)}</span></div>
+          <div style="display:flex; justify-content:space-between; color:#047857;"><span>Product Discounts</span><span>-${inr(t.savings)}</span></div>
+          <div style="display:flex; justify-content:space-between;"><span>Shipping</span><span>${t.shipping === 0 ? "FREE" : inr(t.shipping)}</span></div>
+          <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:900; border-top:1px solid #e5e5e5; padding-top:8px;"><span>Total</span><span>${inr(t.total)}</span></div>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%;" onclick="openCheckoutModal()">Proceed to Checkout</button>`;
+    }
+
+    function openCart() { document.getElementById("cartBackdrop").classList.add("open"); }
+    function closeCart() { document.getElementById("cartBackdrop").classList.remove("open"); }
+    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+
+    function productCardHtml(p) {
+      const reg = Number(p.regular) || 0;
+      const disc = Number(p.discount) || reg;
+      const pct = reg > 0 && disc < reg ? Math.round(((reg - disc) / reg) * 100) : 0;
+      const img = safeImg(p.imgs && p.imgs[0]);
+      const outOfStock = Number(p.stock) <= 0;
+      return `
+        <article class="card">
+          <div class="card-media" onclick="openProductModal('${esc(p.id)}')">
+            <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" />
+            ${pct > 0 ? `<span class="badge-discount">-${pct}% OFF</span>` : ""}
+          </div>
+          <div class="card-body">
+            <span class="card-cat">${esc(p.catName)}</span>
+            <h3 class="card-title" onclick="openProductModal('${esc(p.id)}')">${esc(p.name)}</h3>
+            <p class="card-desc">${esc(p.desc)}</p>
+            <div class="card-foot">
+              <div>
+                <span class="price-now">${inr(disc)}</span>
+                ${disc < reg ? `<span class="price-was">${inr(reg)}</span>` : ""}
+              </div>
+              <button class="btn-add" type="button" ${outOfStock ? "disabled style=\"opacity:0.45;cursor:not-allowed;\"" : ""} onclick="addToCart('${esc(p.id)}', 1, true)">${outOfStock ? "Sold Out" : "Add"}</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function selectCategory(slug) {
+      activeCat = slug;
+      renderChips();
+      renderCatalog();
+      document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function handleSearch(val) {
+      searchTerm = val.trim().toLowerCase();
+      renderCatalog();
+    }
+
+    function renderCategories() {
+      document.getElementById("categoryGrid").innerHTML = CATEGORIES.map((c) => `
+        <a href="#shop" onclick="selectCategory('${esc(c.slug)}')" class="card">
+          <div class="card-media cat-media">
+            <img src="${esc(safeImg(c.img))}" alt="${esc(c.name)}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${esc(c.name)}</h3>
+            <p class="card-desc">${esc(c.desc)}</p>
+          </div>
+        </a>`).join("");
+
+      document.getElementById("footerCats").innerHTML = CATEGORIES.map((c) => `
+        <li><a href="#shop" onclick="selectCategory('${esc(c.slug)}')">${esc(c.name)}</a></li>`).join("");
+    }
+
+    function renderChips() {
+      const all = [{ slug: "all", name: "All Categories" }, ...CATEGORIES];
+      document.getElementById("categoryChips").innerHTML = all.map((c) => `
+        <button type="button" class="chip ${activeCat === c.slug ? "active" : ""}" onclick="activeCat='${esc(c.slug)}'; renderChips(); renderCatalog();">${esc(c.name)}</button>`).join("");
+    }
+
+    function renderCatalog() {
+      const sort = document.getElementById("sortSelect").value;
+      let list = PRODUCTS.filter((p) => {
+        if (activeCat !== "all" && p.cat !== activeCat) return false;
+        if (searchTerm && !p.name.toLowerCase().includes(searchTerm) && !p.catName.toLowerCase().includes(searchTerm)) return false;
+        if (sort === "featured-only" && !p.featured) return false;
+        if (sort === "sale" && p.discount >= p.regular) return false;
+        if (sort === "trending" && !["p1","p3","p5","p6","p8","p12","p14","p17"].includes(p.id)) return false;
+        if (sort === "bestseller" && !["p1","p3","p5","p7","p8","p10","p12","p13","p14","p16"].includes(p.id)) return false;
+        if (sort === "new" && !["p2","p4","p6","p7","p9","p11","p13","p15","p16","p17"].includes(p.id)) return false;
+        return true;
+      });
+      if (sort === "featured") list.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+      if (sort === "price-asc") list.sort((a, b) => a.discount - b.discount);
+      if (sort === "price-desc") list.sort((a, b) => b.discount - a.discount);
+
+      document.getElementById("productGrid").innerHTML =
+        list.length > 0
+          ? list.map(productCardHtml).join("")
+          : `<p style="grid-column:1/-1; text-align:center; padding:32px; color:#6b7280;">No matching products found.</p>`;
+    }
+
+    function renderOffers() {
+      const featuredOnSale = PRODUCTS.filter((p) => p.discount < p.regular).slice(0, 4);
+      document.getElementById("offersGrid").innerHTML = (featuredOnSale.length ? featuredOnSale : PRODUCTS.slice(0, 4)).map(productCardHtml).join("");
+    }
+
+    function renderBlogs() {
+      document.getElementById("blogGrid").innerHTML = BLOGS.map((b) => `
+        <article class="card">
+          <div class="card-media" style="aspect-ratio:16/9;" onclick="openBlogModal('${esc(b.id)}')">
+            <img src="${esc(safeImg(b.img))}" alt="${esc(b.title)}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-cat">${esc(b.cat)}</span>
+            <h3 class="card-title" onclick="openBlogModal('${esc(b.id)}')">${esc(b.title)}</h3>
+            <p class="card-desc">${esc(b.excerpt)}</p>
+            <p style="margin-top:12px; font-size:12px; color:#6b7280;">By ${esc(b.author)} &middot; ${esc(b.date)}</p>
+          </div>
+        </article>`).join("");
+    }
+
+    function refreshAllStorefrontUI() {
+      cart = cart.filter((item) => PRODUCTS.some((p) => p.id === item.id));
+      renderCategories();
+      renderChips();
+      renderCatalog();
+      renderOffers();
+      renderBlogs();
+      renderCartUI();
+    }
+
+    function openAccountModal() {
+      document.getElementById("modalContent").innerHTML = `
+        <button class="close-btn" style="position:absolute; right:18px; top:18px;" onclick="closeModal()">&times;</button>
+        <span class="eyebrow">Customer &amp; Admin Portal</span>
+        <h2 style="font-size:24px; font-weight:900; margin-bottom:8px;">ShopVanta Account &amp; Admin Access</h2>
+        <p style="font-size:13px; color:#52525b; margin-bottom:18px;">
+          Open the interactive local Admin Dashboard right in this page, or sign in to the live Next.js + PostgreSQL server.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="closeModal(); openAdminPanel('overview');">Open Admin Panel</button>
+          <a href="http://localhost:3000/login" class="btn-outline-light" style="background:#0a0a0a;">Next.js Sign In</a>
+          <a href="http://localhost:3000/register" class="btn-outline-light" style="background:#fff; color:#0a0a0a; border-color:#d4d4d8;">Create Account</a>
+        </div>`;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      const imgs = (p.imgs && p.imgs.length ? p.imgs : ["./public/images/og-default.jpg"]).map((u) => safeImg(u));
+      const inStock = Number(p.stock) > 0;
+      document.getElementById("modalContent").innerHTML = `
+        <button class="close-btn" style="position:absolute; right:18px; top:18px;" onclick="closeModal()">&times;</button>
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <img id="modalMainImg" src="${esc(imgs[0])}" alt="${esc(p.name)}" style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:18px; border:1px solid var(--border); background:#f5f5f5;" />
+            <div style="display:flex; gap:10px; margin-top:10px;">
+              ${imgs.map((img) => `<img src="${esc(img)}" alt="thumb" width="70" height="70" onclick="document.getElementById('modalMainImg').src='${esc(img)}'" style="border-radius:12px; object-fit:cover; border:2px solid var(--border); cursor:pointer;" />`).join("")}
+            </div>
+          </div>
+          <div>
+            <span class="card-cat">${esc(p.catName)}</span>
+            <h2 style="font-size:26px; font-weight:900; margin:6px 0 12px;">${esc(p.name)}</h2>
+            <div style="margin-bottom:14px;">
+              <span style="font-size:28px; font-weight:900;">${inr(p.discount)}</span>
+              ${p.discount < p.regular ? `<span class="price-was" style="font-size:16px;">${inr(p.regular)}</span>` : ""}
+            </div>
+            <p style="font-size:14px; color:#52525b; margin-bottom:16px;">${esc(p.desc)}</p>
+            <p style="font-size:13px; color:${inStock ? "#047857" : "#b91c1c"}; font-weight:700; margin-bottom:18px;">
+              ${inStock ? `In Stock (${p.stock} units available)` : "Currently Out of Stock"}
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+              <button type="button" class="btn-primary" style="flex:1;" ${inStock ? "" : "disabled"} onclick="addToCart('${esc(p.id)}', 1, true); closeModal();">Add to Cart</button>
+              <button type="button" class="btn-outline-light" style="flex:1; background:#0a0a0a;" ${inStock ? "" : "disabled"} onclick="addToCart('${esc(p.id)}', 1, false); openCheckoutModal();">Buy Now</button>
+            </div>
+            <a href="${waChatUrl(`Hi ShopVanta, I'm interested in "${p.name}" (${rsText(p.discount)}). Please share order/delivery details.`)}" target="_blank" rel="noopener noreferrer" class="share-pill wa" style="width:100%; justify-content:center; padding:10px 16px; margin-bottom:16px; background:#ecfdf5; border-color:#a7f3d0; color:#065f46;">
+              ${WA_ICON} Ask or Order on WhatsApp (+91 7202011313)
+            </a>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <span style="font-size:11px; font-weight:800; text-transform:uppercase; color:#6b7280;">Share:</span>
+              <a href="https://www.facebook.com/profile.php?id=61596894008911" target="_blank" rel="noopener noreferrer" class="share-pill">${FB_ICON} Facebook</a>
+              <a href="https://www.instagram.com/shopvanta_ec" target="_blank" rel="noopener noreferrer" class="share-pill">${IG_ICON} Instagram</a>
+              <a href="${waChatUrl(`Check out ${p.name} on ShopVanta!`)}" target="_blank" rel="noopener noreferrer" class="share-pill wa">${WA_ICON} WhatsApp</a>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function openBlogModal(id) {
+      const b = BLOGS.find((x) => x.id === id);
+      if (!b) return;
+      document.getElementById("modalContent").innerHTML = `
+        <button class="close-btn" style="position:absolute; right:18px; top:18px;" onclick="closeModal()">&times;</button>
+        <span class="card-cat">${esc(b.cat)}</span>
+        <h2 style="font-size:26px; font-weight:900; margin:8px 0 10px;">${esc(b.title)}</h2>
+        <p style="font-size:12px; color:#6b7280; margin-bottom:16px;">By ${esc(b.author)} &middot; ${esc(b.date)}</p>
+        <img src="${esc(safeImg(b.img))}" alt="${esc(b.title)}" style="width:100%; border-radius:18px; margin-bottom:16px; object-fit:cover; max-height:360px;" />
+        <p style="font-size:15px; line-height:1.7; color:#3f3f46; margin-bottom:18px;">${esc(b.body)}</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span style="font-size:11px; font-weight:800; text-transform:uppercase; color:#6b7280;">Share Article:</span>
+          <a href="https://www.facebook.com/profile.php?id=61596894008911" target="_blank" rel="noopener noreferrer" class="share-pill">${FB_ICON} Facebook</a>
+          <a href="https://www.instagram.com/shopvanta_ec" target="_blank" rel="noopener noreferrer" class="share-pill">${IG_ICON} Instagram</a>
+          <a href="${waChatUrl(`Read "${b.title}" on ShopVanta!`)}" target="_blank" rel="noopener noreferrer" class="share-pill wa">${WA_ICON} WhatsApp</a>
+        </div>`;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function openCheckoutModal() {
+      closeCart();
+      const t = computeTotals();
+      document.getElementById("modalContent").innerHTML = `
+        <button class="close-btn" style="position:absolute; right:18px; top:18px;" onclick="closeModal()">&times;</button>
+        <span class="eyebrow">Checkout Preview</span>
+        <h2 style="font-size:24px; font-weight:900; margin-bottom:8px;">Order Total: ${inr(t.total)}</h2>
+        <p style="font-size:13px; color:#52525b; margin-bottom:18px;">
+          Note: To prevent simulated payments, live Razorpay Checkout &amp; PostgreSQL Cash on Delivery orders execute on the Next.js server (<code>npm run dev</code> &rarr; <code>/checkout</code>).
+        </p>
+        <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; font-size:13px;">
+          <strong>Run Live Checkout Locally:</strong><br/>
+          1. Configure Supabase &amp; Razorpay keys in <code>.env.local</code>.<br/>
+          2. Run <code>npm run dev</code> and open <code>http://localhost:3000/checkout</code>.
+        </div>`;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById("cName");
+      const emailEl = document.getElementById("cEmail");
+      const phoneEl = document.getElementById("cPhone");
+      const msgEl = document.getElementById("cMsg");
+      MESSAGES.unshift({
+        id: "m-" + Date.now(),
+        name: nameEl.value.trim(),
+        email: emailEl.value.trim(),
+        phone: phoneEl.value.trim(),
+        message: msgEl.value.trim(),
+        status: "new",
+        date: new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" }),
+      });
+      saveAdminStore();
+      document.getElementById("contactStatus").textContent =
+        "Message saved to your Admin Messages inbox! Open Admin Panel -> Messages to review (connect Supabase for PostgreSQL persistence).";
+      nameEl.value = "";
+      emailEl.value = "";
+      phoneEl.value = "";
+      msgEl.value = "";
+      showToast("Inquiry saved to Admin Messages");
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      showToast("Subscribed! Connect Supabase via npm run dev to persist to PostgreSQL.");
+      document.getElementById("newsEmail").value = "";
+    }
+
+    /* ============ ADMIN DASHBOARD WORKSPACE ============ */
+    function openAdminPanel(tab = "overview") {
+      activeAdminTab = tab;
+      document.body.classList.add("admin-mode");
+      renderAdmin();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function closeAdminPanel() {
+      document.body.classList.remove("admin-mode");
+      refreshAllStorefrontUI();
+    }
+
+    function setAdminTab(tab) {
+      activeAdminTab = tab;
+      showProductForm = false;
+      editingProductId = null;
+      editingCategorySlug = null;
+      showBlogForm = false;
+      editingBlogId = null;
+      renderAdmin();
+    }
+
+    function resetAdminData() {
+      if (!window.confirm("Reset standalone Admin data (products, categories, orders, blogs, messages) back to ShopVanta defaults?")) return;
+      try { localStorage.removeItem(ADMIN_STORAGE_KEY); } catch {}
+      STORE = loadAdminStore();
+      CATEGORIES = STORE.categories;
+      PRODUCTS = STORE.products;
+      BLOGS = STORE.blogs;
+      ORDERS = STORE.orders;
+      CUSTOMERS = STORE.customers;
+      MESSAGES = STORE.messages;
+      saveAdminStore();
+      refreshAllStorefrontUI();
+      renderAdmin();
+      showToast("Admin demo data restored to defaults");
+    }
+
+    function handleAdminImgUpload(input, targetInputId, storeKind) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.size > 1200000) {
+        showToast("Please pick an image under 1.2 MB for local preview");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || "");
+        if (storeKind === "product") pendingImgDataUrl = result;
+        if (storeKind === "category") pendingCatImgDataUrl = result;
+        if (storeKind === "blog") pendingBlogImgDataUrl = result;
+        const field = document.getElementById(targetInputId);
+        if (field) field.value = result;
+        showToast("Image loaded for preview");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function computeRevenue() {
+      return ORDERS
+        .filter((o) => o.orderStatus !== "cancelled" && (o.paymentStatus === "paid" || o.orderStatus === "delivered" || o.orderStatus === "confirmed"))
+        .reduce((sum, o) => sum + Number(o.total || 0), 0);
+    }
+
+    function renderAdminSidebar() {
+      const unreadMsgs = MESSAGES.filter((m) => m.status === "new").length;
+      const lowStockCount = PRODUCTS.filter((p) => Number(p.stock) <= 10).length;
+      const tabs = [
+        { id: "overview", label: "Overview", badge: "" },
+        { id: "products", label: "Products", badge: PRODUCTS.length },
+        { id: "categories", label: "Categories", badge: CATEGORIES.length },
+        { id: "orders", label: "Orders", badge: ORDERS.length },
+        { id: "inventory", label: "Inventory", badge: lowStockCount ? `${lowStockCount} low` : "" },
+        { id: "customers", label: "Customers", badge: CUSTOMERS.length },
+        { id: "blogs", label: "Blog Posts", badge: BLOGS.length },
+        { id: "messages", label: "Messages", badge: unreadMsgs ? `${unreadMsgs} new` : MESSAGES.length },
+      ];
+      document.getElementById("adminNav").innerHTML = tabs.map((t) => `
+        <button type="button" class="admin-nav-btn ${activeAdminTab === t.id ? "active" : ""}" onclick="setAdminTab('${t.id}')">
+          <span>${t.label}</span>
+          ${t.badge !== "" ? `<span class="admin-nav-count">${t.badge}</span>` : ""}
+        </button>`).join("");
+    }
+
+    function renderAdminOverview() {
+      const revenue = computeRevenue();
+      const unread = MESSAGES.filter((m) => m.status === "new").length;
+      const lowStock = PRODUCTS.filter((p) => Number(p.stock) <= 15).sort((a, b) => a.stock - b.stock).slice(0, 6);
+      return `
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow">Command Center</span>
+            <h1 style="font-size:28px; font-weight:900;">Admin Dashboard Overview</h1>
+            <p style="font-size:13px; color:var(--muted);">Changes here update the storefront immediately in your browser. Run Next.js <code>/admin</code> for PostgreSQL sync.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            ${unread > 0 ? `<button type="button" class="admin-btn-sm" style="background:#fff7ed; border-color:#fdba74; color:#c2410c; padding:9px 14px;" onclick="setAdminTab('messages')">${unread} Unread Messages</button>` : ""}
+            <button type="button" class="btn-primary" onclick="openAddProductForm()">+ Add New Product</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:24px;">
+          <div class="admin-kpi orange" style="cursor:pointer;" onclick="setAdminTab('orders')">
+            <div style="font-size:11px; font-weight:800; text-transform:uppercase; opacity:0.85;">Total Revenue</div>
+            <div style="font-size:28px; font-weight:900; margin-top:8px;">${inr(revenue)}</div>
+          </div>
+          <div class="admin-kpi dark" style="cursor:pointer;" onclick="setAdminTab('orders')">
+            <div style="font-size:11px; font-weight:800; text-transform:uppercase; opacity:0.75;">Total Orders</div>
+            <div style="font-size:28px; font-weight:900; margin-top:8px;">${ORDERS.length}</div>
+          </div>
+          <div class="admin-kpi" style="cursor:pointer;" onclick="setAdminTab('products')">
+            <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Total Products</div>
+            <div style="font-size:28px; font-weight:900; margin-top:8px;">${PRODUCTS.length}</div>
+          </div>
+          <div class="admin-kpi" style="cursor:pointer;" onclick="setAdminTab('customers')">
+            <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Total Customers</div>
+            <div style="font-size:28px; font-weight:900; margin-top:8px;">${CUSTOMERS.length}</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div class="admin-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h2 style="font-size:18px; font-weight:800;">Recent Orders</h2>
+              <button type="button" class="admin-btn-sm" onclick="setAdminTab('orders')">Manage Orders &rarr;</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Order #</th><th>Customer</th><th>Status</th><th style="text-align:right;">Total</th></tr></thead>
+                <tbody>
+                  ${ORDERS.slice(0, 6).map((o) => `
+                    <tr>
+                      <td style="font-family:monospace; font-weight:700;">${esc(o.orderNumber)}</td>
+                      <td>${esc(o.customer)}</td>
+                      <td><span class="admin-pill ${o.orderStatus === "delivered" ? "green" : o.orderStatus === "cancelled" ? "red" : "orange"}">${esc(o.orderStatus)}</span></td>
+                      <td style="text-align:right; font-weight:700;">${inr(o.total)}</td>
+                    </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h2 style="font-size:18px; font-weight:800;">Low Stock Alerts (&le; 15)</h2>
+              <button type="button" class="admin-btn-sm" onclick="setAdminTab('inventory')">Inventory &rarr;</button>
+            </div>
+            ${lowStock.length === 0 ? `<p style="color:var(--muted); font-size:13px; padding:16px 0;">All products have healthy inventory (&gt; 15 units).</p>` : `
+              <div style="display:grid; gap:10px;">
+                ${lowStock.map((p) => `
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid #f1f1f2; padding-bottom:10px;">
+                    <div style="min-width:0;">
+                      <div style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(p.name)}</div>
+                      <div style="font-size:11px; color:var(--muted);">${esc(p.catName)}</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                      <span class="admin-pill ${Number(p.stock) === 0 ? "red" : "orange"}">${p.stock} left</span>
+                      <button type="button" class="admin-btn-sm" onclick="quickRestock('${esc(p.id)}', 10)">+10</button>
+                    </div>
+                  </div>`).join("")}
+              </div>`}
+          </div>
+        </div>`;
+    }
+
+    function openAddProductForm() {
+      activeAdminTab = "products";
+      editingProductId = null;
+      pendingImgDataUrl = "";
+      showProductForm = true;
+      renderAdmin();
+    }
+
+    function startEditProduct(id) {
+      editingProductId = id;
+      pendingImgDataUrl = "";
+      showProductForm = true;
+      renderAdmin();
+    }
+
+    function saveProductFromForm(e) {
+      e.preventDefault();
+      const name = document.getElementById("apName").value.trim();
+      const catSlug = document.getElementById("apCat").value;
+      const catObj = CATEGORIES.find((c) => c.slug === catSlug) || CATEGORIES[0];
+      const regular = Math.max(1, Number(document.getElementById("apRegular").value));
+      const discountRaw = document.getElementById("apDiscount").value.trim();
+      const discount = discountRaw === "" ? regular : Math.max(1, Math.min(regular, Number(discountRaw)));
+      const stock = Math.max(0, Math.floor(Number(document.getElementById("apStock").value)));
+      const sku = document.getElementById("apSku").value.trim() || `SV-${Math.floor(200 + Math.random() * 799)}`;
+      const imgUrl = safeImg(pendingImgDataUrl || document.getElementById("apImg").value.trim() || (catObj ? catObj.img : ""));
+      const desc = document.getElementById("apDesc").value.trim() || "Curated ShopVanta quality essential.";
+      const featured = document.getElementById("apFeatured").checked;
+
+      if (editingProductId) {
+        PRODUCTS = PRODUCTS.map((p) =>
+          p.id === editingProductId
+            ? { ...p, name, sku, featured, cat: catObj.slug, catName: catObj.name, regular, discount, stock, desc, imgs: [imgUrl, catObj.img] }
+            : p
+        );
+        showToast(`Updated "${name}"`);
+      } else {
+        PRODUCTS.unshift({
+          id: "p-" + Date.now(),
+          sku,
+          featured,
+          name,
+          cat: catObj.slug,
+          catName: catObj.name,
+          regular,
+          discount,
+          stock,
+          desc,
+          imgs: [imgUrl, catObj.img],
+        });
+        showToast(`Added "${name}" to catalog`);
+      }
+
+      showProductForm = false;
+      editingProductId = null;
+      pendingImgDataUrl = "";
+      saveAdminStore();
+      refreshAllStorefrontUI();
+      renderAdmin();
+    }
+
+    function toggleProductFeatured(id) {
+      PRODUCTS = PRODUCTS.map((p) => (p.id === id ? { ...p, featured: !p.featured } : p));
+      saveAdminStore();
+      refreshAllStorefrontUI();
+      renderAdmin();
+    }
+
+    function deleteAdminProduct(id) {
+      const prod = PRODUCTS.find((p) => p.id === id);
+      if (!prod) return;
+      if (!window.confirm(`Delete "${prod.name}" from ShopVanta?`)) return;
+      PRODUCTS = PRODUCTS.filter((p) => p.id !== id);
+      saveAdminStore();
+      refreshAllStorefrontUI();
+      renderAdmin();
+      showToast(`Deleted "${prod.name}"`);
+    }
+
+    function renderAdminProducts() {
+      const ep = editingProductId ? PRODUCTS.find((p) => p.id === editingProductId) : null;
+      const q = adminSearch.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        if (adminCatFilter && p.cat !== adminCatFilter) return false;
+        if (adminFeaturedOnly && !p.featured) return false;
+        if (q && !p.name.toLowerCase().includes(q) && !String(p.sku || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      return `
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow">Catalog Management</span>
+            <h1 style="font-size:26px; font-weight:900;">Products (${PRODUCTS.length})</h1>
+          </div>
+          <button type="button" class="btn-primary" onclick="${showProductForm ? "showProductForm=false; editingProductId=null; renderAdmin();" : "openAddProductForm();"}">
+            ${showProductForm ? "Cancel Form" : "+ Add New Product"}
+          </button>
+        </div>
+
+        ${showProductForm ? `
+          <form class="admin-card" onsubmit="saveProductFromForm(event)">
+            <h2 style="font-size:18px; font-weight:800; margin-bottom:14px;">${ep ? `Edit Product: ${esc(ep.name)}` : "Create New Product"}</h2>
+            <div class="grid-2" style="gap:14px;">
+              <div class="field-group">
+                <label>Product Name *</label>
+                <input id="apName" required value="${esc(ep ? ep.name : "")}" placeholder="e.g. VantaSilk Merino Polo" />
+              </div>
+              <div class="field-group">
+                <label>Category *</label>
+                <select id="apCat">
+                  ${CATEGORIES.map((c) => `<option value="${esc(c.slug)}" ${ep && ep.cat === c.slug ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Regular Price (INR) *</label>
+                <input id="apRegular" type="number" min="1" required value="${ep ? ep.regular : 2999}" />
+              </div>
+              <div class="field-group">
+                <label>Discount Price (INR)</label>
+                <input id="apDiscount" type="number" min="1" value="${ep ? ep.discount : 2399}" />
+              </div>
+              <div class="field-group">
+                <label>Stock Quantity *</label>
+                <input id="apStock" type="number" min="0" required value="${ep ? ep.stock : 25}" />
+              </div>
+              <div class="field-group">
+                <label>SKU</label>
+                <input id="apSku" value="${esc(ep ? ep.sku || "" : "")}" placeholder="SV-201" />
+              </div>
+              <div class="field-group">
+                <label>Image Path or URL</label>
+                <input id="apImg" value="${esc(ep && ep.imgs && ep.imgs[0] ? ep.imgs[0] : "./public/images/hero-showcase.jpg")}" />
+              </div>
+              <div class="field-group">
+                <label>Or Upload Image File</label>
+                <input type="file" accept="image/*" onchange="handleAdminImgUpload(this, 'apImg', 'product')" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Product Description *</label>
+              <textarea id="apDesc" rows="3" required>${esc(ep ? ep.desc : "")}</textarea>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+              <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; cursor:pointer;">
+                <input id="apFeatured" type="checkbox" ${!ep || ep.featured ? "checked" : ""} />
+                Mark as Featured Product
+              </label>
+              <button type="submit" class="btn-primary">${ep ? "Save Product Changes" : "Create Product"}</button>
+            </div>
+          </form>` : ""}
+
+        <div class="admin-card">
+          <div class="admin-toolbar">
+            <input class="admin-input" style="flex:1; min-width:200px;" placeholder="Search by name or SKU..." value="${esc(adminSearch)}" oninput="adminSearch=this.value; renderAdmin();" />
+            <select class="admin-select" onchange="adminCatFilter=this.value; renderAdmin();">
+              <option value="">All Categories</option>
+              ${CATEGORIES.map((c) => `<option value="${esc(c.slug)}" ${adminCatFilter === c.slug ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
+            </select>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; cursor:pointer;">
+              <input type="checkbox" ${adminFeaturedOnly ? "checked" : ""} onchange="adminFeaturedOnly=this.checked; renderAdmin();" />
+              Featured Only
+            </label>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Featured</th><th style="text-align:right;">Actions</th></tr></thead>
+              <tbody>
+                ${filtered.length === 0 ? `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:28px;">No products match your filters.</td></tr>` :
+                  filtered.map((p) => `
+                    <tr>
+                      <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                          <img src="${esc(safeImg(p.imgs && p.imgs[0]))}" alt="${esc(p.name)}" width="42" height="42" style="border-radius:10px; object-fit:cover; border:1px solid var(--border); flex-shrink:0;" />
+                          <div>
+                            <div style="font-weight:700;">${esc(p.name)}</div>
+                            <div style="font-size:11px; color:var(--muted);">${esc(p.sku || p.id)}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="admin-pill gray">${esc(p.catName)}</span></td>
+                      <td><strong>${inr(p.discount)}</strong> ${p.discount < p.regular ? `<span style="text-decoration:line-through; color:var(--muted); font-size:11px;">${inr(p.regular)}</span>` : ""}</td>
+                      <td><span class="admin-pill ${Number(p.stock) === 0 ? "red" : Number(p.stock) <= 10 ? "orange" : "green"}">${p.stock}</span></td>
+                      <td>
+                        <button type="button" class="admin-btn-sm" style="${p.featured ? "background:#fff7ed;border-color:#fb923c;color:#c2410c;" : ""}" onclick="toggleProductFeatured('${esc(p.id)}')">
+                          ${p.featured ? "&#9733; Featured" : "Standard"}
+                        </button>
+                      </td>
+                      <td style="text-align:right; white-space:nowrap;">
+                        <button type="button" class="admin-btn-sm" onclick="startEditProduct('${esc(p.id)}')">Edit</button>
+                        <button type="button" class="admin-btn-sm danger" onclick="deleteAdminProduct('${esc(p.id)}')">Delete</button>
+                      </td>
+                    </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function saveCategoryFromForm(e) {
+      e.preventDefault();
+      const name = document.getElementById("acName").value.trim();
+      const slugInput = document.getElementById("acSlug").value.trim();
+      const slug = slugify(slugInput || name);
+      const img = safeImg(pendingCatImgDataUrl || document.getElementById("acImg").value.trim() || "./public/images/hero-showcase.jpg");
+      const desc = document.getElementById("acDesc").value.trim() || `${name} essentials curated by ShopVanta.`;
+
+      if (editingCategorySlug) {
+        CATEGORIES = CATEGORIES.map((c) => (c.slug === editingCategorySlug ? { ...c, name, slug, img, desc } : c));
+        PRODUCTS = PRODUCTS.map((p) => (p.cat === editingCategorySlug ? { ...p, cat: slug, catName: name } : p));
+        showToast(`Updated category "${name}"`);
+      } else {
+        if (CATEGORIES.some((c) => c.slug === slug)) {
+          showToast("A category with that slug already exists");
+          return;
+        }
+        CATEGORIES.push({ slug, name, img, desc });
+        showToast(`Created category "${name}"`);
+      }
+      editingCategorySlug = null;
+      pendingCatImgDataUrl = "";
+      saveAdminStore();
+      refreshAllStorefrontUI();
+      renderAdmin();
+    }
+
+    function deleteAdminCategory(slug) {
+      const cat = CATEGORIES.find((c) => c.slug === slug);
+      if (!cat) return;
+      const inUse = PRODUCTS.filter((p) => p.cat === slug).length;
+      if (inUse > 0) {
+        showToast(`Cannot delete "${cat.name}" while ${inUse} products belong to it`);
+        return;
+      }
+      if (!window.confirm(`Delete category "${cat.name}"?`)) return;
+      CATEGORIES = CATEGORIES.filter((c) => c.slug !== slug);
+      saveAdminStore();
+      refreshAllStorefrontUI();
+      renderAdmin();
+      showToast(`Deleted "${cat.name}"`);
+    }
+
+    function renderAdminCategories() {
+      const ec = editingCategorySlug ? CATEGORIES.find((c) => c.slug === editingCategorySlug) : null;
+      return `
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow">Taxonomy</span>
+            <h1 style="font-size:26px; font-weight:900;">Categories (${CATEGORIES.length})</h1>
+          </div>
+        </div>
+        <div class="grid-2" style="align-items:start;">
+          <form class="admin-card" onsubmit="saveCategoryFromForm(event)">
+            <h2 style="font-size:18px; font-weight:800; margin-bottom:14px;">${ec ? `Edit: ${esc(ec.name)}` : "Add New Category"}</h2>
+            <div class="field-group">
+              <label>Category Name *</label>
+              <input id="acName" required value="${esc(ec ? ec.name : "")}" placeholder="e.g. Smart Home" />
+            </div>
+            <div class="field-group">
+              <label>URL Slug</label>
+              <input id="acSlug" value="${esc(ec ? ec.slug : "")}" placeholder="auto-generated-from-name" />
+            </div>
+            <div class="field-group">
+              <label>Category Image Path</label>
+              <input id="acImg" value="${esc(ec ? ec.img : "./public/images/hero-showcase.jpg")}" />
+            </div>
+            <div class="field-group">
+              <label>Upload Category Image</label>
+              <input type="file" accept="image/*" onchange="handleAdminImgUpload(this, 'acImg', 'category')" />
+            </div>
+            <div class="field-group">
+              <label>Description</label>
+              <textarea id="acDesc" rows="2">${esc(ec ? ec.desc : "")}</textarea>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button type="submit" class="btn-primary">${ec ? "Update Category" : "Create Category"}</button>
+              ${ec ? `<button type="button" class="admin-btn-sm" onclick="editingCategorySlug=null; renderAdmin();">Cancel</button>` : ""}
+            </div>
+          </form>
+
+          <div class="admin-card">
+            <h2 style="font-size:18px; font-weight:800; margin-bottom:14px;">Existing Categories</h2>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Category</th><th>Products</th><th style="text-align:right;">Actions</th></tr></thead>
+                <tbody>
+                  ${CATEGORIES.map((c) => {
+                    const cnt = PRODUCTS.filter((p) => p.cat === c.slug).length;
+                    return `
+                      <tr>
+                        <td>
+                          <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="${esc(safeImg(c.img))}" alt="${esc(c.name)}" width="38" height="38" style="border-radius:8px; object-fit:cover;" />
+                            <div>
+                              <div style="font-weight:700;">${esc(c.name)}</div>
+                              <div style="font-size:11px; color:var(--muted);">/${esc(c.slug)}</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="admin-pill gray">${cnt} items</span></td>
+                        <td style="text-align:right; white-space:nowrap;">
+                          <button type="button" class="admin-btn-sm" onclick="editingCategorySlug='${esc(c.slug)}'; pendingCatImgDataUrl=''; renderAdmin();">Edit</button>
+                          <button type="button" class="admin-btn-sm danger" onclick="deleteAdminCategory('${esc(c.slug)}')">Delete</button>
+                        </td>
+                      </tr>`;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function updateOrderStatus(id, field, value) {
+      ORDERS = ORDERS.map((o) => (o.id === id ? { ...o, [field]: value } : o));
+      saveAdminStore();
+      renderAdmin();
+      showToast("Order updated");
+    }
+
+    function renderAdminOrders() {
+      const filtered = ORDERS.filter((o) => adminOrderFilter === "all" || o.orderStatus === adminOrderFilter);
+      return `
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow">Fulfillment</span>
+            <h1 style="font-size:26px; font-weight:900;">Order Management (${ORDERS.length})</h1>
+          </div>
+          <select class="admin-select" onchange="adminOrderFilter=this.value; renderAdmin();">
+            <option value="all" ${adminOrderFilter === "all" ? "selected" : ""}>All Order Statuses</option>
+            <option value="pending" ${adminOrderFilter === "pending" ? "selected" : ""}>Pending</option>
+            <option value="confirmed" ${adminOrderFilter === "confirmed" ? "selected" : ""}>Confirmed</option>
+            <option value="processing" ${adminOrderFilter === "processing" ? "selected" : ""}>Processing</option>
+            <option value="shipped" ${adminOrderFilter === "shipped" ? "selected" : ""}>Shipped</option>
+            <option value="delivered" ${adminOrderFilter === "delivered" ? "selected" : ""}>Delivered</option>
+            <option value="cancelled" ${adminOrderFilter === "cancelled" ? "selected" : ""}>Cancelled</option>
+          </select>
+        </div>
+        <div class="admin-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Order #</th><th>Customer</th><th>Items</th><th>Payment</th><th>Order Status</th><th style="text-align:right;">Total</th></tr></thead>
+              <tbody>
+                ${filtered.map((o) => `
+                  <tr>
+                    <td>
+                      <div style="font-family:monospace; font-weight:800;">${esc(o.orderNumber)}</div>
+                      <div style="font-size:11px; color:var(--muted);">${esc(o.date)}</div>
+                    </td>
+                    <td>
+                      <div style="font-weight:700;">${esc(o.customer)}</div>
+                      <div style="font-size:11px; color:var(--muted);">${esc(o.city)} &middot; ${esc(o.phone)}</div>
+                    </td>
+                    <td style="max-width:240px;">${esc(o.itemsSummary)}</td>
+                    <td>
+                      <div style="font-size:11px; font-weight:700; text-transform:uppercase; margin-bottom:4px;">${esc(o.paymentMethod)}</div>
+                      <select class="admin-select" style="padding:4px 8px; font-size:11px;" onchange="updateOrderStatus('${esc(o.id)}', 'paymentStatus', this.value)">
+                        <option value="pending" ${o.paymentStatus === "pending" ? "selected" : ""}>pending</option>
+                        <option value="paid" ${o.paymentStatus === "paid" ? "selected" : ""}>paid</option>
+                      </select>
+                    </td>
+                    <td>
+                      <select class="admin-select" style="padding:5px 8px; font-size:12px;" onchange="updateOrderStatus('${esc(o.id)}', 'orderStatus', this.value)">
+                        ${["pending","confirmed","processing","shipped","delivered","cancelled"].map((s) => `<option value="${s}" ${o.orderStatus === s ? "selected" : ""}>${s}</option>`).join("")}
+                      </select>
+                    </td>
+                    <td style="text-align:right; font-weight:800;">${inr(o.total)}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function quickRestock(id, delta) {
+      PRODUCTS = PRODUCTS.map((p) => (p.id === id ? { ...p, stock: Math.max(0, Number(p.stock) + delta) } : p));
+      saveAdminStore();
+      refreshAllStorefrontUI();
+      renderAdmin();
+      showToast("Stock updated");
+    }
+
+    function saveStockInput(id) {
+      const el = document.getElementById("stk-" + id);
+      if (!el) return;
+      const val = Math.max(0, Math.floor(Number(el.value || 0)));
+      PRODUCTS = PRODUCTS.map((p) => (p.id === id ? { ...p, stock: val } : p));
+      saveAdminStore();
+      refreshAllStorefrontUI();
+      renderAdmin();
+      showToast("Inventory saved");
+    }
+
+    function renderAdminInventory() {
+      const lowCount = PRODUCTS.filter((p) => Number(p.stock) > 0 && Number(p.stock) <= 10).length;
+      const outCount = PRODUCTS.filter((p) => Number(p.stock) === 0).length;
+      return `
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow">Stock Control</span>
+            <h1 style="font-size:26px; font-weight:900;">Inventory Management</h1>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="admin-kpi"><div style="font-size:11px; font-weight:800; color:var(--muted);">TOTAL SKUS</div><div style="font-size:26px; font-weight:900; margin-top:6px;">${PRODUCTS.length}</div></div>
+          <div class="admin-kpi"><div style="font-size:11px; font-weight:800; color:#c2410c;">LOW STOCK (&le; 10)</div><div style="font-size:26px; font-weight:900; margin-top:6px; color:#ea580c;">${lowCount}</div></div>
+          <div class="admin-kpi"><div style="font-size:11px; font-weight:800; color:#b91c1c;">OUT OF STOCK</div><div style="font-size:26px; font-weight:900; margin-top:6px; color:#dc2626;">${outCount}</div></div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Product</th><th>SKU</th><th>Status</th><th>Stock Quantity</th><th style="text-align:right;">Quick Actions</th></tr></thead>
+              <tbody>
+                ${PRODUCTS.map((p) => `
+                  <tr>
+                    <td><strong>${esc(p.name)}</strong><div style="font-size:11px; color:var(--muted);">${esc(p.catName)}</div></td>
+                    <td style="font-family:monospace;">${esc(p.sku || p.id)}</td>
+                    <td><span class="admin-pill ${Number(p.stock) === 0 ? "red" : Number(p.stock) <= 10 ? "orange" : "green"}">${Number(p.stock) === 0 ? "Out of Stock" : Number(p.stock) <= 10 ? "Low Stock" : "Healthy"}</span></td>
+                    <td><input id="stk-${esc(p.id)}" type="number" min="0" class="admin-input" style="width:90px; padding:6px 10px;" value="${p.stock}" /></td>
+                    <td style="text-align:right; white-space:nowrap;">
+                      <button type="button" class="admin-btn-sm" onclick="quickRestock('${esc(p.id)}', 10)">+10</button>
+                      <button type="button" class="admin-btn-sm" style="background:#0a0a0a; color:#fff; border-color:#0a0a0a;" onclick="saveStockInput('${esc(p.id)}')">Save</button>
+                    </td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function renderAdminCustomers() {
+      return `
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow">Accounts</span>
+            <h1 style="font-size:26px; font-weight:900;">Customers (${CUSTOMERS.length})</h1>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Customer</th><th>Contact</th><th>City</th><th>Role</th><th>Orders</th><th style="text-align:right;">Total Spent</th></tr></thead>
+              <tbody>
+                ${CUSTOMERS.map((c) => {
+                  const custOrders = ORDERS.filter((o) => o.email === c.email && o.orderStatus !== "cancelled");
+                  const spent = custOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+                  return `
+                    <tr>
+                      <td><strong>${esc(c.name)}</strong><div style="font-size:11px; color:var(--muted);">Joined ${esc(c.joined)}</div></td>
+                      <td><div>${esc(c.email)}</div><div style="font-size:11px; color:var(--muted);">${esc(c.phone)}</div></td>
+                      <td>${esc(c.city)}</td>
+                      <td><span class="admin-pill ${c.role === "admin" ? "orange" : "gray"}">${esc(c.role)}</span></td>
+                      <td>${custOrders.length}</td>
+                      <td style="text-align:right; font-weight:800;">${inr(spent)}</td>
+                    </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function openAddBlogForm() {
+      editingBlogId = null;
+      pendingBlogImgDataUrl = "";
+      showBlogForm = true;
+      renderAdmin();
+    }
+
+    function startEditBlog(id) {
+      editingBlogId = id;
+      pendingBlogImgDataUrl = "";
+      showBlogForm = true;
+      renderAdmin();
+    }
+
+    function saveBlogFromForm(e) {
+      e.preventDefault();
+      const title = document.getElementById("abTitle").value.trim();
+      const cat = document.getElementById("abCat").value.trim() || "Editorial";
+      const author = document.getElementById("abAuthor").value.trim() || "ShopVanta Editorial";
+      const img = safeImg(pendingBlogImgDataUrl || document.getElementById("abImg").value.trim() || "./public/images/blog/capsule-wardrobe.jpg");
+      const excerpt = document.getElementById("abExcerpt").value.trim();
+      const body = document.getElementById("abBody").value.trim();
+      const date = new Date().toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
+
+      if (editingBlogId) {
+        BLOGS = BLOGS.map((b) => (b.id === editingBlogId ? { ...b, title, cat, author, img, excerpt, body } : b));
+        showToast("Blog article updated");
+      } else {
+        BLOGS.unshift({ id: "b-" + Date.now(), cat, author, date, title, img, excerpt, body });
+        showToast("Blog article published");
+      }
+      showBlogForm = false;
+      editingBlogId = null;
+      pendingBlogImgDataUrl = "";
+      saveAdminStore();
+      refreshAllStorefrontUI();
+      renderAdmin();
+    }
+
+    function deleteAdminBlog(id) {
+      const post = BLOGS.find((b) => b.id === id);
+      if (!post) return;
+      if (!window.confirm(`Delete blog post "${post.title}"?`)) return;
+      BLOGS = BLOGS.filter((b) => b.id !== id);
+      saveAdminStore();
+      refreshAllStorefrontUI();
+      renderAdmin();
+      showToast("Blog article deleted");
+    }
+
+    function renderAdminBlogs() {
+      const eb = editingBlogId ? BLOGS.find((b) => b.id === editingBlogId) : null;
+      return `
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow">Content &amp; SEO</span>
+            <h1 style="font-size:26px; font-weight:900;">Blog Management (${BLOGS.length})</h1>
+          </div>
+          <button type="button" class="btn-primary" onclick="${showBlogForm ? "showBlogForm=false; editingBlogId=null; renderAdmin();" : "openAddBlogForm();"}">
+            ${showBlogForm ? "Cancel Form" : "+ Write New Article"}
+          </button>
+        </div>
+
+        ${showBlogForm ? `
+          <form class="admin-card" onsubmit="saveBlogFromForm(event)">
+            <h2 style="font-size:18px; font-weight:800; margin-bottom:14px;">${eb ? "Edit Blog Article" : "Publish New Article"}</h2>
+            <div class="grid-2" style="gap:14px;">
+              <div class="field-group">
+                <label>Article Title *</label>
+                <input id="abTitle" required value="${esc(eb ? eb.title : "")}" placeholder="e.g. Summer Linen Guide 2026" />
+              </div>
+              <div class="field-group">
+                <label>Category *</label>
+                <input id="abCat" required value="${esc(eb ? eb.cat : "Fashion")}" />
+              </div>
+              <div class="field-group">
+                <label>Author Name *</label>
+                <input id="abAuthor" required value="${esc(eb ? eb.author : "ShopVanta Editorial")}" />
+              </div>
+              <div class="field-group">
+                <label>Featured Image Path</label>
+                <input id="abImg" value="${esc(eb ? eb.img : "./public/images/blog/capsule-wardrobe.jpg")}" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Or Upload Featured Image</label>
+              <input type="file" accept="image/*" onchange="handleAdminImgUpload(this, 'abImg', 'blog')" />
+            </div>
+            <div class="field-group">
+              <label>Excerpt *</label>
+              <input id="abExcerpt" required value="${esc(eb ? eb.excerpt : "")}" placeholder="Short summary shown on blog cards..." />
+            </div>
+            <div class="field-group">
+              <label>Article Content *</label>
+              <textarea id="abBody" rows="4" required>${esc(eb ? eb.body : "")}</textarea>
+            </div>
+            <button type="submit" class="btn-primary">${eb ? "Update Article" : "Publish Article"}</button>
+          </form>` : ""}
+
+        <div class="admin-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Article</th><th>Category</th><th>Author</th><th>Published</th><th style="text-align:right;">Actions</th></tr></thead>
+              <tbody>
+                ${BLOGS.map((b) => `
+                  <tr>
+                    <td>
+                      <div style="display:flex; align-items:center; gap:10px;">
+                        <img src="${esc(safeImg(b.img))}" alt="${esc(b.title)}" width="52" height="36" style="border-radius:8px; object-fit:cover; flex-shrink:0;" />
+                        <strong style="max-width:340px;">${esc(b.title)}</strong>
+                      </div>
+                    </td>
+                    <td><span class="admin-pill gray">${esc(b.cat)}</span></td>
+                    <td>${esc(b.author)}</td>
+                    <td style="color:var(--muted);">${esc(b.date)}</td>
+                    <td style="text-align:right; white-space:nowrap;">
+                      <button type="button" class="admin-btn-sm" onclick="startEditBlog('${esc(b.id)}')">Edit</button>
+                      <button type="button" class="admin-btn-sm danger" onclick="deleteAdminBlog('${esc(b.id)}')">Delete</button>
+                    </td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function updateMessageStatus(id, status) {
+      MESSAGES = MESSAGES.map((m) => (m.id === id ? { ...m, status } : m));
+      saveAdminStore();
+      renderAdmin();
+      showToast(`Message marked ${status}`);
+    }
+
+    function deleteAdminMessage(id) {
+      if (!window.confirm("Delete this contact message?")) return;
+      MESSAGES = MESSAGES.filter((m) => m.id !== id);
+      saveAdminStore();
+      renderAdmin();
+      showToast("Message deleted");
+    }
+
+    function renderAdminMessages() {
+      const filtered = MESSAGES.filter((m) => adminMsgFilter === "all" || m.status === adminMsgFilter);
+      return `
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow">Support Inbox</span>
+            <h1 style="font-size:26px; font-weight:900;">Contact Messages (${MESSAGES.length})</h1>
+          </div>
+          <select class="admin-select" onchange="adminMsgFilter=this.value; renderAdmin();">
+            <option value="all" ${adminMsgFilter === "all" ? "selected" : ""}>All Messages</option>
+            <option value="new" ${adminMsgFilter === "new" ? "selected" : ""}>New / Unread</option>
+            <option value="read" ${adminMsgFilter === "read" ? "selected" : ""}>Read</option>
+            <option value="resolved" ${adminMsgFilter === "resolved" ? "selected" : ""}>Resolved</option>
+          </select>
+        </div>
+        ${filtered.length === 0 ? `<div class="admin-card"><p style="color:var(--muted);">No contact messages in this view.</p></div>` : `
+          <div style="display:grid; gap:14px;">
+            ${filtered.map((m) => `
+              <div class="admin-card" style="margin-bottom:0;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:10px;">
+                  <div>
+                    <strong style="font-size:15px;">${esc(m.name)}</strong>
+                    <span class="admin-pill ${m.status === "new" ? "orange" : m.status === "resolved" ? "green" : "gray"}" style="margin-left:8px;">${esc(m.status)}</span>
+                    <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(m.email)} &middot; ${esc(m.phone)} &middot; ${esc(m.date)}</div>
+                  </div>
+                  <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" class="admin-btn-sm" onclick="updateMessageStatus('${esc(m.id)}', 'read')">Mark Read</button>
+                    <button type="button" class="admin-btn-sm" onclick="updateMessageStatus('${esc(m.id)}', 'resolved')">Mark Resolved</button>
+                    <button type="button" class="admin-btn-sm danger" onclick="deleteAdminMessage('${esc(m.id)}')">Delete</button>
+                  </div>
+                </div>
+                <p style="font-size:14px; color:#27272a; line-height:1.6;">${esc(m.message)}</p>
+              </div>`).join("")}
+          </div>`}`;
+    }
+
+    function renderAdmin() {
+      renderAdminSidebar();
+      const target = document.getElementById("adminMain");
+      if (!target) return;
+      if (activeAdminTab === "overview") target.innerHTML = renderAdminOverview();
+      else if (activeAdminTab === "products") target.innerHTML = renderAdminProducts();
+      else if (activeAdminTab === "categories") target.innerHTML = renderAdminCategories();
+      else if (activeAdminTab === "orders") target.innerHTML = renderAdminOrders();
+      else if (activeAdminTab === "inventory") target.innerHTML = renderAdminInventory();
+      else if (activeAdminTab === "customers") target.innerHTML = renderAdminCustomers();
+      else if (activeAdminTab === "blogs") target.innerHTML = renderAdminBlogs();
+      else if (activeAdminTab === "messages") target.innerHTML = renderAdminMessages();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeCart();
+        closeModal();
+      }
+    });
+
+    // Boot
+    refreshAllStorefrontUI();
+  </script>
+</body>
+</html>

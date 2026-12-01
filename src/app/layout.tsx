@@ -1,0 +1,98 @@
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+import "./globals.css";
+import { CartProvider } from "@/context/CartContext";
+import { CartDrawer } from "@/components/layout/CartDrawer";
+import { GoogleIntegrations } from "@/components/analytics/GoogleIntegrations";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  DEFAULT_DESCRIPTION,
+  SITE_NAME,
+  SITE_TAGLINE,
+  buildLocalBusinessJsonLd,
+  buildOrganizationJsonLd,
+  buildWebsiteJsonLd,
+  getSiteUrl,
+} from "@/lib/seo";
+
+const inter = localFont({
+  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
+
+const jakarta = localFont({
+  src: "../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
+  variable: "--font-jakarta",
+  weight: "200 800",
+  display: "swap",
+});
+
+const mono = localFont({
+  src: "../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+  variable: "--font-mono",
+  weight: "100 800",
+  display: "swap",
+});
+
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim() || "";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  icons: {
+    icon: "/images/shopvanta-icon.png",
+    apple: "/images/shopvanta-icon.png",
+  },
+  verification: gscVerification ? { google: gscVerification } : undefined,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: "/images/og-default.jpg",
+        width: 1200,
+        height: 630,
+        alt: "ShopVanta — Shop Smart. Live Better.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/images/og-default.jpg"],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${inter.variable} ${jakarta.variable} ${mono.variable}`}
+    >
+      <body className="min-h-screen bg-white text-neutral-950 antialiased selection:bg-orange-500 selection:text-white">
+        <JsonLd data={buildOrganizationJsonLd()} />
+        <JsonLd data={buildLocalBusinessJsonLd()} />
+        <JsonLd data={buildWebsiteJsonLd()} />
+        <GoogleIntegrations />
+        <CartProvider>
+          {children}
+          <CartDrawer />
+        </CartProvider>
+      </body>
+    </html>
+  );
+}

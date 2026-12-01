@@ -1,0 +1,75 @@
+import { describe, expect, it } from "vitest";
+import {
+  buildBlogPostingJsonLd,
+  buildBreadcrumbJsonLd,
+  buildMetadata,
+  buildOrganizationJsonLd,
+  buildProductJsonLd,
+  buildWebsiteJsonLd,
+  getSiteUrl,
+} from "@/lib/seo";
+import { FALLBACK_BLOG_POSTS, FALLBACK_CATEGORIES, FALLBACK_PRODUCTS } from "@/lib/seed-fallback";
+
+describe("Technical SEO & Structured Data Builders", () => {
+  it("generates Organization and WebSite JSON-LD schemas", () => {
+    const org = buildOrganizationJsonLd();
+    expect(org["@type"]).toBe("Organization");
+    expect(org.name).toBe("ShopVanta");
+    expect(org.slogan).toBe("Shop Smart. Live Better.");
+
+    const website = buildWebsiteJsonLd();
+    expect(website["@type"]).toBe("WebSite");
+    expect(website.potentialAction["@type"]).toBe("SearchAction");
+  });
+
+  it("generates valid Product JSON-LD with Offer and AggregateRating", () => {
+    const product = FALLBACK_PRODUCTS[0];
+    const category = FALLBACK_CATEGORIES[0];
+    const schema = buildProductJsonLd(product, category);
+
+    expect(schema["@type"]).toBe("Product");
+    expect(schema.name).toBe(product.name);
+    const offers = schema.offers as Record<string, unknown>;
+    expect(offers.priceCurrency).toBe("INR");
+    expect(offers.price).toBe("2999.00");
+    expect(offers.availability).toBe("https://schema.org/InStock");
+  });
+
+  it("generates BreadcrumbList and BlogPosting schemas", () => {
+    const bc = buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Electronics", path: "/category/electronics" },
+    ]);
+    expect(bc["@type"]).toBe("BreadcrumbList");
+    expect(bc.itemListElement).toHaveLength(2);
+
+    const blogSchema = buildBlogPostingJsonLd(FALLBACK_BLOG_POSTS[0]);
+    expect(blogSchema["@type"]).toBe("BlogPosting");
+    expect(blogSchema.headline).toBe(FALLBACK_BLOG_POSTS[0].title);
+  });
+
+  it("builds unique canonical and Open Graph metadata", () => {
+    const meta = buildMetadata({
+      title: "Electronics",
+      description: "Shop electronics",
+      path: "/category/electronics",
+    });
+    expect(meta.alternates?.canonical).toContain("/category/electronics");
+    expect(meta.openGraph?.title).toBe("Electronics");
+  });
+
+  it("falls back to RENDER_EXTERNAL_URL when NEXT_PUBLIC_SITE_URL is unset", () => {
+    const prevSite = process.env.NEXT_PUBLIC_SITE_URL;
+    const prevRender = process.env.RENDER_EXTERNAL_URL;
+    try {
+      delete process.env.NEXT_PUBLIC_SITE_URL;
+      process.env.RENDER_EXTERNAL_URL = "https://shopvanta.onrender.com/";
+      expect(getSiteUrl()).toBe("https://shopvanta.onrender.com");
+    } finally {
+      if (prevSite === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+      else process.env.NEXT_PUBLIC_SITE_URL = prevSite;
+      if (prevRender === undefined) delete process.env.RENDER_EXTERNAL_URL;
+      else process.env.RENDER_EXTERNAL_URL = prevRender;
+    }
+  });
+});

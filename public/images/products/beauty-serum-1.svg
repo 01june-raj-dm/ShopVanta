@@ -1,0 +1,5 @@
+<svg width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="500" height="500" fill="#F5F5F5"/>
+  <circle cx="250" cy="250" r="175" fill="#FFFFFF"/>
+  <rect x="194" y="186" width="112" height="196" rx="24" fill="#EA580C"/><rect x="220" y="132" width="60" height="54" rx="10" fill="#171717"/><rect x="236" y="96" width="28" height="38" rx="8" fill="#0A0A0A"/><rect x="212" y="232" width="76" height="96" rx="12" fill="#FFFFFF"/><text x="226" y="286" fill="#0A0A0A" font-family="Arial, sans-serif" font-size="22" font-weight="800">VIT C</text>
+</svg>

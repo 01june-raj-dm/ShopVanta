@@ -38,6 +38,7 @@ npm run build
 ```
 
 ## Documentation & Deployment
+- **Live Website (Render):** https://shopvanta.onrender.com
 - **GitHub Repository:** https://github.com/01june-raj-dm/ShopVanta
 - **Deploy to Render (Blueprint):** https://render.com/deploy?repo=https://github.com/01june-raj-dm/ShopVanta
 - [System Architecture & Tech Stack](docs/ARCHITECTURE.md)

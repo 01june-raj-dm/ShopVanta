@@ -11,6 +11,7 @@
     "@context": "https://schema.org",
     "@type": "Store",
     "name": "ShopVanta",
+    "url": "https://shopvanta.onrender.com",
     "description": "Shop Smart. Live Better. Multi-category shopping platform.",
     "telephone": "+91-7202011313",
     "email": "rajkalola082@gmail.com",
@@ -1268,7 +1269,7 @@
       </div>
       <div style="border-top:1px solid #27272a; padding-top:16px; display:grid; gap:6px; margin-top:20px;">
         <button type="button" class="admin-nav-btn" onclick="closeAdminPanel()">&larr; View Storefront</button>
-        <a href="http://localhost:3000/admin" class="admin-nav-btn" target="_blank" rel="noopener noreferrer">Next.js Live /admin &rarr;</a>
+        <a href="https://shopvanta.onrender.com/admin" class="admin-nav-btn" target="_blank" rel="noopener noreferrer">Live Render /admin &rarr;</a>
         <button type="button" class="admin-nav-btn" style="color:#fb923c;" onclick="resetAdminData()">Reset Demo Data</button>
       </div>
     </aside>
@@ -1653,8 +1654,8 @@
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn-primary" onclick="closeModal(); openAdminPanel('overview');">Open Admin Panel</button>
-          <a href="http://localhost:3000/login" class="btn-outline-light" style="background:#0a0a0a;">Next.js Sign In</a>
-          <a href="http://localhost:3000/register" class="btn-outline-light" style="background:#fff; color:#0a0a0a; border-color:#d4d4d8;">Create Account</a>
+          <a href="https://shopvanta.onrender.com/login" target="_blank" rel="noopener noreferrer" class="btn-outline-light" style="background:#0a0a0a;">Live Site Sign In</a>
+          <a href="https://shopvanta.onrender.com/register" target="_blank" rel="noopener noreferrer" class="btn-outline-light" style="background:#fff; color:#0a0a0a; border-color:#d4d4d8;">Create Account</a>
         </div>`;
       document.getElementById("modalBackdrop").classList.add("open");
     }
@@ -1729,12 +1730,12 @@
         <span class="eyebrow">Checkout Preview</span>
         <h2 style="font-size:24px; font-weight:900; margin-bottom:8px;">Order Total: ${inr(t.total)}</h2>
         <p style="font-size:13px; color:#52525b; margin-bottom:18px;">
-          Note: To prevent simulated payments, live Razorpay Checkout &amp; PostgreSQL Cash on Delivery orders execute on the Next.js server (<code>npm run dev</code> &rarr; <code>/checkout</code>).
+          Note: To prevent simulated payments, live Razorpay Checkout &amp; PostgreSQL Cash on Delivery orders execute on your live ShopVanta server (<a href="https://shopvanta.onrender.com/checkout" target="_blank" rel="noopener noreferrer" style="color:var(--orange-dark); font-weight:700;">shopvanta.onrender.com/checkout</a>).
         </p>
         <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; font-size:13px;">
-          <strong>Run Live Checkout Locally:</strong><br/>
-          1. Configure Supabase &amp; Razorpay keys in <code>.env.local</code>.<br/>
-          2. Run <code>npm run dev</code> and open <code>http://localhost:3000/checkout</code>.
+          <strong>Complete Live Checkout:</strong><br/>
+          1. Configure Supabase &amp; Razorpay keys in Render Environment (or <code>.env.local</code> locally).<br/>
+          2. Open <a href="https://shopvanta.onrender.com/checkout" target="_blank" rel="noopener noreferrer" style="color:var(--orange-dark); font-weight:700;">https://shopvanta.onrender.com/checkout</a>.
         </div>`;
       document.getElementById("modalBackdrop").classList.add("open");
     }

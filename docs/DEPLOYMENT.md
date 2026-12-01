@@ -64,10 +64,10 @@ git push -u origin main
    - **Start Command:** `npm run start`
    - **Health Check Path:** `/api/health`
 4. Populate environment variables in Render (`NEXT_PUBLIC_SITE_URL` once assigned, Supabase keys, Razorpay keys, Google tags). Even before setting `NEXT_PUBLIC_SITE_URL`, `getSiteUrl()` reads Render's automatic `RENDER_EXTERNAL_URL`.
-5. After deploy finishes (`https://<your-service>.onrender.com`):
-   - In **Supabase → Authentication → URL Configuration**, add `https://<your-service>.onrender.com/**` to **Redirect URLs** and set Site URL.
-   - In **Razorpay Dashboard → Webhooks** *(if online payments are enabled)*, set `https://<your-service>.onrender.com/api/webhooks/razorpay`.
-   - In **Google Business Profile → Edit profile → Contact → Website**, add your live Render URL (or custom domain).
+5. After deploy finishes (`https://shopvanta.onrender.com`):
+   - In **Supabase → Authentication → URL Configuration**, add `https://shopvanta.onrender.com/**` to **Redirect URLs** and set Site URL to `https://shopvanta.onrender.com`.
+   - In **Razorpay Dashboard → Webhooks** *(if online payments are enabled)*, set `https://shopvanta.onrender.com/api/webhooks/razorpay`.
+   - In **Google Business Profile → Edit profile → Contact → Website**, add `https://shopvanta.onrender.com`.
 
 ### Option C: Deploy on Railway (`railway.json`)
 1. In Railway Dashboard, click **New Project → Deploy from GitHub repo**.

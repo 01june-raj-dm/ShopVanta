@@ -10,7 +10,6 @@ declare global {
 }
 
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID?.trim() || "";
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "";
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() || "";
 const GOOGLE_ADS_CONVERSION_LABEL =
   process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL?.trim() || "";
@@ -141,38 +140,26 @@ export function trackPurchase(params: {
 
 export function GoogleIntegrations() {
   const hasGa4 = isActiveId(GA4_ID, "G-");
-  const hasGtm = isActiveId(GTM_ID, "GTM-");
   const hasAds = isActiveId(GOOGLE_ADS_ID, "AW-");
   const primaryGtagId = hasGa4 ? GA4_ID : hasAds ? GOOGLE_ADS_ID : "";
 
+  if (!primaryGtagId) {
+    return null;
+  }
+
   return (
     <>
-      {hasGtm && (
-        <Script id="shopvanta-gtm" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');`}
-        </Script>
-      )}
-
-      {primaryGtagId && (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${primaryGtagId}`}
-            strategy="afterInteractive"
-          />
-          <Script id="shopvanta-gtag" strategy="afterInteractive">
-            {`window.dataLayer = window.dataLayer || [];
+      <Script
+        src={`https://www.googletagmanager.com/gtag/js?id=${primaryGtagId}`}
+        strategy="afterInteractive"
+      />
+      <Script id="shopvanta-gtag-config" strategy="afterInteractive">
+        {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-window.gtag = gtag;
-gtag('js', new Date());
+window.gtag = window.gtag || gtag;
 ${hasGa4 ? `gtag('config', '${GA4_ID}', { send_page_view: true });` : ""}
 ${hasAds ? `gtag('config', '${GOOGLE_ADS_ID}');` : ""}`}
-          </Script>
-        </>
-      )}
+      </Script>
     </>
   );
 }

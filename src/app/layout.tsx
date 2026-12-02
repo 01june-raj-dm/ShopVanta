@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { CartDrawer } from "@/components/layout/CartDrawer";
@@ -12,6 +13,7 @@ import {
   buildLocalBusinessJsonLd,
   buildOrganizationJsonLd,
   buildWebsiteJsonLd,
+  getGtmId,
   getSiteUrl,
 } from "@/lib/seo";
 
@@ -78,12 +80,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const gtmId = getGtmId();
+
   return (
     <html
       lang="en"
       className={`${inter.variable} ${jakarta.variable} ${mono.variable}`}
     >
       <body className="min-h-screen bg-white text-neutral-950 antialiased selection:bg-orange-500 selection:text-white">
+        <Script
+          id="shopvanta-gtm-js"
+          src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+          strategy="beforeInteractive"
+          async
+        />
+        <Script id="shopvanta-gtag-init" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('js', new Date());`}
+        </Script>
         <JsonLd data={buildOrganizationJsonLd()} />
         <JsonLd data={buildLocalBusinessJsonLd()} />
         <JsonLd data={buildWebsiteJsonLd()} />

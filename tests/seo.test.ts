@@ -6,6 +6,7 @@ import {
   buildOrganizationJsonLd,
   buildProductJsonLd,
   buildWebsiteJsonLd,
+  getGtmId,
   getSiteUrl,
 } from "@/lib/seo";
 import { FALLBACK_BLOG_POSTS, FALLBACK_CATEGORIES, FALLBACK_PRODUCTS } from "@/lib/seed-fallback";
@@ -70,6 +71,21 @@ describe("Technical SEO & Structured Data Builders", () => {
       else process.env.NEXT_PUBLIC_SITE_URL = prevSite;
       if (prevRender === undefined) delete process.env.RENDER_EXTERNAL_URL;
       else process.env.RENDER_EXTERNAL_URL = prevRender;
+    }
+  });
+
+  it("returns GTM-TTHVKSBL by default and ignores placeholder GTM IDs", () => {
+    const prevGtm = process.env.NEXT_PUBLIC_GTM_ID;
+    try {
+      delete process.env.NEXT_PUBLIC_GTM_ID;
+      expect(getGtmId()).toBe("GTM-TTHVKSBL");
+      process.env.NEXT_PUBLIC_GTM_ID = "GTM-XXXXXXX";
+      expect(getGtmId()).toBe("GTM-TTHVKSBL");
+      process.env.NEXT_PUBLIC_GTM_ID = "GTM-CUSTOM99";
+      expect(getGtmId()).toBe("GTM-CUSTOM99");
+    } finally {
+      if (prevGtm === undefined) delete process.env.NEXT_PUBLIC_GTM_ID;
+      else process.env.NEXT_PUBLIC_GTM_ID = prevGtm;
     }
   });
 });

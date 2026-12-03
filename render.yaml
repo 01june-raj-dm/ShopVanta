@@ -31,6 +31,8 @@ services:
         sync: false
       - key: NEXT_PUBLIC_GTM_ID
         value: GTM-TTHVKSBL
+      - key: NEXT_PUBLIC_ADSENSE_CLIENT_ID
+        value: ca-pub-7954370346223130
       - key: NEXT_PUBLIC_GOOGLE_ADS_ID
         sync: false
       - key: NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL

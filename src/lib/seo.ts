@@ -10,11 +10,23 @@ import { getEffectivePrice } from "./pricing";
 export const SITE_NAME = "ShopVanta";
 export const SITE_TAGLINE = "Shop Smart. Live Better.";
 export const DEFAULT_GTM_ID = "GTM-TTHVKSBL";
+export const DEFAULT_ADSENSE_CLIENT_ID = "ca-pub-7954370346223130";
+
+function resolvePublicId(envValue: string | undefined, fallback: string): string {
+  const val = envValue?.trim() || "";
+  if (!val || val.includes("XXXX")) return fallback;
+  return val;
+}
 
 export function getGtmId(): string {
-  const val = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "";
-  if (!val || val.includes("XXXX")) return DEFAULT_GTM_ID;
-  return val;
+  return resolvePublicId(process.env.NEXT_PUBLIC_GTM_ID, DEFAULT_GTM_ID);
+}
+
+export function getAdsenseClientId(): string {
+  return resolvePublicId(
+    process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID,
+    DEFAULT_ADSENSE_CLIENT_ID
+  );
 }
 export const DEFAULT_DESCRIPTION =
   "ShopVanta is your modern multi-category shopping destination for Men's & Women's Fashion, Electronics, Beauty, Home & Living, Footwear, Accessories, and Kids Collection.";

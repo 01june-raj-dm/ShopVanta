@@ -12,6 +12,7 @@ import {
   buildLocalBusinessJsonLd,
   buildOrganizationJsonLd,
   buildWebsiteJsonLd,
+  getAdsenseClientId,
   getGtmId,
   getSiteUrl,
 } from "@/lib/seo";
@@ -80,6 +81,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const gtmId = getGtmId();
+  const adsenseClientId = getAdsenseClientId();
 
   return (
     <html
@@ -98,6 +100,11 @@ function gtag(){dataLayer.push(arguments);}
 window.gtag = gtag;
 gtag('js', new Date());`,
           }}
+        />
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
+          crossOrigin="anonymous"
         />
       </head>
       <body className="min-h-screen bg-white text-neutral-950 antialiased selection:bg-orange-500 selection:text-white">

@@ -6,6 +6,7 @@ import {
   buildOrganizationJsonLd,
   buildProductJsonLd,
   buildWebsiteJsonLd,
+  getAdsenseClientId,
   getGtmId,
   getSiteUrl,
 } from "@/lib/seo";
@@ -86,6 +87,21 @@ describe("Technical SEO & Structured Data Builders", () => {
     } finally {
       if (prevGtm === undefined) delete process.env.NEXT_PUBLIC_GTM_ID;
       else process.env.NEXT_PUBLIC_GTM_ID = prevGtm;
+    }
+  });
+
+  it("returns ca-pub-7954370346223130 by default for AdSense", () => {
+    const prevAdsense = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+    try {
+      delete process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+      expect(getAdsenseClientId()).toBe("ca-pub-7954370346223130");
+      process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID = "ca-pub-XXXX";
+      expect(getAdsenseClientId()).toBe("ca-pub-7954370346223130");
+      process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID = "ca-pub-1234567890123456";
+      expect(getAdsenseClientId()).toBe("ca-pub-1234567890123456");
+    } finally {
+      if (prevAdsense === undefined) delete process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+      else process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID = prevAdsense;
     }
   });
 });

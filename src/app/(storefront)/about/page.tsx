@@ -9,12 +9,12 @@ import {
   Target,
   Truck,
 } from "lucide-react";
-import { buildMetadata, SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
+import { buildMetadata, SITE_TAGLINE } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: `About ${SITE_NAME} — ${SITE_TAGLINE}`,
+  title: `About Our Story — ${SITE_TAGLINE}`,
   description:
-    "Discover the ShopVanta story, our mission and vision, core brand values, and commitment to 100% customer satisfaction.",
+    "Discover the ShopVanta story, our mission and vision, core brand values, and commitment to 100% customer satisfaction across India.",
   path: "/about",
 });
 

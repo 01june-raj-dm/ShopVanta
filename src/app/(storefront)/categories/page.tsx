@@ -5,9 +5,9 @@ import { CategoryCard } from "@/components/storefront/CategoryCard";
 export const dynamic = "force-dynamic";
 
 export const metadata = buildMetadata({
-  title: "All Product Categories",
+  title: "Shop All 8 Fashion, Tech & Home Categories",
   description:
-    "Explore all 8 ShopVanta shopping categories: Men's Fashion, Women's Fashion, Electronics, Beauty & Personal Care, Home & Living, Shoes & Footwear, Accessories, and Kids Collection.",
+    "Explore all 8 ShopVanta categories: Men's & Women's Fashion, Electronics, Beauty, Home & Living, Footwear, Accessories, and Kids Collection.",
   path: "/categories",
 });
 

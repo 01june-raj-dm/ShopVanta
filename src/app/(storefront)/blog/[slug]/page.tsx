@@ -29,12 +29,15 @@ export async function generateMetadata({
     });
   }
 
+  const title = post.meta_title || post.title;
+
   return buildMetadata({
-    title: post.meta_title || post.title,
+    title,
     description: post.meta_description || post.excerpt,
     path: `/blog/${post.slug}`,
     image: post.featured_image,
     type: "article",
+    absoluteTitle: title.toLowerCase().includes("shopvanta"),
   });
 }
 

@@ -14,7 +14,7 @@ import { buildMetadata } from "@/lib/seo";
 import { ContactFormClient } from "@/components/storefront/ContactFormClient";
 
 export const metadata = buildMetadata({
-  title: "Contact Us — ShopVanta Customer Care",
+  title: "Contact Us — Customer Care & Store Support",
   description:
     "Reach out to ShopVanta support via our contact form, phone, WhatsApp (+91 7202011313), email, Facebook, Instagram, or visit our Junagadh, Gujarat office.",
   path: "/contact",

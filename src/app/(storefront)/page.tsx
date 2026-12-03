@@ -24,10 +24,11 @@ import type { Product } from "@/types/database";
 export const dynamic = "force-dynamic";
 
 export const metadata = buildMetadata({
-  title: `${SITE_NAME} — ${SITE_TAGLINE} | Multi-Category Shopping`,
+  title: `${SITE_NAME} — ${SITE_TAGLINE} | Online Shopping`,
   description:
     "Discover curated Men's & Women's Fashion, Electronics, Beauty, Home & Living, Shoes, Accessories, and Kids Collection on ShopVanta.",
   path: "/",
+  absoluteTitle: true,
 });
 
 const TESTIMONIALS = [

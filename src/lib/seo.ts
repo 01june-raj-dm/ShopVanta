@@ -54,6 +54,7 @@ export function buildMetadata(options: {
   type?: "website" | "article";
   noIndex?: boolean;
   keywords?: string[];
+  absoluteTitle?: boolean;
 }): Metadata {
   const url = absoluteUrl(options.path);
   const ogImage = options.image
@@ -63,7 +64,7 @@ export function buildMetadata(options: {
     : absoluteUrl("/images/og-default.jpg");
 
   return {
-    title: options.title,
+    title: options.absoluteTitle ? { absolute: options.title } : options.title,
     description: options.description,
     keywords: options.keywords,
     alternates: {

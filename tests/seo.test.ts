@@ -105,3 +105,24 @@ describe("Technical SEO & Structured Data Builders", () => {
     }
   });
 });
+
+
+describe("SEO title formatting", () => {
+  it("supports absoluteTitle for optimal 50-60 character homepage titles", () => {
+    const title = "ShopVanta — Shop Smart. Live Better. | Online Shopping";
+    const meta = buildMetadata({
+      title,
+      description:
+        "Discover curated Men's & Women's Fashion, Electronics, Beauty, Home & Living, Shoes, Accessories, and Kids Collection on ShopVanta.",
+      path: "/",
+      absoluteTitle: true,
+    });
+
+    expect(title.length).toBe(54);
+    expect(title.length).toBeGreaterThanOrEqual(50);
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(meta.title).toEqual({ absolute: title });
+    expect(meta.openGraph?.title).toBe(title);
+    expect(meta.twitter?.title).toBe(title);
+  });
+});

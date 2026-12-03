@@ -6,9 +6,9 @@ import { buildMetadata } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 export const metadata = buildMetadata({
-  title: "ShopVanta Editorial Blog — Style, Tech & Living Guides",
+  title: "Editorial Blog — Style, Tech & Living Guides",
   description:
-    "Explore buying guides, capsule wardrobe tips, skincare science, and modern living inspiration from ShopVanta.",
+    "Explore expert buying guides, capsule wardrobe tips, skincare science, smart tech reviews, and modern living inspiration from ShopVanta.",
   path: "/blog",
 });
 

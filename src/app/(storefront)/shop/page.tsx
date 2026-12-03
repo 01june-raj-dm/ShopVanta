@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/storefront/ProductCard";
 export const dynamic = "force-dynamic";
 
 export const metadata = buildMetadata({
-  title: "Shop All Products",
+  title: "Shop All Fashion, Electronics & Lifestyle",
   description:
     "Browse the complete ShopVanta catalog across Men's & Women's Fashion, Electronics, Beauty, Home & Living, Footwear, Accessories, and Kids Collection.",
   path: "/shop",

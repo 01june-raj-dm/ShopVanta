@@ -31,11 +31,14 @@ export async function generateMetadata({
     });
   }
 
+  const title = product.meta_title || product.name;
+
   return buildMetadata({
-    title: product.meta_title || product.name,
+    title,
     description: product.meta_description || product.short_description,
     path: `/product/${product.slug}`,
     image: product.images[0],
+    absoluteTitle: title.toLowerCase().includes("shopvanta"),
   });
 }
 

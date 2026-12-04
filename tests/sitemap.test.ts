@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   buildSitemapEntries,
@@ -50,5 +52,36 @@ describe("XML sitemap generation", () => {
     expect(entries.length).toBe(
       6 + FALLBACK_CATEGORIES.length + FALLBACK_PRODUCTS.length + FALLBACK_BLOG_POSTS.length
     );
+  });
+
+  it("keeps static public/sitemap.xml and public/robots.txt in sync with live domain and all fallback URLs", () => {
+    const publicSitemap = fs.readFileSync(
+      path.join(process.cwd(), "public", "sitemap.xml"),
+      "utf8"
+    );
+    const publicRobots = fs.readFileSync(
+      path.join(process.cwd(), "public", "robots.txt"),
+      "utf8"
+    );
+
+    expect(publicSitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+    expect(publicSitemap).not.toContain("localhost");
+    const locs = [...publicSitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    expect(locs.length).toBe(
+      6 + FALLBACK_CATEGORIES.length + FALLBACK_PRODUCTS.length + FALLBACK_BLOG_POSTS.length
+    );
+
+    for (const product of FALLBACK_PRODUCTS) {
+      expect(locs).toContain(`https://shopvanta.onrender.com/product/${product.slug}`);
+    }
+    for (const category of FALLBACK_CATEGORIES) {
+      expect(locs).toContain(`https://shopvanta.onrender.com/category/${category.slug}`);
+    }
+    for (const post of FALLBACK_BLOG_POSTS) {
+      expect(locs).toContain(`https://shopvanta.onrender.com/blog/${post.slug}`);
+    }
+
+    expect(publicRobots).toContain("Sitemap: https://shopvanta.onrender.com/sitemap.xml");
+    expect(publicRobots).not.toContain("Host:");
   });
 });

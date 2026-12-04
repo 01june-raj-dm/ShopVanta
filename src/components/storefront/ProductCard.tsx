@@ -74,7 +74,7 @@ export function ProductCard({ product }: { product: Product }) {
               -{discountPct}% OFF
             </span>
           )}
-          {product.is_new_arrival && (
+          {product.is_new_arrival && discountPct === 0 && (
             <span className="inline-flex items-center rounded-full bg-neutral-950 px-2.5 py-1 text-[11px] font-semibold text-white">
               New
             </span>

@@ -109,11 +109,11 @@ describe("Technical SEO & Structured Data Builders", () => {
 
 describe("SEO title formatting", () => {
   it("supports absoluteTitle for optimal 50-60 character homepage titles", () => {
-    const title = "ShopVanta — Shop Smart. Live Better. | Online Shopping";
+    const title = "ShopVanta Online Shopping — Shop Fashion & Electronics";
     const meta = buildMetadata({
       title,
       description:
-        "Discover curated Men's & Women's Fashion, Electronics, Beauty, Home & Living, Shoes, Accessories, and Kids Collection on ShopVanta.",
+        "ShopVanta online shopping: shop smart for Men's & Women's Fashion, Electronics, Beauty, Home & Living, Shoes, Accessories, and Kids Collection.",
       path: "/",
       absoluteTitle: true,
     });

@@ -25,8 +25,8 @@ export function Footer({ categories }: { categories: Category[] }) {
           <div className="space-y-4">
             <Logo variant="light" size="md" showTagline />
             <p className="text-sm leading-relaxed text-neutral-400">
-              Curated everyday luxury across fashion, electronics, beauty, footwear,
-              home living, and kids essentials—crafted for smart modern shoppers.
+              ShopVanta online shopping for curated fashion, electronics, beauty,
+              footwear, home living, and kids essentials.
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a

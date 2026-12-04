@@ -19,14 +19,15 @@ import {
 import { CategoryCard } from "@/components/storefront/CategoryCard";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { NewsletterSection } from "@/components/storefront/NewsletterSection";
+import { selectHomepageSections } from "@/lib/home-sections";
 import type { Product } from "@/types/database";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = buildMetadata({
-  title: `${SITE_NAME} — ${SITE_TAGLINE} | Online Shopping`,
+  title: `${SITE_NAME} Online Shopping — Shop Fashion & Electronics`,
   description:
-    "Discover curated Men's & Women's Fashion, Electronics, Beauty, Home & Living, Shoes, Accessories, and Kids Collection on ShopVanta.",
+    "ShopVanta online shopping: shop smart for Men's & Women's Fashion, Electronics, Beauty, Home & Living, Shoes, Accessories, and Kids Collection.",
   path: "/",
   absoluteTitle: true,
 });
@@ -35,25 +36,25 @@ const TESTIMONIALS = [
   {
     name: "Ananya Deshmukh",
     location: "Mumbai",
-    product: "VantaSound ANC Studio Headphones",
+    product: "Electronics · Studio ANC Headphones",
     quote:
-      "The build quality rivals double the price tag, delivery reached me in 36 hours, and checkout with Razorpay UPI was effortless.",
+      "The build quality rivals double the price tag, delivery reached me in 36 hours, and online shopping checkout with Razorpay UPI was effortless.",
     rating: 5,
   },
   {
     name: "Karthik Subramanian",
     location: "Bengaluru",
-    product: "AeroStride Carbon Cloud Runners",
+    product: "Shoes & Footwear · Running Sneakers",
     quote:
-      "Clean design, accurate sizing guide, and genuinely responsive cushioning. ShopVanta has become my default store for essentials.",
+      "Clean design, accurate sizing guide, and genuinely responsive cushioning. ShopVanta has become my default online store for essentials.",
     rating: 5,
   },
   {
     name: "Neha Malhotra",
     location: "New Delhi",
-    product: "Sienna Belted Linen Midi Dress",
+    product: "Women's Fashion · Summer Linen Dress",
     quote:
-      "The European flax linen feels breathable even in peak summer. Packaging was eco-friendly and customer support answered within minutes.",
+      "The summer linen dress feels airy and breathable even in peak heat. Packaging was eco-friendly and customer support answered within minutes.",
     rating: 5,
   },
 ];
@@ -115,18 +116,13 @@ export default async function HomePage() {
     getProducts(),
   ]);
 
-  const featuredProducts = allProducts.filter((p) => p.is_featured).slice(0, 4);
-  const trendingProducts = allProducts.filter((p) => p.is_trending).slice(0, 4);
-  const bestSellers = allProducts.filter((p) => p.is_bestseller).slice(0, 4);
-  const newArrivals = allProducts.filter((p) => p.is_new_arrival).slice(0, 4);
-  const specialOffers = allProducts
-    .filter((p) => p.discount_price !== null && p.discount_price < p.regular_price)
-    .sort((a, b) => {
-      const pctA = (a.regular_price - (a.discount_price ?? a.regular_price)) / a.regular_price;
-      const pctB = (b.regular_price - (b.discount_price ?? b.regular_price)) / b.regular_price;
-      return pctB - pctA;
-    })
-    .slice(0, 4);
+  const {
+    featuredProducts,
+    trendingProducts,
+    specialOffers,
+    bestSellers,
+    newArrivals,
+  } = selectHomepageSections(allProducts);
 
   return (
     <div>
@@ -141,14 +137,14 @@ export default async function HomePage() {
             </span>
 
             <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-              Shop Smart.{" "}
-              <span className="text-orange-500">Live Better.</span>
+              {SITE_NAME} Online Shopping:{" "}
+              <span className="text-orange-500">{SITE_TAGLINE}</span>
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg">
-              Elevate everyday life with curated fashion, precision electronics,
-              clean skincare, architectural homeware, and performance footwear—all
-              backed by fast shipping and secure Razorpay &amp; COD checkout.
+              Enjoy curated online shopping on ShopVanta across Men&apos;s Fashion, Women&apos;s Fashion,
+              Electronics, Beauty, Home &amp; Living, footwear, and kids essentials—backed by
+              fast shipping and secure Razorpay &amp; COD checkout.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -233,7 +229,7 @@ export default async function HomePage() {
                 8 Curated Worlds
               </span>
               <h2 className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-neutral-950 sm:text-3xl">
-                Shop by Category
+                Shop by Category — Fashion, Electronics &amp; Living
               </h2>
             </div>
             <Link
@@ -257,7 +253,7 @@ export default async function HomePage() {
       <ProductSection
         id="featured"
         eyebrow="Editor's Pick"
-        title="Featured Products"
+        title="Featured Fashion & Electronics"
         icon={<Sparkles className="h-3.5 w-3.5" />}
         products={featuredProducts}
         viewAllHref="/shop?sort=featured"
@@ -268,7 +264,7 @@ export default async function HomePage() {
       <ProductSection
         id="trending"
         eyebrow="Most Viewed This Week"
-        title="Trending Products"
+        title="Trending Online Shopping Picks"
         icon={<TrendingUp className="h-3.5 w-3.5" />}
         products={trendingProducts}
         viewAllHref="/shop?sort=rating"
@@ -288,7 +284,7 @@ export default async function HomePage() {
                 Special Offers: Save Up to 31% Today
               </h2>
               <p className="text-sm text-orange-50">
-                Handpicked flagship headphones, tailored linen fashion, and daily skincare at member prices.
+                Handpicked wireless headphones, tailored linen fashion, and daily skincare for ShopVanta online shopping.
               </p>
             </div>
             <Link
@@ -323,7 +319,7 @@ export default async function HomePage() {
       <ProductSection
         id="new-arrivals"
         eyebrow="Fresh In Stock"
-        title="New Arrivals"
+        title={bestSellers.length > 0 ? "New Arrivals" : "New Arrivals & Best Sellers"}
         icon={<Sparkles className="h-3.5 w-3.5" />}
         products={newArrivals}
         viewAllHref="/shop?sort=newest"
@@ -335,13 +331,13 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
-              Trusted by Smart Shoppers
+              Trusted by Online Shoppers
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-neutral-950 sm:text-3xl">
-              Customer Testimonials
+              ShopVanta Customer Reviews
             </h2>
             <p className="mt-2 text-sm text-neutral-600">
-              Real stories from customers across India who shop smarter with ShopVanta.
+              Real online shopping stories from customers across India who shop with ShopVanta.
             </p>
             <div className="mt-4">
               <a

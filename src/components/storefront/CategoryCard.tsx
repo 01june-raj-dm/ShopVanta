@@ -33,7 +33,7 @@ export function CategoryCard({ category }: { category: Category }) {
         </div>
 
         <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-950 group-hover:text-orange-600">
-          <span>Explore Collection</span>
+          <span>Shop</span>
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
         </div>
       </div>

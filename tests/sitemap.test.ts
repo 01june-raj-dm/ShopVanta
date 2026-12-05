@@ -89,5 +89,11 @@ describe("XML sitemap generation", () => {
       "utf8"
     );
     expect(bingAuth).toContain("<user>C55B4D2AB39CDA99D13A0B585C637302</user>");
+
+    const yandexAuth = fs.readFileSync(
+      path.join(process.cwd(), "public", "yandex_4ee308880fdbfe06.html"),
+      "utf8"
+    );
+    expect(yandexAuth).toContain("Verification: 4ee308880fdbfe06");
   });
 });

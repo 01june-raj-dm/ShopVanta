@@ -58,6 +58,13 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=3600" },
         ],
       },
+      {
+        source: "/yandex_4ee308880fdbfe06.html",
+        headers: [
+          { key: "Content-Type", value: "text/html; charset=UTF-8" },
+          { key: "Cache-Control", value: "public, max-age=3600" },
+        ],
+      },
     ];
   },
   async redirects() {

@@ -83,5 +83,11 @@ describe("XML sitemap generation", () => {
 
     expect(publicRobots).toContain("Sitemap: https://shopvanta.onrender.com/sitemap.xml");
     expect(publicRobots).not.toContain("Host:");
+
+    const bingAuth = fs.readFileSync(
+      path.join(process.cwd(), "public", "BingSiteAuth.xml"),
+      "utf8"
+    );
+    expect(bingAuth).toContain("<user>C55B4D2AB39CDA99D13A0B585C637302</user>");
   });
 });

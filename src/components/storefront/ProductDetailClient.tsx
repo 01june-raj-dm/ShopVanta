@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { isOptimizableImageSrc } from "@/lib/image-utils";
 import {
   Check,
   Minus,
@@ -159,10 +161,14 @@ export function ProductDetailClient({
         {/* Gallery */}
         <div className="space-y-4">
           <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50">
-            <img
+            <Image
               src={images[selectedImage] || images[0]}
               alt={`${product.name} image ${selectedImage + 1}`}
-              className="h-full w-full object-cover"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              priority
+              unoptimized={!isOptimizableImageSrc(images[selectedImage] || images[0])}
+              className="object-cover"
             />
             {discountPct > 0 && (
               <span className="absolute left-4 top-4 rounded-full bg-orange-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm">
@@ -179,16 +185,19 @@ export function ProductDetailClient({
                   type="button"
                   onClick={() => setSelectedImage(idx)}
                   aria-label={`View image ${idx + 1}`}
-                  className={`aspect-square overflow-hidden rounded-xl border-2 bg-neutral-50 transition-all cursor-pointer ${
+                  className={`relative aspect-square overflow-hidden rounded-xl border-2 bg-neutral-50 transition-all cursor-pointer ${
                     selectedImage === idx
                       ? "border-orange-600 ring-2 ring-orange-500/20"
                       : "border-neutral-200 hover:border-neutral-400"
                   }`}
                 >
-                  <img
+                  <Image
                     src={img}
                     alt={`${product.name} thumbnail ${idx + 1}`}
-                    className="h-full w-full object-cover"
+                    fill
+                    sizes="120px"
+                    unoptimized={!isOptimizableImageSrc(img)}
+                    className="object-cover"
                   />
                 </button>
               ))}

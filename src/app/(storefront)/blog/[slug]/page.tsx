@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Calendar, ChevronRight, User } from "lucide-react";
 import { getBlogPostBySlug } from "@/lib/db/blog";
+import { isOptimizableImageSrc } from "@/lib/image-utils";
 import {
   buildBlogPostingJsonLd,
   buildBreadcrumbJsonLd,
@@ -138,11 +140,15 @@ export default async function BlogDetailPage({
       </header>
 
       {post.featured_image && (
-        <div className="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-100">
-          <img
+        <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-100">
+          <Image
             src={post.featured_image}
             alt={post.image_alt || post.title}
-            className="w-full h-auto object-cover"
+            fill
+            sizes="(max-width: 1024px) 100vw, 896px"
+            priority
+            unoptimized={!isOptimizableImageSrc(post.featured_image)}
+            className="object-cover"
           />
         </div>
       )}

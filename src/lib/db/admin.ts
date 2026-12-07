@@ -1,6 +1,12 @@
+import { cookies } from "next/headers";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import {
+  isLocalAdminConfigured,
+  LOCAL_ADMIN_COOKIE_NAME,
+  verifyLocalAdminSessionToken,
+} from "@/lib/local-admin-auth";
 import type {
   BlogPost,
   Category,
@@ -16,6 +22,33 @@ export async function verifyAdminAccess(): Promise<{
   profile: CustomerProfile | null;
 }> {
   if (!isSupabaseConfigured()) {
+    if (isLocalAdminConfigured()) {
+      try {
+        const cookieStore = await cookies();
+        const localToken = cookieStore.get(LOCAL_ADMIN_COOKIE_NAME)?.value;
+        const verified = await verifyLocalAdminSessionToken(localToken);
+        if (verified.valid) {
+          return {
+            authorized: true,
+            userId: "local-admin",
+            profile: {
+              id: "local-admin",
+              full_name: "ShopVanta Admin",
+              email: verified.email,
+              phone: null,
+              address: null,
+              city: null,
+              state: null,
+              pin_code: null,
+              role: "admin",
+              created_at: new Date(0).toISOString(),
+            },
+          };
+        }
+      } catch {
+        // Outside Next.js request context (e.g. unit tests)
+      }
+    }
     return { authorized: false, userId: null, profile: null };
   }
 

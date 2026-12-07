@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   Award,
   Flame,
+  HelpCircle,
   ShieldCheck,
   Sparkles,
   Star,
@@ -11,7 +13,8 @@ import {
   Truck,
 } from "lucide-react";
 import { getCategories, getProducts } from "@/lib/db/catalog";
-import { buildMetadata, SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
+import { buildFaqJsonLd, buildMetadata, SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   GOOGLE_BUSINESS_PROFILE_URL,
   GoogleBusinessIcon,
@@ -56,6 +59,34 @@ const TESTIMONIALS = [
     quote:
       "The summer linen dress feels airy and breathable even in peak heat. Packaging was eco-friendly and customer support answered within minutes.",
     rating: 5,
+  },
+];
+
+const HOME_FAQS = [
+  {
+    question: "How fast does ShopVanta ship orders across India?",
+    answer:
+      "ShopVanta dispatches 99.2% of in-stock orders within 24 hours from our fulfillment network. Express Pan-India delivery takes 2–5 business days, and shipping is free on all orders above ₹999.",
+  },
+  {
+    question: "What payment methods are accepted on ShopVanta?",
+    answer:
+      "You can pay securely via Razorpay using UPI, Visa/Mastercard/RuPay cards, NetBanking, and popular wallets over 256-bit SSL encryption, or choose Cash on Delivery (COD) across eligible PIN codes.",
+  },
+  {
+    question: "What is ShopVanta's return and replacement policy?",
+    answer:
+      "Every ShopVanta order is covered by a 14-day hassle-free return and replacement policy for unused items in original packaging with tags intact.",
+  },
+  {
+    question: "Are products on ShopVanta 100% authentic and quality-checked?",
+    answer:
+      "Yes. Every item across Men's Fashion, Women's Fashion, Electronics, Beauty & Personal Care, Home & Living, Footwear, Accessories, and Kids Collection undergoes quality verification and comes with a GST-compliant invoice.",
+  },
+  {
+    question: "How can I contact ShopVanta customer support?",
+    answer:
+      "Our customer care team is available Monday through Sunday from 9:00 AM to 8:00 PM IST via phone or WhatsApp at +91 7202011313, or through our Contact Us form at ShopVanta Retail HQ in Junagadh, Gujarat.",
   },
 ];
 
@@ -131,12 +162,7 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-orange-600/20 blur-3xl" />
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
           <div className="lg:col-span-6 space-y-6 animate-fade-up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-500/40 bg-orange-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-orange-400">
-              <Sparkles className="h-3.5 w-3.5" />
-              Season Drop 2026 · Up to 35% Off
-            </span>
-
-            <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="pt-14 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               {SITE_NAME} Online Shopping:{" "}
               <span className="text-orange-500">{SITE_TAGLINE}</span>
             </h1>
@@ -188,9 +214,13 @@ export default async function HomePage() {
 
           <div className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-3xl border border-neutral-800 bg-neutral-900 shadow-2xl">
-              <img
+              <Image
                 src="/images/hero-showcase.jpg"
                 alt="ShopVanta curated headphones, smartwatch, and running shoes showcase"
+                width={1200}
+                height={670}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                priority
                 className="w-full h-auto object-cover"
               />
             </div>
@@ -386,7 +416,42 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 9. NEWSLETTER SUBSCRIPTION */}
+      {/* 9. FREQUENTLY ASKED QUESTIONS */}
+      <section id="faq" className="border-t border-neutral-200 bg-neutral-50 py-16">
+        <JsonLd data={buildFaqJsonLd(HOME_FAQS)} />
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-orange-600">
+              <HelpCircle className="h-3.5 w-3.5" />
+              Helpful Answers
+            </span>
+            <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-neutral-950 sm:text-3xl">
+              Frequently Asked Questions About ShopVanta
+            </h2>
+            <p className="mt-2 text-sm text-neutral-600">
+              Everything you need to know about shipping, Razorpay &amp; COD payments, quality guarantees, and 14-day returns.
+            </p>
+          </div>
+
+          <div className="mt-10 space-y-4">
+            {HOME_FAQS.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-2xl border border-neutral-200 bg-white p-6"
+              >
+                <h3 className="font-display text-base font-bold text-neutral-950">
+                  {faq.question}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. NEWSLETTER SUBSCRIPTION */}
       <NewsletterSection />
     </div>
   );

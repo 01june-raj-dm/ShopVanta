@@ -27,6 +27,10 @@ export async function GET() {
     `- [Editorial Blog](${baseUrl}/blog): Product buying guides, fashion tips, skincare routines, and home living ideas.`,
     `- [About Us](${baseUrl}/about): Company story, mission, vision, and quality standards.`,
     `- [Contact Us](${baseUrl}/contact): Customer support form, office details, and social channels.`,
+    `- [Shipping Policy](${baseUrl}/shipping-policy): Free delivery on orders ₹999+ and 24-hour dispatch benchmarks.`,
+    `- [Returns & Refund Policy](${baseUrl}/returns-policy): 14-day hassle-free returns and refund timelines.`,
+    `- [Privacy Policy](${baseUrl}/privacy-policy): Customer data protection, Razorpay security, and cookie preferences.`,
+    `- [Terms & Conditions](${baseUrl}/terms): Storefront usage, pricing, and governing terms.`,
     "",
     "## Product Categories",
     ...categories.map(

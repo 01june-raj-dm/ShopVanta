@@ -1,19 +1,25 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { isOptimizableImageSrc } from "@/lib/image-utils";
 import type { Category } from "@/types/database";
 
 export function CategoryCard({ category }: { category: Category }) {
+  const imageSrc = category.image_url || "/images/og-default.jpg";
+
   return (
     <Link
       href={`/category/${category.slug}`}
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/60 hover:shadow-xl"
     >
       <div className="relative aspect-[11/9] w-full overflow-hidden bg-neutral-100">
-        <img
-          src={category.image_url || "/images/og-default.jpg"}
+        <Image
+          src={imageSrc}
           alt={category.name}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          unoptimized={!isOptimizableImageSrc(imageSrc)}
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {typeof category.product_count === "number" && (
           <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-neutral-950 shadow-xs">

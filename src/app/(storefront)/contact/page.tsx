@@ -11,6 +11,7 @@ import {
   buildWhatsAppUrl,
 } from "@/components/brand/SocialIcons";
 import { buildMetadata } from "@/lib/seo";
+import { ObfuscatedEmailLink } from "@/components/brand/ObfuscatedEmailLink";
 import { ContactFormClient } from "@/components/storefront/ContactFormClient";
 
 export const metadata = buildMetadata({
@@ -73,9 +74,10 @@ export default function ContactPage() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 shrink-0 text-orange-500" />
-                <a href="mailto:rajkalola082@gmail.com" className="hover:text-white">
-                  rajkalola082@gmail.com
-                </a>
+                <ObfuscatedEmailLink
+                  className="hover:text-white"
+                  fallbackLabel="Use Contact Form"
+                />
               </li>
               <li className="flex items-center gap-3">
                 <Clock className="h-5 w-5 shrink-0 text-orange-500" />

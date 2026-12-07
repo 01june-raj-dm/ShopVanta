@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { isOptimizableImageSrc } from "@/lib/image-utils";
 import {
   ChevronDown,
   Menu,
@@ -209,7 +211,7 @@ export function Header({
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <Logo size="md" />
+          <Logo size="md" priority />
         </div>
 
         {/* Desktop Navigation */}
@@ -319,9 +321,13 @@ export function Header({
                     onClick={() => setSearchOpen(false)}
                     className="flex items-center gap-3 rounded-xl p-2 hover:bg-neutral-50 transition-colors"
                   >
-                    <img
+                    <Image
                       src={prod.images[0] || "/images/og-default.jpg"}
                       alt={prod.name}
+                      width={44}
+                      height={44}
+                      sizes="44px"
+                      unoptimized={!isOptimizableImageSrc(prod.images[0] || "/images/og-default.jpg")}
                       className="h-11 w-11 rounded-lg object-cover border border-neutral-100 bg-neutral-50"
                     />
                     <div className="min-w-0 flex-1">

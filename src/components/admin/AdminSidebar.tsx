@@ -36,6 +36,7 @@ export function AdminSidebar({ adminEmail }: { adminEmail: string }) {
   async function handleSignOut() {
     const supabase = createBrowserSupabaseClient();
     if (supabase) await supabase.auth.signOut();
+    await fetch("/api/auth/local-admin/logout", { method: "POST" }).catch(() => null);
     router.push("/");
     router.refresh();
   }

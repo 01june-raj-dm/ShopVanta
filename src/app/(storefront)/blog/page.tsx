@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Calendar, User, ArrowRight } from "lucide-react";
 import { getBlogPosts } from "@/lib/db/blog";
+import { isOptimizableImageSrc } from "@/lib/image-utils";
 import { buildMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -83,12 +85,15 @@ export default async function BlogIndexPage({
             >
               <Link
                 href={`/blog/${post.slug}`}
-                className="aspect-[16/9] w-full overflow-hidden bg-neutral-100"
+                className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-100"
               >
-                <img
+                <Image
                   src={post.featured_image || "/images/og-default.jpg"}
                   alt={post.image_alt || post.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  unoptimized={!isOptimizableImageSrc(post.featured_image || "/images/og-default.jpg")}
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </Link>
 

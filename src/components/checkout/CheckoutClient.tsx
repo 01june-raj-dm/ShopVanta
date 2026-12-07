@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { isOptimizableImageSrc } from "@/lib/image-utils";
 import {
   AlertCircle,
   Banknote,
@@ -498,11 +500,16 @@ export function CheckoutClient({
               );
               return (
                 <li key={item.productId} className="flex items-center gap-3 py-3">
-                  <img
-                    src={item.image || "/images/og-default.jpg"}
-                    alt={item.name}
-                    className="h-14 w-14 rounded-xl border border-neutral-200 object-cover bg-white"
-                  />
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-neutral-200 bg-white">
+                    <Image
+                      src={item.image || "/images/og-default.jpg"}
+                      alt={item.name}
+                      fill
+                      sizes="56px"
+                      unoptimized={!isOptimizableImageSrc(item.image || "/images/og-default.jpg")}
+                      className="object-cover"
+                    />
+                  </div>
                   <div className="flex-1 min-w-0">
                     <p className="truncate text-sm font-semibold text-neutral-950">
                       {item.name}

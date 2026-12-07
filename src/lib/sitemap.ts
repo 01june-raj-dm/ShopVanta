@@ -50,6 +50,10 @@ export function buildSitemapEntries({
     { url: `${normalizedBase}/blog`, lastModified: fallbackIso, changeFrequency: "weekly", priority: 0.8 },
     { url: `${normalizedBase}/about`, lastModified: fallbackIso, changeFrequency: "monthly", priority: 0.6 },
     { url: `${normalizedBase}/contact`, lastModified: fallbackIso, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${normalizedBase}/privacy-policy`, lastModified: fallbackIso, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${normalizedBase}/terms`, lastModified: fallbackIso, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${normalizedBase}/shipping-policy`, lastModified: fallbackIso, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${normalizedBase}/returns-policy`, lastModified: fallbackIso, changeFrequency: "monthly", priority: 0.5 },
   ];
 
   const categoryRoutes: SitemapEntry[] = categories.map((cat) => ({

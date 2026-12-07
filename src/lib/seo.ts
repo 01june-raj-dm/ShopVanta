@@ -135,7 +135,7 @@ export function buildOrganizationJsonLd() {
       "@type": "ContactPoint",
       telephone: "+91-7202011313",
       contactType: "customer service",
-      email: "rajkalola082@gmail.com",
+      url: `${siteUrl}/contact`,
       areaServed: "IN",
       availableLanguage: ["English", "Hindi"],
     },
@@ -154,7 +154,6 @@ export function buildLocalBusinessJsonLd() {
     image: `${siteUrl}/images/shopvanta-logo.jpg`,
     logo: `${siteUrl}/images/shopvanta-logo.jpg`,
     telephone: "+91-7202011313",
-    email: "rajkalola082@gmail.com",
     priceRange: "₹₹",
     hasMap: GOOGLE_BUSINESS_PROFILE_URL,
     sameAs: [
@@ -296,5 +295,22 @@ export function buildBlogPostingJsonLd(post: BlogPost) {
       "@type": "WebPage",
       "@id": absoluteUrl(`/blog/${post.slug}`),
     },
+  };
+}
+
+export function buildFaqJsonLd(
+  items: Array<{ question: string; answer: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 }

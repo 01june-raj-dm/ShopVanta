@@ -89,6 +89,8 @@ export default function RootLayout({
       className={`${inter.variable} ${jakarta.variable} ${mono.variable}`}
     >
       <head>
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <script
           async
           src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}

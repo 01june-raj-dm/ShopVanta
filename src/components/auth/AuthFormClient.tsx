@@ -9,9 +9,11 @@ import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 export function AuthFormClient({
   mode,
   supabaseReady,
+  localAdminReady = false,
 }: {
   mode: "login" | "register";
   supabaseReady: boolean;
+  localAdminReady?: boolean;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -30,6 +32,30 @@ export function AuthFormClient({
     e.preventDefault();
     setErrorMsg("");
     setInfoMsg("");
+
+    if (!supabaseReady && mode === "login" && localAdminReady) {
+      setLoading(true);
+      try {
+        const res = await fetch("/api/auth/local-admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email.trim(), password }),
+        });
+        const data = (await res.json()) as { error?: string; redirect?: string };
+        if (!res.ok) {
+          setErrorMsg(data.error || "Invalid email or password.");
+          setLoading(false);
+          return;
+        }
+        router.push(redirectParam.startsWith("/admin") ? redirectParam : data.redirect || "/admin");
+        router.refresh();
+        return;
+      } catch {
+        setErrorMsg("Unexpected authentication error. Please try again.");
+        setLoading(false);
+        return;
+      }
+    }
 
     if (!supabaseReady) {
       setErrorMsg(
@@ -124,7 +150,7 @@ export function AuthFormClient({
         </div>
       )}
 
-      {!supabaseReady && (
+      {!supabaseReady && !(mode === "login" && localAdminReady) && (
         <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-3.5 text-xs text-neutral-700 space-y-1">
           <p>
             <strong>Setup Notice:</strong> Configure Supabase environment variables in{" "}
@@ -136,6 +162,12 @@ export function AuthFormClient({
               <code className="font-mono">role = &apos;admin&apos;</code> in <code className="font-mono">public.customers</code>.
             </p>
           )}
+        </div>
+      )}
+
+      {!supabaseReady && mode === "login" && localAdminReady && (
+        <div className="rounded-2xl border border-orange-200 bg-orange-50 p-3.5 text-xs text-orange-800">
+          <strong>Local Admin Access:</strong> Sign in with your configured administrator email and password to open the Admin Dashboard.
         </div>
       )}
 

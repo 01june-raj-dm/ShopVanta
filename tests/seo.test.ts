@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   buildBlogPostingJsonLd,
   buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildLocalBusinessJsonLd,
   buildMetadata,
   buildOrganizationJsonLd,
   buildProductJsonLd,
@@ -124,5 +126,19 @@ describe("SEO title formatting", () => {
     expect(meta.title).toEqual({ absolute: title });
     expect(meta.openGraph?.title).toBe(title);
     expect(meta.twitter?.title).toBe(title);
+  });
+
+  it("builds valid FAQPage JSON-LD and omits plain-text email from organization schema", () => {
+    const faqSchema = buildFaqJsonLd([
+      { question: "How fast is shipping?", answer: "Orders ship within 24 hours." },
+    ]);
+    expect(faqSchema["@type"]).toBe("FAQPage");
+    expect(faqSchema.mainEntity).toHaveLength(1);
+    expect(faqSchema.mainEntity[0]["@type"]).toBe("Question");
+
+    const org = buildOrganizationJsonLd();
+    const store = buildLocalBusinessJsonLd();
+    expect(JSON.stringify(org)).not.toContain("@gmail.com");
+    expect(JSON.stringify(store)).not.toContain("@gmail.com");
   });
 });

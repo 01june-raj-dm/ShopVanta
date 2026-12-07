@@ -50,7 +50,7 @@ describe("XML sitemap generation", () => {
       `<loc>https://shopvanta.onrender.com/blog/${FALLBACK_BLOG_POSTS[0].slug}</loc>`
     );
     expect(entries.length).toBe(
-      6 + FALLBACK_CATEGORIES.length + FALLBACK_PRODUCTS.length + FALLBACK_BLOG_POSTS.length
+      10 + FALLBACK_CATEGORIES.length + FALLBACK_PRODUCTS.length + FALLBACK_BLOG_POSTS.length
     );
   });
 
@@ -68,8 +68,12 @@ describe("XML sitemap generation", () => {
     expect(publicSitemap).not.toContain("localhost");
     const locs = [...publicSitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
     expect(locs.length).toBe(
-      6 + FALLBACK_CATEGORIES.length + FALLBACK_PRODUCTS.length + FALLBACK_BLOG_POSTS.length
+      10 + FALLBACK_CATEGORIES.length + FALLBACK_PRODUCTS.length + FALLBACK_BLOG_POSTS.length
     );
+    expect(locs).toContain("https://shopvanta.onrender.com/privacy-policy");
+    expect(locs).toContain("https://shopvanta.onrender.com/terms");
+    expect(locs).toContain("https://shopvanta.onrender.com/shipping-policy");
+    expect(locs).toContain("https://shopvanta.onrender.com/returns-policy");
 
     for (const product of FALLBACK_PRODUCTS) {
       expect(locs).toContain(`https://shopvanta.onrender.com/product/${product.slug}`);

@@ -1,9 +1,11 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2, Truck, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { isOptimizableImageSrc } from "@/lib/image-utils";
 import {
   FREE_SHIPPING_THRESHOLD,
   formatPrice,
@@ -111,12 +113,15 @@ export function CartDrawer() {
                     <Link
                       href={`/product/${item.slug}`}
                       onClick={closeDrawer}
-                      className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50"
+                      className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50"
                     >
-                      <img
+                      <Image
                         src={item.image || "/images/og-default.jpg"}
                         alt={item.name}
-                        className="h-full w-full object-cover"
+                        fill
+                        sizes="80px"
+                        unoptimized={!isOptimizableImageSrc(item.image || "/images/og-default.jpg")}
+                        className="object-cover"
                       />
                     </Link>
 

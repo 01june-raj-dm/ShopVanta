@@ -1,16 +1,29 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv, isSupabaseConfigured } from "./config";
+import {
+  isLocalAdminConfigured,
+  LOCAL_ADMIN_COOKIE_NAME,
+  verifyLocalAdminSessionToken,
+} from "@/lib/local-admin-auth";
 
 export async function updateSession(request: NextRequest) {
   const response = NextResponse.next({ request });
 
   if (!isSupabaseConfigured()) {
-    // Protect admin routes even if Supabase is not yet configured
     if (request.nextUrl.pathname.startsWith("/admin")) {
+      if (isLocalAdminConfigured()) {
+        const localToken = request.cookies.get(LOCAL_ADMIN_COOKIE_NAME)?.value;
+        const verified = await verifyLocalAdminSessionToken(localToken);
+        if (verified.valid) {
+          return response;
+        }
+      }
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("redirect", request.nextUrl.pathname);
-      loginUrl.searchParams.set("reason", "admin_setup_required");
+      if (!isLocalAdminConfigured()) {
+        loginUrl.searchParams.set("reason", "admin_setup_required");
+      }
       return NextResponse.redirect(loginUrl);
     }
     return response;

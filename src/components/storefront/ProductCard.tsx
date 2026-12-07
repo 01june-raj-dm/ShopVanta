@@ -1,9 +1,11 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ShoppingBag, Star } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { isOptimizableImageSrc } from "@/lib/image-utils";
 import {
   formatPrice,
   getDiscountPercentage,
@@ -48,22 +50,26 @@ export function ProductCard({ product }: { product: Product }) {
         href={`/product/${product.slug}`}
         className="relative aspect-square w-full overflow-hidden bg-neutral-50"
       >
-        <img
+        <Image
           src={primaryImage}
           alt={product.name}
-          loading="lazy"
-          className={`h-full w-full object-cover transition-all duration-500 ${
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          unoptimized={!isOptimizableImageSrc(primaryImage)}
+          className={`object-cover transition-all duration-500 ${
             secondaryImage
               ? "group-hover:opacity-0 group-hover:scale-105"
               : "group-hover:scale-105"
           }`}
         />
         {secondaryImage && (
-          <img
+          <Image
             src={secondaryImage}
             alt={`${product.name} alternate view`}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-105"
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            unoptimized={!isOptimizableImageSrc(secondaryImage)}
+            className="object-cover opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-105"
           />
         )}
 

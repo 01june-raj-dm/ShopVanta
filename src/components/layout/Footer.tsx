@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ObfuscatedEmailLink } from "@/components/brand/ObfuscatedEmailLink";
 import {
   FACEBOOK_PROFILE_URL,
   GOOGLE_BUSINESS_PROFILE_URL,
@@ -140,9 +141,9 @@ export function Footer({ categories }: { categories: Category[] }) {
             <ul className="space-y-3 text-sm text-neutral-400">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
-                <span>
-                  ShopVanta Retail HQ, Khorasa Gir, Ta. Madiya Hatina, Junagadh Gujarat, 362255
-                </span>
+                <address className="not-italic leading-relaxed">
+                  ShopVanta Retail HQ, Khorasa Gir, Maliya Hatina, Junagadh, Gujarat 362255, India
+                </address>
               </li>
               <li className="flex items-center gap-2.5">
                 <GoogleBusinessIcon className="h-4 w-4 shrink-0 text-orange-500" />
@@ -174,9 +175,11 @@ export function Footer({ categories }: { categories: Category[] }) {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-orange-500" />
-                <a href="mailto:rajkalola082@gmail.com" className="hover:text-white">
-                  rajkalola082@gmail.com
-                </a>
+                <ObfuscatedEmailLink className="hover:text-white" />
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Clock className="h-4 w-4 shrink-0 text-orange-500" />
+                <span>Mon – Sun: 9:00 AM – 8:00 PM IST</span>
               </li>
             </ul>
             <div className="rounded-xl border border-neutral-800 bg-neutral-900/70 p-3 text-xs text-neutral-400">
@@ -192,6 +195,18 @@ export function Footer({ categories }: { categories: Category[] }) {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-neutral-800 pt-8 text-xs text-neutral-500 sm:flex-row">
           <p>&copy; {year} ShopVanta Retail Pvt. Ltd. All rights reserved. Shop Smart. Live Better.</p>
           <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy-policy" className="hover:text-neutral-300">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-neutral-300">
+              Terms
+            </Link>
+            <Link href="/shipping-policy" className="hover:text-neutral-300">
+              Shipping Policy
+            </Link>
+            <Link href="/returns-policy" className="hover:text-neutral-300">
+              Returns Policy
+            </Link>
             <a href="/sitemap.xml" className="hover:text-neutral-300">
               Sitemap
             </a>

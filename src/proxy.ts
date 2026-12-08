@@ -7,6 +7,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|sitemap\\.xml|robots\\.txt|llms\\.txt|ads\\.txt|BingSiteAuth\\.xml|googlef685ab6b05598a02\\.html|yandex_4ee308880fdbfe06\\.html|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|sitemap\\.xml|Sitemap\\.xml|robots\\.txt|llms\\.txt|ads\\.txt|BingSiteAuth\\.xml|googlef685ab6b05598a02\\.html|yandex_4ee308880fdbfe06\\.html|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

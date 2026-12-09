@@ -15,4 +15,4 @@ Disallow: /cart
 Disallow: /login
 Disallow: /register
 
-Sitemap: https://shopvanta.onrender.com/store-sitemap.xml
+Sitemap: https://shopvanta.onrender.com/sitemap.xml

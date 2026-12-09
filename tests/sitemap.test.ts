@@ -54,10 +54,10 @@ describe("XML sitemap generation", () => {
     );
   });
 
-  it("keeps static public/store-sitemap.xml and public/robots.txt in sync with live domain and all fallback URLs", () => {
-    expect(fs.existsSync(path.join(process.cwd(), "public", "sitemap.xml"))).toBe(false);
+  it("keeps static public/sitemap.xml and public/robots.txt in sync with live domain and all fallback URLs", () => {
+    expect(fs.existsSync(path.join(process.cwd(), "public", "store-sitemap.xml"))).toBe(false);
     const publicSitemap = fs.readFileSync(
-      path.join(process.cwd(), "public", "store-sitemap.xml"),
+      path.join(process.cwd(), "public", "sitemap.xml"),
       "utf8"
     );
     const publicRobots = fs.readFileSync(
@@ -87,7 +87,7 @@ describe("XML sitemap generation", () => {
     }
 
     expect(publicRobots).toContain(
-      "Sitemap: https://shopvanta.onrender.com/store-sitemap.xml"
+      "Sitemap: https://shopvanta.onrender.com/sitemap.xml"
     );
     expect(publicRobots).not.toContain("Host:");
 

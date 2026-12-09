@@ -41,17 +41,17 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/store-sitemap.xml",
-        headers: [
-          { key: "Content-Type", value: "application/xml; charset=utf-8" },
-          { key: "Cache-Control", value: "public, max-age=3600" },
-        ],
-      },
-      {
         source: "/sitemap.xml",
         headers: [
           { key: "Content-Type", value: "application/xml; charset=utf-8" },
-          { key: "Cache-Control", value: "public, max-age=3600" },
+          { key: "Cache-Control", value: "public, max-age=3600, s-maxage=3600" },
+        ],
+      },
+      {
+        source: "/store-sitemap.xml",
+        headers: [
+          { key: "Content-Type", value: "application/xml; charset=utf-8" },
+          { key: "Cache-Control", value: "public, max-age=3600, s-maxage=3600" },
         ],
       },
       {
@@ -79,7 +79,7 @@ const nextConfig: NextConfig = {
         source: "/Sitemap.xml",
         headers: [
           { key: "Content-Type", value: "application/xml; charset=utf-8" },
-          { key: "Cache-Control", value: "public, max-age=3600" },
+          { key: "Cache-Control", value: "public, max-age=3600, s-maxage=3600" },
         ],
       },
     ];
@@ -88,12 +88,12 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         {
-          source: "/sitemap.xml",
-          destination: "/store-sitemap.xml",
+          source: "/Sitemap.xml",
+          destination: "/sitemap.xml",
         },
         {
-          source: "/Sitemap.xml",
-          destination: "/store-sitemap.xml",
+          source: "/store-sitemap.xml",
+          destination: "/sitemap.xml",
         },
       ],
     };

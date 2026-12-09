@@ -207,7 +207,7 @@ export function Footer({ categories }: { categories: Category[] }) {
             <Link href="/returns-policy" className="hover:text-neutral-300">
               Returns Policy
             </Link>
-            <a href="/sitemap.xml" className="hover:text-neutral-300">
+            <a href="/store-sitemap.xml" className="hover:text-neutral-300">
               Sitemap
             </a>
             <a href="/robots.txt" className="hover:text-neutral-300">

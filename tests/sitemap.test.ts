@@ -84,7 +84,8 @@ describe("XML sitemap generation", () => {
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
     expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
     expect(xml).toContain("</urlset>");
-    expect(xml).not.toContain("http://");
+    expect(xml).not.toContain("<loc>http://");
+    expect([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].every((m) => m[1].startsWith("https://"))).toBe(true);
     expect(xml).not.toContain("inactive-item");
     expect(xml).not.toContain("draft-post");
     expect(xml).not.toContain("/admin");
@@ -112,7 +113,8 @@ describe("XML sitemap generation", () => {
     const xml = await getRes.text();
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
     expect(xml).not.toContain("localhost");
-    expect(xml).not.toContain("http://");
+    expect(xml).not.toContain("<loc>http://");
+    expect([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].every((m) => m[1].startsWith("https://"))).toBe(true);
 
     const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
     expect(new Set(locs).size).toBe(locs.length);

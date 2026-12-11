@@ -11,23 +11,23 @@ const ROBOTS_HEADERS = {
 };
 
 function logRobotsRequest(
-  request: Request | undefined,
+  request: Request,
   status: number,
   startedAt: number
 ) {
   console.info(
     JSON.stringify({
       event: "robots_request",
-      method: request?.method ?? "GET",
+      method: request.method,
       path: "/robots.txt",
       status,
       durationMs: Number((performance.now() - startedAt).toFixed(2)),
-      userAgent: request?.headers.get("user-agent") ?? "unknown",
+      userAgent: request.headers.get("user-agent") ?? "unknown",
     })
   );
 }
 
-export async function GET(request?: Request) {
+export async function GET(request: Request) {
   const startedAt = performance.now();
   logRobotsRequest(request, 200, startedAt);
   return new NextResponse(ROBOTS_TXT_BODY, {
@@ -36,7 +36,7 @@ export async function GET(request?: Request) {
   });
 }
 
-export async function HEAD(request?: Request) {
+export async function HEAD(request: Request) {
   const startedAt = performance.now();
   logRobotsRequest(request, 200, startedAt);
   return new NextResponse(null, {

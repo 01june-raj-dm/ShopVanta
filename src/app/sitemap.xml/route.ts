@@ -54,7 +54,7 @@ async function generateSitemapXml(): Promise<{
 }
 
 function logSitemapRequest(
-  request: Request | undefined,
+  request: Request,
   status: number,
   startedAt: number,
   urlCount: number,
@@ -63,18 +63,18 @@ function logSitemapRequest(
   console.info(
     JSON.stringify({
       event: "sitemap_request",
-      method: request?.method ?? "GET",
+      method: request.method,
       path: "/sitemap.xml",
       status,
       durationMs: Number((performance.now() - startedAt).toFixed(2)),
       urlCount,
       source,
-      userAgent: request?.headers.get("user-agent") ?? "unknown",
+      userAgent: request.headers.get("user-agent") ?? "unknown",
     })
   );
 }
 
-export async function GET(request?: Request) {
+export async function GET(request: Request) {
   const startedAt = performance.now();
   const { xml, urlCount, source } = await generateSitemapXml();
   logSitemapRequest(request, 200, startedAt, urlCount, source);
@@ -88,7 +88,7 @@ export async function GET(request?: Request) {
   });
 }
 
-export async function HEAD(request?: Request) {
+export async function HEAD(request: Request) {
   const startedAt = performance.now();
   const { xml, urlCount, source } = await generateSitemapXml();
   logSitemapRequest(request, 200, startedAt, urlCount, source);

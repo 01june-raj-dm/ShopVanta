@@ -1,14 +1,7 @@
 import { NextResponse } from "next/server";
+import { ROBOTS_TXT_BODY } from "@/lib/sitemap";
 
 export const dynamic = "force-dynamic";
-
-export const ROBOTS_TXT_BODY = [
-  "User-agent: *",
-  "Allow: /",
-  "",
-  "Sitemap: https://shopvanta.onrender.com/sitemap.xml",
-  "",
-].join("\n");
 
 const ROBOTS_HEADERS = {
   "Content-Type": "text/plain; charset=utf-8",

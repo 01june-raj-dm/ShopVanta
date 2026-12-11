@@ -9,6 +9,14 @@ import type { BlogPost, Category, Product } from "@/types/database";
 
 export const PRODUCTION_SITE_URL = "https://shopvanta.onrender.com";
 
+export const ROBOTS_TXT_BODY = [
+  "User-agent: *",
+  "Allow: /",
+  "",
+  "Sitemap: https://shopvanta.onrender.com/sitemap.xml",
+  "",
+].join("\n");
+
 const BLOCKED_PATH_PREFIXES = [
   "/admin",
   "/api",

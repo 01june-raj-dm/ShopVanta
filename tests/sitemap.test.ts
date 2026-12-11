@@ -2,14 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { GET as healthGet, HEAD as healthHead } from "@/app/health/route";
-import {
-  GET as robotsGet,
-  HEAD as robotsHead,
-  ROBOTS_TXT_BODY,
-} from "@/app/robots.txt/route";
+import { GET as robotsGet, HEAD as robotsHead } from "@/app/robots.txt/route";
 import { GET as sitemapGet, HEAD as sitemapHead } from "@/app/sitemap.xml/route";
 import {
   PRODUCTION_SITE_URL,
+  ROBOTS_TXT_BODY,
   buildSitemapEntries,
   escapeXml,
   loadSitemapCatalogData,

@@ -1,10 +1,48 @@
+import { createClient } from "@supabase/supabase-js";
+import {
+  FALLBACK_BLOG_POSTS,
+  FALLBACK_CATEGORIES,
+  FALLBACK_PRODUCTS,
+} from "@/lib/seed-fallback";
+import { getSupabaseEnv, isSupabaseConfigured } from "@/lib/supabase/config";
 import type { BlogPost, Category, Product } from "@/types/database";
+
+export const PRODUCTION_SITE_URL = "https://shopvanta.onrender.com";
+
+const BLOCKED_PATH_PREFIXES = [
+  "/admin",
+  "/api",
+  "/checkout",
+  "/account",
+  "/cart",
+  "/login",
+  "/register",
+];
+
+const DB_TIMEOUT_MS = 3000;
 
 export interface SitemapEntry {
   url: string;
   lastModified: string;
-  changeFrequency: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  changeFrequency:
+    | "always"
+    | "hourly"
+    | "daily"
+    | "weekly"
+    | "monthly"
+    | "yearly"
+    | "never";
   priority: number;
+}
+
+export interface SitemapCatalogData {
+  categories: Pick<Category, "slug" | "created_at" | "updated_at">[];
+  products: Pick<Product, "slug" | "is_active" | "created_at" | "updated_at">[];
+  posts: Pick<
+    BlogPost,
+    "slug" | "is_published" | "published_at" | "created_at" | "updated_at"
+  >[];
+  source: "supabase" | "fallback";
 }
 
 export function escapeXml(value: string): string {
@@ -27,6 +65,121 @@ export function toValidIsoDate(
     : parsed.toISOString();
 }
 
+export function normalizeHttpsBaseUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim().replace(/\/+$/, "");
+  if (!trimmed) return PRODUCTION_SITE_URL;
+
+  try {
+    const withProtocol = /^https?:\/\//i.test(trimmed)
+      ? trimmed
+      : `https://${trimmed}`;
+    const parsed = new URL(withProtocol);
+    if (
+      parsed.hostname === "localhost" ||
+      parsed.hostname === "127.0.0.1" ||
+      parsed.hostname === "0.0.0.0"
+    ) {
+      return PRODUCTION_SITE_URL;
+    }
+    parsed.protocol = "https:";
+    return `${parsed.origin}${parsed.pathname}`.replace(/\/+$/, "");
+  } catch {
+    return PRODUCTION_SITE_URL;
+  }
+}
+
+export function resolveSitemapBaseUrl(): string {
+  const candidate =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    process.env.RENDER_EXTERNAL_URL?.trim() ||
+    process.env.URL?.trim() ||
+    PRODUCTION_SITE_URL;
+  return normalizeHttpsBaseUrl(candidate);
+}
+
+export function isPublicSitemapPath(pathname: string): boolean {
+  const normalized = pathname.trim().toLowerCase();
+  return !BLOCKED_PATH_PREFIXES.some(
+    (prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`)
+  );
+}
+
+function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(`Sitemap query timed out after ${ms}ms`));
+    }, ms);
+    Promise.resolve(promise).then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (err) => {
+        clearTimeout(timer);
+        reject(err);
+      }
+    );
+  });
+}
+
+export async function loadSitemapCatalogData(): Promise<SitemapCatalogData> {
+  const fallback: SitemapCatalogData = {
+    categories: FALLBACK_CATEGORIES,
+    products: FALLBACK_PRODUCTS,
+    posts: FALLBACK_BLOG_POSTS,
+    source: "fallback",
+  };
+
+  if (!isSupabaseConfigured()) {
+    return fallback;
+  }
+
+  try {
+    const { url, anonKey } = getSupabaseEnv();
+    const supabase = createClient(url, anonKey, {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
+      },
+    });
+
+    const [categoriesRes, productsRes, postsRes] = await withTimeout(
+      Promise.all([
+        supabase
+          .from("categories")
+          .select("slug, created_at, updated_at")
+          .order("display_order", { ascending: true })
+          .order("name", { ascending: true }),
+        supabase
+          .from("products")
+          .select("slug, is_active, created_at, updated_at")
+          .eq("is_active", true)
+          .order("created_at", { ascending: false }),
+        supabase
+          .from("blog_posts")
+          .select("slug, is_published, published_at, created_at, updated_at")
+          .eq("is_published", true)
+          .order("published_at", { ascending: false }),
+      ]),
+      DB_TIMEOUT_MS
+    );
+
+    const hasCategories = !categoriesRes.error && Array.isArray(categoriesRes.data);
+    const hasProducts = !productsRes.error && Array.isArray(productsRes.data);
+    const hasPosts = !postsRes.error && Array.isArray(postsRes.data);
+
+    return {
+      categories: hasCategories ? categoriesRes.data : fallback.categories,
+      products: hasProducts ? productsRes.data : fallback.products,
+      posts: hasPosts ? postsRes.data : fallback.posts,
+      source: hasCategories && hasProducts && hasPosts ? "supabase" : "fallback",
+    };
+  } catch (err) {
+    console.error("Sitemap DB fetch failed; using fallback catalog:", err);
+    return fallback;
+  }
+}
+
 export function buildSitemapEntries({
   baseUrl,
   categories,
@@ -35,65 +188,149 @@ export function buildSitemapEntries({
   now = new Date(),
 }: {
   baseUrl: string;
-  categories: Category[];
-  products: Product[];
-  posts: BlogPost[];
+  categories: Pick<Category, "slug" | "created_at" | "updated_at">[];
+  products: Pick<Product, "slug" | "is_active" | "created_at" | "updated_at">[];
+  posts: Pick<
+    BlogPost,
+    "slug" | "is_published" | "published_at" | "created_at" | "updated_at"
+  >[];
   now?: Date;
 }): SitemapEntry[] {
-  const normalizedBase = baseUrl.replace(/\/+$/, "");
+  const normalizedBase = normalizeHttpsBaseUrl(baseUrl);
   const fallbackIso = now.toISOString();
 
   const staticRoutes: SitemapEntry[] = [
-    { url: normalizedBase, lastModified: fallbackIso, changeFrequency: "daily", priority: 1 },
-    { url: `${normalizedBase}/shop`, lastModified: fallbackIso, changeFrequency: "daily", priority: 0.9 },
-    { url: `${normalizedBase}/categories`, lastModified: fallbackIso, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${normalizedBase}/blog`, lastModified: fallbackIso, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${normalizedBase}/about`, lastModified: fallbackIso, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${normalizedBase}/contact`, lastModified: fallbackIso, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${normalizedBase}/privacy-policy`, lastModified: fallbackIso, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${normalizedBase}/terms`, lastModified: fallbackIso, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${normalizedBase}/shipping-policy`, lastModified: fallbackIso, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${normalizedBase}/returns-policy`, lastModified: fallbackIso, changeFrequency: "monthly", priority: 0.5 },
+    {
+      url: normalizedBase,
+      lastModified: fallbackIso,
+      changeFrequency: "daily",
+      priority: 1,
+    },
+    {
+      url: `${normalizedBase}/shop`,
+      lastModified: fallbackIso,
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: `${normalizedBase}/categories`,
+      lastModified: fallbackIso,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
+      url: `${normalizedBase}/blog`,
+      lastModified: fallbackIso,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${normalizedBase}/about`,
+      lastModified: fallbackIso,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${normalizedBase}/contact`,
+      lastModified: fallbackIso,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${normalizedBase}/privacy-policy`,
+      lastModified: fallbackIso,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${normalizedBase}/terms`,
+      lastModified: fallbackIso,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${normalizedBase}/shipping-policy`,
+      lastModified: fallbackIso,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${normalizedBase}/returns-policy`,
+      lastModified: fallbackIso,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
   ];
 
-  const categoryRoutes: SitemapEntry[] = categories.map((cat) => ({
-    url: `${normalizedBase}/category/${cat.slug}`,
-    lastModified: toValidIsoDate(cat.updated_at || cat.created_at, now),
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
+  const categoryRoutes: SitemapEntry[] = categories
+    .filter((cat) => Boolean(cat.slug?.trim()))
+    .map((cat) => ({
+      url: `${normalizedBase}/category/${encodeURIComponent(cat.slug.trim())}`,
+      lastModified: toValidIsoDate(cat.updated_at || cat.created_at, now),
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    }));
 
-  const productRoutes: SitemapEntry[] = products.map((prod) => ({
-    url: `${normalizedBase}/product/${prod.slug}`,
-    lastModified: toValidIsoDate(prod.updated_at || prod.created_at, now),
-    changeFrequency: "daily",
-    priority: 0.8,
-  }));
+  const productRoutes: SitemapEntry[] = products
+    .filter((prod) => prod.is_active !== false && Boolean(prod.slug?.trim()))
+    .map((prod) => ({
+      url: `${normalizedBase}/product/${encodeURIComponent(prod.slug.trim())}`,
+      lastModified: toValidIsoDate(prod.updated_at || prod.created_at, now),
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    }));
 
-  const blogRoutes: SitemapEntry[] = posts.map((post) => ({
-    url: `${normalizedBase}/blog/${post.slug}`,
-    lastModified: toValidIsoDate(
-      post.updated_at || post.published_at || post.created_at,
-      now
-    ),
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  const blogRoutes: SitemapEntry[] = posts
+    .filter((post) => post.is_published !== false && Boolean(post.slug?.trim()))
+    .map((post) => ({
+      url: `${normalizedBase}/blog/${encodeURIComponent(post.slug.trim())}`,
+      lastModified: toValidIsoDate(
+        post.updated_at || post.published_at || post.created_at,
+        now
+      ),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    }));
 
-  return [...staticRoutes, ...categoryRoutes, ...productRoutes, ...blogRoutes];
+  const seenUrls = new Set<string>();
+  const allEntries = [
+    ...staticRoutes,
+    ...categoryRoutes,
+    ...productRoutes,
+    ...blogRoutes,
+  ];
+
+  return allEntries.filter((entry) => {
+    try {
+      const parsed = new URL(entry.url);
+      if (parsed.protocol !== "https:") return false;
+      if (!isPublicSitemapPath(parsed.pathname)) return false;
+    } catch {
+      return false;
+    }
+
+    if (seenUrls.has(entry.url)) return false;
+    seenUrls.add(entry.url);
+    return true;
+  });
 }
 
 export function renderSitemapXml(entries: SitemapEntry[]): string {
   const urls = entries
-    .map(
-      (entry) =>
-        `<url>\n` +
-        `<loc>${escapeXml(entry.url)}</loc>\n` +
-        `<lastmod>${escapeXml(entry.lastModified)}</lastmod>\n` +
-        `<changefreq>${entry.changeFrequency}</changefreq>\n` +
-        `<priority>${entry.priority}</priority>\n` +
-        `</url>`
-    )
+    .map((entry) => {
+      const priority = Number.isInteger(entry.priority)
+        ? entry.priority.toFixed(1)
+        : String(entry.priority);
+
+      return (
+        `  <url>\n` +
+        `    <loc>${escapeXml(entry.url)}</loc>\n` +
+        `    <lastmod>${escapeXml(entry.lastModified)}</lastmod>\n` +
+        `    <changefreq>${entry.changeFrequency}</changefreq>\n` +
+        `    <priority>${priority}</priority>\n` +
+        `  </url>`
+      );
+    })
     .join("\n");
 
   return (

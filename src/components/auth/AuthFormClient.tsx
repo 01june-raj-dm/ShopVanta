@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowRight, Lock, Mail, Phone, User } from "lucide-react";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { mapAuthErrorMessage, registerSchema } from "@/lib/validators";
 
 export function AuthFormClient({
   mode,
@@ -27,6 +28,12 @@ export function AuthFormClient({
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [infoMsg, setInfoMsg] = useState("");
+
+  const authUnavailable = !supabaseReady && !(mode === "login" && localAdminReady);
+  const unavailableMessage =
+    mode === "register"
+      ? "Customer account creation is temporarily unavailable. You can still shop and place orders via guest checkout."
+      : "Customer sign-in is temporarily unavailable. You can still browse and place orders via guest checkout.";
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -58,15 +65,27 @@ export function AuthFormClient({
     }
 
     if (!supabaseReady) {
-      setErrorMsg(
-        "Supabase authentication is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local."
-      );
+      setErrorMsg(unavailableMessage);
       return;
+    }
+
+    if (mode === "register") {
+      const validation = registerSchema.safeParse({
+        fullName,
+        phone,
+        email,
+        password,
+      });
+      if (!validation.success) {
+        const firstIssue = validation.error.issues[0];
+        setErrorMsg(firstIssue?.message || "Please check your registration details.");
+        return;
+      }
     }
 
     const supabase = createBrowserSupabaseClient();
     if (!supabase) {
-      setErrorMsg("Unable to initialize authentication client.");
+      setErrorMsg(unavailableMessage);
       return;
     }
 
@@ -84,7 +103,7 @@ export function AuthFormClient({
           },
         });
         if (error) {
-          setErrorMsg(error.message);
+          setErrorMsg(mapAuthErrorMessage(error.message, "register"));
           setLoading(false);
           return;
         }
@@ -106,7 +125,7 @@ export function AuthFormClient({
       });
 
       if (error || !data.user) {
-        setErrorMsg(error?.message || "Invalid email or password.");
+        setErrorMsg(mapAuthErrorMessage(error?.message, "login"));
         setLoading(false);
         return;
       }
@@ -129,12 +148,12 @@ export function AuthFormClient({
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-3xl border border-neutral-200 bg-white p-8 shadow-sm space-y-6">
+    <div className="mx-auto w-full max-w-md rounded-3xl border border-neutral-200 bg-white p-5 sm:p-8 shadow-sm space-y-6">
       <div>
         <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
           {mode === "login" ? "Welcome Back" : "Join ShopVanta"}
         </span>
-        <h1 className="mt-1 font-display text-2xl font-extrabold text-neutral-950">
+        <h1 className="mt-1 font-display text-xl sm:text-2xl font-extrabold text-neutral-950">
           {mode === "login" ? "Sign In to Your Account" : "Create Customer Account"}
         </h1>
         <p className="mt-1.5 text-sm text-neutral-600">
@@ -145,29 +164,23 @@ export function AuthFormClient({
       </div>
 
       {reason === "admin_setup_required" && (
-        <div className="rounded-2xl border border-orange-200 bg-orange-50 p-3.5 text-xs text-orange-800">
-          Admin Dashboard access requires a configured Supabase project and an authenticated user with <code className="font-mono">role = &apos;admin&apos;</code>.
+        <div className="rounded-2xl border border-orange-200 bg-orange-50 p-3.5 text-xs leading-relaxed text-orange-800">
+          Administrator authentication is required to access the dashboard.
         </div>
       )}
 
-      {!supabaseReady && !(mode === "login" && localAdminReady) && (
-        <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-3.5 text-xs text-neutral-700 space-y-1">
-          <p>
-            <strong>Setup Notice:</strong> Configure Supabase environment variables in{" "}
-            <code className="font-mono">.env.local</code> to activate live sign-in, customer registration, and the PostgreSQL Admin Dashboard.
-          </p>
-          {redirectParam.startsWith("/admin") && (
-            <p className="text-neutral-600">
-              After adding Supabase keys, run <code className="font-mono">supabase/schema.sql</code> and promote your user to{" "}
-              <code className="font-mono">role = &apos;admin&apos;</code> in <code className="font-mono">public.customers</code>.
-            </p>
-          )}
+      {authUnavailable && (
+        <div
+          role="status"
+          className="rounded-2xl border border-orange-200 bg-orange-50/70 p-3.5 text-xs leading-relaxed text-neutral-700"
+        >
+          {unavailableMessage}
         </div>
       )}
 
       {!supabaseReady && mode === "login" && localAdminReady && (
-        <div className="rounded-2xl border border-orange-200 bg-orange-50 p-3.5 text-xs text-orange-800">
-          <strong>Local Admin Access:</strong> Sign in with your configured administrator email and password to open the Admin Dashboard.
+        <div className="rounded-2xl border border-orange-200 bg-orange-50 p-3.5 text-xs leading-relaxed text-orange-800">
+          <strong>Admin Access:</strong> Sign in with your administrator email and password to open the Admin Dashboard.
         </div>
       )}
 
@@ -175,34 +188,46 @@ export function AuthFormClient({
         {mode === "register" && (
           <>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5">
+              <label
+                htmlFor="auth-full-name"
+                className="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5"
+              >
                 Full Name
               </label>
               <div className="relative">
                 <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
                 <input
+                  id="auth-full-name"
+                  name="fullName"
                   type="text"
+                  autoComplete="name"
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Aarav Mehta"
+                  placeholder="Enter your full name"
                   className="w-full rounded-xl border border-neutral-300 py-2.5 pl-10 pr-4 text-sm focus:border-orange-500 focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5">
+              <label
+                htmlFor="auth-phone"
+                className="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5"
+              >
                 Phone Number
               </label>
               <div className="relative">
                 <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
                 <input
+                  id="auth-phone"
+                  name="phone"
                   type="tel"
+                  autoComplete="tel"
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+91 9876543210"
+                  placeholder="Enter your phone number"
                   className="w-full rounded-xl border border-neutral-300 py-2.5 pl-10 pr-4 text-sm focus:border-orange-500 focus:outline-none"
                 />
               </div>
@@ -211,35 +236,47 @@ export function AuthFormClient({
         )}
 
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5">
+          <label
+            htmlFor="auth-email"
+            className="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5"
+          >
             Email Address
           </label>
           <div className="relative">
             <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
             <input
+              id="auth-email"
+              name="email"
               type="email"
+              autoComplete="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
+              placeholder="Enter your email address"
               className="w-full rounded-xl border border-neutral-300 py-2.5 pl-10 pr-4 text-sm focus:border-orange-500 focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5">
+          <label
+            htmlFor="auth-password"
+            className="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5"
+          >
             Password
           </label>
           <div className="relative">
             <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
             <input
+              id="auth-password"
+              name="password"
               type="password"
+              autoComplete={mode === "register" ? "new-password" : "current-password"}
               required
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
+              placeholder={mode === "register" ? "Create a password (min. 6 characters)" : "Enter your password"}
               className="w-full rounded-xl border border-neutral-300 py-2.5 pl-10 pr-4 text-sm focus:border-orange-500 focus:outline-none"
             />
           </div>
@@ -260,8 +297,8 @@ export function AuthFormClient({
 
         <button
           type="submit"
-          disabled={loading}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-neutral-950 text-sm font-bold text-white hover:bg-orange-600 disabled:opacity-60 transition-colors cursor-pointer"
+          disabled={loading || authUnavailable}
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-neutral-950 text-sm font-bold text-white hover:bg-orange-600 disabled:hover:bg-neutral-950 disabled:cursor-not-allowed disabled:opacity-60 transition-colors cursor-pointer"
         >
           {loading
             ? "Please wait..."

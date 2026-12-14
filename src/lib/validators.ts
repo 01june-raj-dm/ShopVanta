@@ -159,6 +159,69 @@ export const blogPostInputSchema = z.object({
   meta_description: z.string().trim().max(320).nullable().optional(),
 });
 
+export const registerSchema = z.object({
+  fullName: z
+    .string()
+    .trim()
+    .min(2, "Please enter your full name (at least 2 characters).")
+    .max(100, "Full name must be 100 characters or fewer."),
+  phone: z
+    .string()
+    .trim()
+    .refine((value) => {
+      const digits = value.replace(/\D/g, "");
+      return digits.length >= 10 && digits.length <= 15;
+    }, "Please enter a valid 10 to 15 digit phone number."),
+  email: z.string().trim().email("Please enter a valid email address."),
+  password: z
+    .string()
+    .min(6, "Password must be at least 6 characters long.")
+    .max(128, "Password must be 128 characters or fewer."),
+});
+
+export function mapAuthErrorMessage(
+  rawMessage: string | undefined,
+  mode: "login" | "register"
+): string {
+  const normalized = (rawMessage || "").trim().toLowerCase();
+
+  if (
+    !normalized ||
+    normalized.includes("supabase") ||
+    normalized.includes("next_public_") ||
+    normalized.includes(".env") ||
+    normalized.includes("postgres") ||
+    normalized.includes("database") ||
+    normalized.includes("fetch failed")
+  ) {
+    return mode === "register"
+      ? "We couldn't complete your registration right now. Please try again shortly."
+      : "We couldn't sign you in right now. Please try again shortly.";
+  }
+
+  if (normalized.includes("already registered") || normalized.includes("already exists")) {
+    return "An account with this email address already exists. Please sign in instead.";
+  }
+
+  if (normalized.includes("invalid login credentials")) {
+    return "Incorrect email address or password. Please check your details and try again.";
+  }
+
+  if (normalized.includes("email not confirmed")) {
+    return "Please confirm your email address using the link sent to your inbox before signing in.";
+  }
+
+  if (normalized.includes("rate limit") || normalized.includes("too many requests")) {
+    return "Too many attempts. Please wait a moment and try again.";
+  }
+
+  if (normalized.includes("password")) {
+    return "Please choose a valid password with at least 6 characters.";
+  }
+
+  return rawMessage!.trim();
+}
+
 export function slugify(input: string): string {
   return input
     .toLowerCase()

@@ -3,7 +3,9 @@ import {
   blogPostInputSchema,
   checkoutSchema,
   contactSchema,
+  mapAuthErrorMessage,
   productInputSchema,
+  registerSchema,
   slugify,
 } from "@/lib/validators";
 
@@ -88,5 +90,40 @@ describe("ShopVanta Input Validators", () => {
       is_published: true,
     });
     expect(blogRes.success).toBe(true);
+  });
+
+  it("validates customer registration inputs and sanitizes technical auth errors", () => {
+    const valid = registerSchema.safeParse({
+      fullName: "Priya Sharma",
+      phone: "+91 9811122334",
+      email: "priya@shopvanta.in",
+      password: "securePassword1",
+    });
+    expect(valid.success).toBe(true);
+
+    const shortPassword = registerSchema.safeParse({
+      fullName: "Priya Sharma",
+      phone: "9811122334",
+      email: "priya@shopvanta.in",
+      password: "123",
+    });
+    expect(shortPassword.success).toBe(false);
+
+    const invalidPhone = registerSchema.safeParse({
+      fullName: "Priya Sharma",
+      phone: "123",
+      email: "priya@shopvanta.in",
+      password: "securePassword1",
+    });
+    expect(invalidPhone.success).toBe(false);
+
+    const maskedEnvErr = mapAuthErrorMessage(
+      "Supabase authentication is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL.",
+      "register"
+    );
+    expect(maskedEnvErr).not.toMatch(/supabase|next_public_|env/i);
+
+    const duplicateErr = mapAuthErrorMessage("User already registered", "register");
+    expect(duplicateErr).toContain("already exists");
   });
 });

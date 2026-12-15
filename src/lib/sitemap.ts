@@ -12,6 +12,13 @@ export const PRODUCTION_SITE_URL = "https://shopvanta.onrender.com";
 export const ROBOTS_TXT_BODY = [
   "User-agent: *",
   "Allow: /",
+  "Disallow: /admin",
+  "Disallow: /api/",
+  "Disallow: /account",
+  "Disallow: /cart",
+  "Disallow: /checkout",
+  "Disallow: /login",
+  "Disallow: /register",
   "",
   "Sitemap: https://shopvanta.onrender.com/sitemap.xml",
   "",
@@ -347,4 +354,77 @@ export function renderSitemapXml(entries: SitemapEntry[]): string {
     `${urls}\n` +
     `</urlset>\n`
   );
+}
+
+export interface LlmsCatalogData {
+  categories: Category[];
+  products: Product[];
+  posts: BlogPost[];
+  source: "supabase" | "fallback";
+}
+
+export async function loadLlmsCatalogData(): Promise<LlmsCatalogData> {
+  const fallback: LlmsCatalogData = {
+    categories: FALLBACK_CATEGORIES,
+    products: FALLBACK_PRODUCTS.filter((p) => p.is_active),
+    posts: FALLBACK_BLOG_POSTS.filter((p) => p.is_published),
+    source: "fallback",
+  };
+
+  if (!isSupabaseConfigured()) {
+    return fallback;
+  }
+
+  try {
+    const { url, anonKey } = getSupabaseEnv();
+    const supabase = createClient(url, anonKey, {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
+      },
+    });
+
+    const [categoriesRes, productsRes, postsRes] = await withTimeout(
+      Promise.all([
+        supabase
+          .from("categories")
+          .select("*")
+          .order("display_order", { ascending: true })
+          .order("name", { ascending: true }),
+        supabase
+          .from("products")
+          .select("*")
+          .eq("is_active", true)
+          .order("is_featured", { ascending: false })
+          .order("created_at", { ascending: false })
+          .limit(20),
+        supabase
+          .from("blog_posts")
+          .select("*")
+          .eq("is_published", true)
+          .order("published_at", { ascending: false })
+          .limit(10),
+      ]),
+      DB_TIMEOUT_MS
+    );
+
+    const hasCategories =
+      !categoriesRes.error && Array.isArray(categoriesRes.data);
+    const hasProducts = !productsRes.error && Array.isArray(productsRes.data);
+    const hasPosts = !postsRes.error && Array.isArray(postsRes.data);
+
+    return {
+      categories: hasCategories
+        ? (categoriesRes.data as Category[])
+        : fallback.categories,
+      products: hasProducts
+        ? (productsRes.data as Product[])
+        : fallback.products,
+      posts: hasPosts ? (postsRes.data as BlogPost[]) : fallback.posts,
+      source: hasCategories && hasProducts && hasPosts ? "supabase" : "fallback",
+    };
+  } catch (err) {
+    console.error("llms.txt DB fetch failed; using fallback catalog:", err);
+    return fallback;
+  }
 }

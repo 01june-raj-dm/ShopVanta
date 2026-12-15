@@ -3,6 +3,8 @@ services:
     name: shopvanta
     runtime: node
     plan: free # Upgrade to starter for always-on production with no spin-down
+    branch: main
+    autoDeployTrigger: commit
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start
     healthCheckPath: /api/health

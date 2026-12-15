@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 const ROBOTS_HEADERS = {
   "Content-Type": "text/plain; charset=utf-8",
-  "Cache-Control": "public, max-age=3600",
+  "Cache-Control": "public, max-age=3600, s-maxage=3600",
   "X-Content-Type-Options": "nosniff",
   "Content-Length": String(Buffer.byteLength(ROBOTS_TXT_BODY, "utf8")),
 };

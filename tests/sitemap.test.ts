@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { GET as healthGet, HEAD as healthHead } from "@/app/health/route";
+import { GET as llmsGet, HEAD as llmsHead } from "@/app/llms.txt/route";
 import { GET as robotsGet, HEAD as robotsHead } from "@/app/robots.txt/route";
 import { GET as sitemapGet, HEAD as sitemapHead } from "@/app/sitemap.xml/route";
 import {
@@ -9,6 +10,7 @@ import {
   ROBOTS_TXT_BODY,
   buildSitemapEntries,
   escapeXml,
+  loadLlmsCatalogData,
   loadSitemapCatalogData,
   normalizeHttpsBaseUrl,
   renderSitemapXml,
@@ -141,7 +143,7 @@ describe("XML sitemap generation", () => {
     expect(headRes.headers.get("content-type")).toContain("application/xml");
   });
 
-  it("serves HTTP 200 robots.txt and /health route handlers without static conflicts", async () => {
+  it("serves HTTP 200 robots.txt, llms.txt, /health, and valid /.well-known/ard.json", async () => {
     expect(fs.existsSync(path.join(process.cwd(), "public", "sitemap.xml"))).toBe(
       false
     );
@@ -163,6 +165,13 @@ describe("XML sitemap generation", () => {
       [
         "User-agent: *",
         "Allow: /",
+        "Disallow: /admin",
+        "Disallow: /api/",
+        "Disallow: /account",
+        "Disallow: /cart",
+        "Disallow: /checkout",
+        "Disallow: /login",
+        "Disallow: /register",
         "",
         "Sitemap: https://shopvanta.onrender.com/sitemap.xml",
       ].join("\n")
@@ -173,6 +182,34 @@ describe("XML sitemap generation", () => {
     );
     expect(robotsHeadRes.status).toBe(200);
     expect(robotsHeadRes.headers.get("content-type")).toContain("text/plain");
+
+    const llmsCatalog = await loadLlmsCatalogData();
+    expect(llmsCatalog.source).toBe("fallback");
+
+    const llmsGetRes = await llmsGet();
+    expect(llmsGetRes.status).toBe(200);
+    expect(llmsGetRes.headers.get("content-type")).toContain("text/plain");
+    const llmsText = await llmsGetRes.text();
+    expect(llmsText.startsWith("# ShopVanta\n")).toBe(true);
+    expect(llmsText).not.toContain("localhost");
+    expect(llmsText).toContain("https://shopvanta.onrender.com/about");
+    expect(llmsText).toContain("https://shopvanta.onrender.com/contact");
+    expect(llmsText).toContain("https://shopvanta.onrender.com/category/mens-fashion");
+
+    const llmsHeadRes = await llmsHead();
+    expect(llmsHeadRes.status).toBe(200);
+    expect(llmsHeadRes.headers.get("content-type")).toContain("text/plain");
+
+    const ardPath = path.join(process.cwd(), "public", ".well-known", "ard.json");
+    expect(fs.existsSync(ardPath)).toBe(true);
+    const ardManifest = JSON.parse(fs.readFileSync(ardPath, "utf8")) as {
+      specVersion: string;
+      host: { displayName: string; identifier: string };
+      entries: unknown[];
+    };
+    expect(Array.isArray(ardManifest.entries)).toBe(true);
+    expect(ardManifest.entries).toEqual([]);
+    expect(ardManifest.host.identifier).toBe("shopvanta.onrender.com");
 
     const healthGetRes = await healthGet();
     expect(healthGetRes.status).toBe(200);

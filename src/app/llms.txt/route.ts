@@ -1,29 +1,36 @@
 import { NextResponse } from "next/server";
-import { getCategories, getProducts } from "@/lib/db/catalog";
-import { getBlogPosts } from "@/lib/db/blog";
-import { getSiteUrl, SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
-import { formatPrice, getEffectivePrice } from "@/lib/pricing";
+import { getEffectivePrice, formatPrice } from "@/lib/pricing";
+import { SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
+import { loadLlmsCatalogData, resolveSitemapBaseUrl } from "@/lib/sitemap";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
-  const baseUrl = getSiteUrl();
-  const [categories, products, posts] = await Promise.all([
-    getCategories(),
-    getProducts({ limit: 20 }),
-    getBlogPosts(),
-  ]);
+const LLMS_HEADERS = {
+  "Content-Type": "text/plain; charset=utf-8",
+  "Cache-Control":
+    "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+  "X-Content-Type-Options": "nosniff",
+};
+
+async function generateLlmsTxt(): Promise<{
+  body: string;
+  source: "supabase" | "fallback";
+}> {
+  const baseUrl = resolveSitemapBaseUrl();
+  const { categories, products, posts, source } = await loadLlmsCatalogData();
 
   const lines: string[] = [
     `# ${SITE_NAME}`,
     `> ${SITE_TAGLINE}`,
     "",
-    `${SITE_NAME} is a modern multi-category e-commerce storefront featuring curated Men's Fashion, Women's Fashion, Electronics, Beauty & Personal Care, Home & Living, Shoes & Footwear, Accessories, and Kids Collection.`,
+    `${SITE_NAME} is a modern multi-category Indian e-commerce storefront featuring curated Men's Fashion, Women's Fashion, Electronics, Beauty & Personal Care, Home & Living, Shoes & Footwear, Accessories, and Kids Collection.`,
+    "",
+    "Purpose: Help shoppers discover and purchase curated lifestyle products across 8 departments with transparent INR pricing, fast Pan-India delivery, Razorpay encrypted payments, Cash on Delivery (COD), and 14-day hassle-free returns.",
     "",
     "## Core Pages",
     `- [Home](${baseUrl}/): Storefront showcase with featured, trending, best-selling, and discounted products.`,
     `- [Shop Catalog](${baseUrl}/shop): Full searchable and filterable multi-category catalog.`,
-    `- [All Categories](${baseUrl}/categories): Directory of all 8 product categories.`,
+    `- [All Categories](${baseUrl}/categories): Directory of all ${categories.length} product categories.`,
     `- [Editorial Blog](${baseUrl}/blog): Product buying guides, fashion tips, skincare routines, and home living ideas.`,
     `- [About Us](${baseUrl}/about): Company story, mission, vision, and quality standards.`,
     `- [Contact Us](${baseUrl}/contact): Customer support form, office details, and social channels.`,
@@ -38,7 +45,7 @@ export async function GET() {
     ),
     "",
     "## Featured & Popular Products",
-    ...products.map((prod) => {
+    ...products.slice(0, 20).map((prod) => {
       const price = formatPrice(
         getEffectivePrice(prod.regular_price, prod.discount_price)
       );
@@ -46,15 +53,59 @@ export async function GET() {
     }),
     "",
     "## Latest Editorial Articles",
-    ...posts.slice(0, 10).map(
-      (post) => `- [${post.title}](${baseUrl}/blog/${post.slug}): ${post.excerpt}`
-    ),
+    ...posts
+      .slice(0, 10)
+      .map(
+        (post) => `- [${post.title}](${baseUrl}/blog/${post.slug}): ${post.excerpt}`
+      ),
+    "",
   ];
 
-  return new NextResponse(lines.join("\n"), {
+  return { body: lines.join("\n"), source };
+}
+
+function logLlmsRequest(
+  method: string,
+  status: number,
+  startedAt: number,
+  source: "supabase" | "fallback"
+) {
+  console.info(
+    JSON.stringify({
+      event: "llms_request",
+      method,
+      path: "/llms.txt",
+      status,
+      durationMs: Number((performance.now() - startedAt).toFixed(2)),
+      source,
+    })
+  );
+}
+
+export async function GET() {
+  const startedAt = performance.now();
+  const { body, source } = await generateLlmsTxt();
+  logLlmsRequest("GET", 200, startedAt, source);
+
+  return new NextResponse(body, {
+    status: 200,
     headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+      ...LLMS_HEADERS,
+      "Content-Length": String(Buffer.byteLength(body, "utf8")),
+    },
+  });
+}
+
+export async function HEAD() {
+  const startedAt = performance.now();
+  const { body, source } = await generateLlmsTxt();
+  logLlmsRequest("HEAD", 200, startedAt, source);
+
+  return new NextResponse(null, {
+    status: 200,
+    headers: {
+      ...LLMS_HEADERS,
+      "Content-Length": String(Buffer.byteLength(body, "utf8")),
     },
   });
 }

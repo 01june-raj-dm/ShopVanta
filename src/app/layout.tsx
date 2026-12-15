@@ -16,6 +16,7 @@ import {
   getGtmId,
   getSiteUrl,
 } from "@/lib/seo";
+import { resolveSitemapBaseUrl } from "@/lib/sitemap";
 
 const inter = localFont({
   src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -91,6 +92,10 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        <link
+          rel="ard"
+          href={`${resolveSitemapBaseUrl()}/.well-known/ard.json`}
+        />
         <script
           async
           src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}

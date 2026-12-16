@@ -11,6 +11,8 @@ export const SITE_NAME = "ShopVanta";
 export const SITE_TAGLINE = "Shop Smart. Live Better.";
 export const DEFAULT_GTM_ID = "GTM-TTHVKSBL";
 export const DEFAULT_ADSENSE_CLIENT_ID = "ca-pub-7954370346223130";
+export const DEFAULT_GSC_VERIFICATION =
+  "T3maSYCQXu3tJtyPQkRptPr8PH30p8rcYY4f0fWnN9M";
 
 function resolvePublicId(envValue: string | undefined, fallback: string): string {
   const val = envValue?.trim() || "";
@@ -26,6 +28,13 @@ export function getAdsenseClientId(): string {
   return resolvePublicId(
     process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID,
     DEFAULT_ADSENSE_CLIENT_ID
+  );
+}
+
+export function getGscVerification(): string {
+  return resolvePublicId(
+    process.env.NEXT_PUBLIC_GSC_VERIFICATION,
+    DEFAULT_GSC_VERIFICATION
   );
 }
 export const DEFAULT_DESCRIPTION =

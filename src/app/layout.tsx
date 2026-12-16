@@ -13,6 +13,7 @@ import {
   buildOrganizationJsonLd,
   buildWebsiteJsonLd,
   getAdsenseClientId,
+  getGscVerification,
   getGtmId,
   getSiteUrl,
 } from "@/lib/seo";
@@ -39,7 +40,7 @@ const mono = localFont({
   display: "swap",
 });
 
-const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim() || "";
+const gscVerification = getGscVerification();
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),

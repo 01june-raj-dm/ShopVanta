@@ -9,6 +9,7 @@ import {
   buildProductJsonLd,
   buildWebsiteJsonLd,
   getAdsenseClientId,
+  getGscVerification,
   getGtmId,
   getSiteUrl,
 } from "@/lib/seo";
@@ -104,6 +105,21 @@ describe("Technical SEO & Structured Data Builders", () => {
     } finally {
       if (prevAdsense === undefined) delete process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
       else process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID = prevAdsense;
+    }
+  });
+
+  it("returns default GSC verification token and allows env override", () => {
+    const prevGsc = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+    try {
+      delete process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+      expect(getGscVerification()).toBe(
+        "T3maSYCQXu3tJtyPQkRptPr8PH30p8rcYY4f0fWnN9M"
+      );
+      process.env.NEXT_PUBLIC_GSC_VERIFICATION = "custom-token-123";
+      expect(getGscVerification()).toBe("custom-token-123");
+    } finally {
+      if (prevGsc === undefined) delete process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+      else process.env.NEXT_PUBLIC_GSC_VERIFICATION = prevGsc;
     }
   });
 });

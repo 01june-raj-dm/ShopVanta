@@ -99,15 +99,13 @@ describe("XML sitemap generation", () => {
     expect(catalog.categories.length).toBe(FALLBACK_CATEGORIES.length);
     expect(catalog.source).toBe("fallback");
 
-    const req = new Request("https://shopvanta.onrender.com/sitemap.xml", {
-      headers: {
-        "user-agent":
-          "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
-      },
-    });
-    const getRes = await sitemapGet(req);
+    const getRes = await sitemapGet();
     expect(getRes.status).toBe(200);
     expect(getRes.headers.get("content-type")).toContain("application/xml");
+    expect(getRes.headers.get("cache-control")).toContain("s-maxage=86400");
+    expect(getRes.headers.get("cloudflare-cdn-cache-control")).toContain(
+      "max-age=86400"
+    );
 
     const xml = await getRes.text();
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
@@ -136,9 +134,7 @@ describe("XML sitemap generation", () => {
       expect(locs).toContain(`https://shopvanta.onrender.com/blog/${post.slug}`);
     }
 
-    const headRes = await sitemapHead(
-      new Request("https://shopvanta.onrender.com/sitemap.xml", { method: "HEAD" })
-    );
+    const headRes = await sitemapHead();
     expect(headRes.status).toBe(200);
     expect(headRes.headers.get("content-type")).toContain("application/xml");
   });
@@ -154,9 +150,7 @@ describe("XML sitemap generation", () => {
       false
     );
 
-    const robotsGetRes = await robotsGet(
-      new Request("https://shopvanta.onrender.com/robots.txt")
-    );
+    const robotsGetRes = await robotsGet();
     expect(robotsGetRes.status).toBe(200);
     expect(robotsGetRes.headers.get("content-type")).toContain("text/plain");
     const robotsText = await robotsGetRes.text();
@@ -177,9 +171,7 @@ describe("XML sitemap generation", () => {
       ].join("\n")
     );
 
-    const robotsHeadRes = await robotsHead(
-      new Request("https://shopvanta.onrender.com/robots.txt", { method: "HEAD" })
-    );
+    const robotsHeadRes = await robotsHead();
     expect(robotsHeadRes.status).toBe(200);
     expect(robotsHeadRes.headers.get("content-type")).toContain("text/plain");
 

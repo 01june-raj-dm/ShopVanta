@@ -12,31 +12,24 @@ import {
   resolveSitemapBaseUrl,
 } from "@/lib/sitemap";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITEMAP_HEADERS = {
   "Content-Type": "application/xml; charset=utf-8",
   "Cache-Control":
-    "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+    "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400",
+  "CDN-Cache-Control": "public, max-age=86400",
+  "Cloudflare-CDN-Cache-Control": "public, max-age=86400",
   "X-Content-Type-Options": "nosniff",
 };
 
-async function generateSitemapXml(): Promise<{
-  xml: string;
-  urlCount: number;
-  source: "supabase" | "fallback";
-}> {
+async function generateSitemapXml(): Promise<string> {
   const baseUrl = resolveSitemapBaseUrl();
 
   try {
-    const { categories, products, posts, source } =
-      await loadSitemapCatalogData();
+    const { categories, products, posts } = await loadSitemapCatalogData();
     const entries = buildSitemapEntries({ baseUrl, categories, products, posts });
-    return {
-      xml: renderSitemapXml(entries),
-      urlCount: entries.length,
-      source,
-    };
+    return renderSitemapXml(entries);
   } catch (err) {
     console.error("Unexpected sitemap generation error; using fallback:", err);
     const entries = buildSitemapEntries({
@@ -45,40 +38,12 @@ async function generateSitemapXml(): Promise<{
       products: FALLBACK_PRODUCTS,
       posts: FALLBACK_BLOG_POSTS,
     });
-    return {
-      xml: renderSitemapXml(entries),
-      urlCount: entries.length,
-      source: "fallback",
-    };
+    return renderSitemapXml(entries);
   }
 }
 
-function logSitemapRequest(
-  request: Request,
-  status: number,
-  startedAt: number,
-  urlCount: number,
-  source: "supabase" | "fallback"
-) {
-  console.info(
-    JSON.stringify({
-      event: "sitemap_request",
-      method: request.method,
-      path: "/sitemap.xml",
-      status,
-      durationMs: Number((performance.now() - startedAt).toFixed(2)),
-      urlCount,
-      source,
-      userAgent: request.headers.get("user-agent") ?? "unknown",
-    })
-  );
-}
-
-export async function GET(request: Request) {
-  const startedAt = performance.now();
-  const { xml, urlCount, source } = await generateSitemapXml();
-  logSitemapRequest(request, 200, startedAt, urlCount, source);
-
+export async function GET() {
+  const xml = await generateSitemapXml();
   return new NextResponse(xml, {
     status: 200,
     headers: {
@@ -88,11 +53,8 @@ export async function GET(request: Request) {
   });
 }
 
-export async function HEAD(request: Request) {
-  const startedAt = performance.now();
-  const { xml, urlCount, source } = await generateSitemapXml();
-  logSitemapRequest(request, 200, startedAt, urlCount, source);
-
+export async function HEAD() {
+  const xml = await generateSitemapXml();
   return new NextResponse(null, {
     status: 200,
     headers: {

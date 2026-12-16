@@ -12,13 +12,6 @@ export const PRODUCTION_SITE_URL = "https://shopvanta.onrender.com";
 export const ROBOTS_TXT_BODY = [
   "User-agent: *",
   "Allow: /",
-  "Disallow: /admin",
-  "Disallow: /api/",
-  "Disallow: /account",
-  "Disallow: /cart",
-  "Disallow: /checkout",
-  "Disallow: /login",
-  "Disallow: /register",
   "",
   "Sitemap: https://shopvanta.onrender.com/sitemap.xml",
   "",

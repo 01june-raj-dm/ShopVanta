@@ -9,7 +9,6 @@ import {
   ChevronDown,
   Menu,
   Search,
-  ShieldCheck,
   ShoppingBag,
   User,
   X,
@@ -34,7 +33,7 @@ interface HeaderProps {
   categories: Category[];
   userEmail: string | null;
   userName: string | null;
-  isAdmin: boolean;
+  isAdmin?: boolean;
 }
 
 const NAV_LINKS = [
@@ -50,7 +49,6 @@ export function Header({
   categories,
   userEmail,
   userName,
-  isAdmin,
 }: HeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -132,72 +130,6 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/95 backdrop-blur-md">
-      {/* Top Announcement Bar */}
-      <div className="bg-neutral-950 text-white text-xs">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
-          <p className="font-medium tracking-wide">
-            Free Express Shipping on orders above{" "}
-            <span className="text-orange-400 font-semibold">₹999</span> · Easy 14-Day Returns
-          </p>
-          <div className="flex items-center gap-4 text-neutral-300">
-            <Link href="/shop?onSale=true" className="hidden sm:inline hover:text-orange-400 transition-colors">
-              Special Offers
-            </Link>
-            <div className="flex items-center gap-2.5 sm:border-l sm:border-neutral-800 sm:pl-4">
-              <a
-                href={FACEBOOK_PROFILE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="ShopVanta on Facebook"
-                className="text-neutral-300 hover:text-orange-400 transition-colors"
-              >
-                <FacebookIcon className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={INSTAGRAM_PROFILE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="ShopVanta on Instagram"
-                className="text-neutral-300 hover:text-orange-400 transition-colors"
-              >
-                <InstagramIcon className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Chat with ShopVanta on WhatsApp (${WHATSAPP_NUMBER_DISPLAY})`}
-                className="text-neutral-300 hover:text-[#25D366] transition-colors"
-              >
-                <WhatsAppIcon className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={GOOGLE_BUSINESS_PROFILE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="ShopVanta on Google Business Profile"
-                title="Google Business Profile"
-                className="text-neutral-300 hover:text-orange-400 transition-colors"
-              >
-                <GoogleBusinessIcon className="h-3.5 w-3.5" />
-              </a>
-            </div>
-            <Link
-              href="/admin"
-              className={`inline-flex items-center gap-1 font-semibold transition-colors ${
-                isAdmin
-                  ? "text-orange-400 hover:text-orange-300"
-                  : "text-neutral-300 hover:text-orange-400"
-              }`}
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Admin Panel</span>
-              <span className="sm:hidden">Admin</span>
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* Main Header Row */}
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">

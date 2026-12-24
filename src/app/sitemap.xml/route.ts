@@ -54,12 +54,7 @@ export async function GET() {
 }
 
 export async function HEAD() {
-  const xml = await generateSitemapXml();
-  return new NextResponse(null, {
-    status: 200,
-    headers: {
-      ...SITEMAP_HEADERS,
-      "Content-Length": String(Buffer.byteLength(xml, "utf8")),
-    },
-  });
+  // Delegate HEAD to GET so ISR revalidation never caches an empty null body;
+  // Next.js strips the body automatically when serving HTTP HEAD responses.
+  return GET();
 }

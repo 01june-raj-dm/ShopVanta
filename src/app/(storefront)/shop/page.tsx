@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getCategories, getProducts } from "@/lib/db/catalog";
 import { buildMetadata } from "@/lib/seo";
 import { CatalogFilters } from "@/components/storefront/CatalogFilters";
@@ -5,12 +6,36 @@ import { ProductCard } from "@/components/storefront/ProductCard";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = buildMetadata({
-  title: "Shop All Fashion, Electronics & Lifestyle",
-  description:
-    "Browse the complete ShopVanta catalog across Men's & Women's Fashion, Electronics, Beauty, Home & Living, Footwear, Accessories, and Kids Collection.",
-  path: "/shop",
-});
+function parseNonNegativeNumber(value: string | undefined): number | undefined {
+  if (!value) return undefined;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const hasFilterParams = Boolean(
+    sp.q ||
+      sp.category ||
+      sp.minPrice ||
+      sp.maxPrice ||
+      sp.onSale === "true" ||
+      sp.inStock === "true" ||
+      (typeof sp.sort === "string" && sp.sort !== "featured")
+  );
+
+  return buildMetadata({
+    title: "Shop All Fashion, Electronics & Lifestyle",
+    description:
+      "Browse the complete ShopVanta catalog across Men's & Women's Fashion, Electronics, Beauty, Home & Living, Footwear, Accessories, and Kids Collection.",
+    path: "/shop",
+    noIndex: hasFilterParams,
+  });
+}
 
 export default async function ShopPage({
   searchParams,
@@ -35,8 +60,8 @@ export default async function ShopPage({
     getProducts({
       query: q,
       categorySlug: category,
-      minPrice: minPriceStr ? Number(minPriceStr) : undefined,
-      maxPrice: maxPriceStr ? Number(maxPriceStr) : undefined,
+      minPrice: parseNonNegativeNumber(minPriceStr),
+      maxPrice: parseNonNegativeNumber(maxPriceStr),
       onSale,
       inStock,
       sort,

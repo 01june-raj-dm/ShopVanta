@@ -12,7 +12,7 @@ import {
   resolveSitemapBaseUrl,
 } from "@/lib/sitemap";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 const SITEMAP_HEADERS = {
   "Content-Type": "application/xml; charset=utf-8",
@@ -51,10 +51,4 @@ export async function GET() {
       "Content-Length": String(Buffer.byteLength(xml, "utf8")),
     },
   });
-}
-
-export async function HEAD() {
-  // Delegate HEAD to GET so ISR revalidation never caches an empty null body;
-  // Next.js strips the body automatically when serving HTTP HEAD responses.
-  return GET();
 }

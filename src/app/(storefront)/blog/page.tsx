@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, User, ArrowRight } from "lucide-react";
@@ -7,12 +8,25 @@ import { buildMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = buildMetadata({
-  title: "Editorial Blog — Style, Tech & Living Guides",
-  description:
-    "Explore expert buying guides, capsule wardrobe tips, skincare science, smart tech reviews, and modern living inspiration from ShopVanta.",
-  path: "/blog",
-});
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const sp = await searchParams;
+  const hasCategoryParam =
+    typeof sp.category === "string" &&
+    sp.category.trim().length > 0 &&
+    sp.category !== "All";
+
+  return buildMetadata({
+    title: "Editorial Blog — Style, Tech & Living Guides",
+    description:
+      "Explore expert buying guides, capsule wardrobe tips, skincare science, smart tech reviews, and modern living inspiration from ShopVanta.",
+    path: "/blog",
+    noIndex: hasCategoryParam,
+  });
+}
 
 export default async function BlogIndexPage({
   searchParams,

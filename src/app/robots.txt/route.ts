@@ -16,9 +16,3 @@ export async function GET() {
     headers: ROBOTS_HEADERS,
   });
 }
-
-export async function HEAD() {
-  // Delegate HEAD to GET so Next.js strips the body automatically for HEAD
-  // without risking caching a null response body.
-  return GET();
-}

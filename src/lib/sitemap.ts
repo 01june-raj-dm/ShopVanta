@@ -13,16 +13,6 @@ export const ROBOTS_TXT_BODY = [
   "User-agent: *",
   "Allow: /",
   "",
-  "Disallow: /admin",
-  "Disallow: /admin.html",
-  "Disallow: /cart",
-  "Disallow: /cart.html",
-  "Disallow: /checkout",
-  "Disallow: /checkout.html",
-  "Disallow: /*?*search=",
-  "Disallow: /*?*sort=",
-  "Disallow: /*?*filter=",
-  "",
   "Sitemap: https://shopvanta.onrender.com/sitemap.xml",
   "",
 ].join("\n");
@@ -38,6 +28,8 @@ const BLOCKED_PATH_PREFIXES = [
 ];
 
 const DB_TIMEOUT_MS = 3000;
+export const DEFAULT_STATIC_LASTMOD = "2026-11-20T10:00:00.000Z";
+const DEFAULT_STATIC_DATE = new Date(DEFAULT_STATIC_LASTMOD);
 
 export interface SitemapEntry {
   url: string;
@@ -81,6 +73,24 @@ export function toValidIsoDate(
   return Number.isNaN(parsed.getTime())
     ? fallback.toISOString()
     : parsed.toISOString();
+}
+
+export function getLatestIsoDate(
+  values: (string | Date | undefined | null)[],
+  fallback: Date
+): string {
+  let latestMs = Number.NEGATIVE_INFINITY;
+  for (const value of values) {
+    if (!value) continue;
+    const parsed = value instanceof Date ? value : new Date(value);
+    const ms = parsed.getTime();
+    if (!Number.isNaN(ms) && ms > latestMs) {
+      latestMs = ms;
+    }
+  }
+  return Number.isFinite(latestMs)
+    ? new Date(latestMs).toISOString()
+    : fallback.toISOString();
 }
 
 export function normalizeHttpsBaseUrl(rawUrl: string): string {
@@ -203,7 +213,7 @@ export function buildSitemapEntries({
   categories,
   products,
   posts,
-  now = new Date(),
+  now = DEFAULT_STATIC_DATE,
 }: {
   baseUrl: string;
   categories: Pick<Category, "slug" | "created_at" | "updated_at">[];
@@ -217,28 +227,44 @@ export function buildSitemapEntries({
   const normalizedBase = normalizeHttpsBaseUrl(baseUrl);
   const fallbackIso = now.toISOString();
 
+  const categoryTimestamps = categories.map((c) => c.updated_at || c.created_at);
+  const productTimestamps = products
+    .filter((p) => p.is_active !== false)
+    .map((p) => p.updated_at || p.created_at);
+  const postTimestamps = posts
+    .filter((p) => p.is_published !== false)
+    .map((p) => p.updated_at || p.published_at || p.created_at);
+
+  const categoriesLastMod = getLatestIsoDate(categoryTimestamps, now);
+  const productsLastMod = getLatestIsoDate(productTimestamps, now);
+  const blogLastMod = getLatestIsoDate(postTimestamps, now);
+  const catalogLastMod = getLatestIsoDate(
+    [...categoryTimestamps, ...productTimestamps],
+    now
+  );
+
   const staticRoutes: SitemapEntry[] = [
     {
-      url: normalizedBase,
-      lastModified: fallbackIso,
+      url: `${normalizedBase}/`,
+      lastModified: catalogLastMod,
       changeFrequency: "daily",
       priority: 1,
     },
     {
       url: `${normalizedBase}/shop`,
-      lastModified: fallbackIso,
+      lastModified: productsLastMod,
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
       url: `${normalizedBase}/categories`,
-      lastModified: fallbackIso,
+      lastModified: categoriesLastMod,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
       url: `${normalizedBase}/blog`,
-      lastModified: fallbackIso,
+      lastModified: blogLastMod,
       changeFrequency: "weekly",
       priority: 0.8,
     },

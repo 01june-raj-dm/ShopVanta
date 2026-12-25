@@ -3,8 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { GET as healthGet, HEAD as healthHead } from "@/app/health/route";
 import { GET as llmsGet, HEAD as llmsHead } from "@/app/llms.txt/route";
-import { GET as robotsGet, HEAD as robotsHead } from "@/app/robots.txt/route";
-import { GET as sitemapGet, HEAD as sitemapHead } from "@/app/sitemap.xml/route";
+import { GET as robotsGet } from "@/app/robots.txt/route";
+import { GET as sitemapGet } from "@/app/sitemap.xml/route";
 import {
   PRODUCTION_SITE_URL,
   ROBOTS_TXT_BODY,
@@ -118,7 +118,7 @@ describe("XML sitemap generation", () => {
     expect(locs.length).toBe(
       10 + FALLBACK_CATEGORIES.length + FALLBACK_PRODUCTS.length + FALLBACK_BLOG_POSTS.length
     );
-    expect(locs).toContain("https://shopvanta.onrender.com");
+    expect(locs).toContain("https://shopvanta.onrender.com/");
     expect(locs).toContain("https://shopvanta.onrender.com/privacy-policy");
     expect(locs).toContain("https://shopvanta.onrender.com/terms");
     expect(locs).toContain("https://shopvanta.onrender.com/shipping-policy");
@@ -134,9 +134,9 @@ describe("XML sitemap generation", () => {
       expect(locs).toContain(`https://shopvanta.onrender.com/blog/${post.slug}`);
     }
 
-    const headRes = await sitemapHead();
-    expect(headRes.status).toBe(200);
-    expect(headRes.headers.get("content-type")).toContain("application/xml");
+    const secondGetRes = await sitemapGet();
+    const secondXml = await secondGetRes.text();
+    expect(secondXml).toBe(xml);
   });
 
   it("serves HTTP 200 robots.txt, llms.txt, /health, and valid /.well-known/ard.json", async () => {
@@ -160,23 +160,9 @@ describe("XML sitemap generation", () => {
         "User-agent: *",
         "Allow: /",
         "",
-        "Disallow: /admin",
-        "Disallow: /admin.html",
-        "Disallow: /cart",
-        "Disallow: /cart.html",
-        "Disallow: /checkout",
-        "Disallow: /checkout.html",
-        "Disallow: /*?*search=",
-        "Disallow: /*?*sort=",
-        "Disallow: /*?*filter=",
-        "",
         "Sitemap: https://shopvanta.onrender.com/sitemap.xml",
       ].join("\n")
     );
-
-    const robotsHeadRes = await robotsHead();
-    expect(robotsHeadRes.status).toBe(200);
-    expect(robotsHeadRes.headers.get("content-type")).toContain("text/plain");
 
     const llmsCatalog = await loadLlmsCatalogData();
     expect(llmsCatalog.source).toBe("fallback");

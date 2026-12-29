@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateCatalogCache } from "@/lib/cache-revalidation";
 import { getAdminDbClient, verifyAdminAccess } from "@/lib/db/admin";
 import { categoryInputSchema } from "@/lib/validators";
 
@@ -40,6 +41,7 @@ export async function PATCH(
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 
+  revalidateCatalogCache();
   return NextResponse.json({ category: data });
 }
 
@@ -63,5 +65,6 @@ export async function DELETE(
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 
+  revalidateCatalogCache();
   return NextResponse.json({ deleted: true });
 }

@@ -29,6 +29,18 @@ export async function updateSession(request: NextRequest) {
     return response;
   }
 
+  const pathname = request.nextUrl.pathname;
+  const isProtectedRoute =
+    pathname.startsWith("/admin") || pathname.startsWith("/account");
+  const hasAuthCookie = request.cookies
+    .getAll()
+    .some((cookie) => cookie.name.startsWith("sb-"));
+
+  // Skip cross-region Supabase Auth verification for anonymous visitors on public routes.
+  if (!isProtectedRoute && !hasAuthCookie) {
+    return response;
+  }
+
   const { url, anonKey } = getSupabaseEnv();
   let currentResponse = response;
 

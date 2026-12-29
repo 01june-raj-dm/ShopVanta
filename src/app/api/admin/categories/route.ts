@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateCatalogCache } from "@/lib/cache-revalidation";
 import { getAdminDbClient, verifyAdminAccess } from "@/lib/db/admin";
 import { categoryInputSchema } from "@/lib/validators";
 
@@ -58,5 +59,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 
+  revalidateCatalogCache();
   return NextResponse.json({ category: data }, { status: 201 });
 }

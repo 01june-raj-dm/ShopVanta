@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { getProductBySlug } from "@/lib/db/catalog";
-import { getCurrentCustomerSession } from "@/lib/db/orders";
 import {
   buildBreadcrumbJsonLd,
   buildMetadata,
@@ -13,7 +12,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ProductDetailClient } from "@/components/storefront/ProductDetailClient";
 import { ProductCard } from "@/components/storefront/ProductCard";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,
@@ -48,10 +47,7 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [{ product, reviews, relatedProducts }, session] = await Promise.all([
-    getProductBySlug(slug),
-    getCurrentCustomerSession(),
-  ]);
+  const { product, reviews, relatedProducts } = await getProductBySlug(slug);
 
   if (!product) {
     notFound();
@@ -108,7 +104,6 @@ export default async function ProductPage({
       <ProductDetailClient
         product={product}
         initialReviews={reviews}
-        customerName={session.profile?.full_name ?? null}
       />
 
       {relatedProducts.length > 0 && (

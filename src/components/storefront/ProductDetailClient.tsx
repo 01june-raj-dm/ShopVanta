@@ -21,7 +21,7 @@ import {
   buildWhatsAppUrl,
 } from "@/components/brand/SocialIcons";
 import { ShareButtons } from "@/components/storefront/ShareButtons";
-import { trackViewItem } from "@/components/analytics/GoogleIntegrations";
+import { trackViewItem } from "@/lib/analytics";
 import {
   formatPrice,
   getDiscountPercentage,
@@ -32,13 +32,13 @@ import type { Product, ProductReview } from "@/types/database";
 interface ProductDetailClientProps {
   product: Product;
   initialReviews: ProductReview[];
-  customerName: string | null;
+  customerName?: string | null;
 }
 
 export function ProductDetailClient({
   product,
   initialReviews,
-  customerName,
+  customerName = null,
 }: ProductDetailClientProps) {
   const router = useRouter();
   const { addItem } = useCart();
@@ -77,6 +77,39 @@ export function ProductDetailClient({
       price: effectivePrice,
     });
   }, [product.id, product.name, product.category?.name, effectivePrice]);
+
+  useEffect(() => {
+    if (customerName || typeof document === "undefined") return;
+    if (!document.cookie.includes("sb-")) return;
+
+    let cancelled = false;
+    import("@/lib/supabase/client")
+      .then(async ({ createBrowserSupabaseClient }) => {
+        const supabase = createBrowserSupabaseClient();
+        if (!supabase || cancelled) return;
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (!user || cancelled) return;
+
+        const { data: profile } = await supabase
+          .from("customers")
+          .select("full_name")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (!cancelled && profile?.full_name) {
+          setAuthorName((prev) => prev || profile.full_name);
+        }
+      })
+      .catch(() => {
+        // Ignore transient profile prefill error
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [customerName]);
 
   function handleAddToCart() {
     if (!inStock) return;
@@ -167,6 +200,7 @@ export function ProductDetailClient({
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               priority
+              fetchPriority="high"
               unoptimized={!isOptimizableImageSrc(images[selectedImage] || images[0])}
               className="object-cover"
             />

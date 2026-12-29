@@ -2,7 +2,7 @@ import { getCategories } from "@/lib/db/catalog";
 import { buildMetadata } from "@/lib/seo";
 import { CategoryCard } from "@/components/storefront/CategoryCard";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata = buildMetadata({
   title: "Shop All 8 Fashion, Tech & Home Categories",

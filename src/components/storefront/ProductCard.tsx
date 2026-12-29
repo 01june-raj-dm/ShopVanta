@@ -1,10 +1,7 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingBag, Star } from "lucide-react";
-import { useCart } from "@/context/CartContext";
+import { Star } from "lucide-react";
+import { AddToCartButton } from "@/components/storefront/AddToCartButton";
 import { isOptimizableImageSrc } from "@/lib/image-utils";
 import {
   formatPrice,
@@ -14,8 +11,6 @@ import {
 import type { Product } from "@/types/database";
 
 export function ProductCard({ product }: { product: Product }) {
-  const { addItem } = useCart();
-
   const effectivePrice = getEffectivePrice(
     product.regular_price,
     product.discount_price
@@ -28,22 +23,6 @@ export function ProductCard({ product }: { product: Product }) {
   const secondaryImage = product.images[1] || null;
   const outOfStock = product.stock_quantity <= 0;
 
-  function handleQuickAdd(e: React.MouseEvent) {
-    e.preventDefault();
-    e.stopPropagation();
-    if (outOfStock) return;
-    addItem({
-      productId: product.id,
-      slug: product.slug,
-      name: product.name,
-      image: primaryImage,
-      categoryName: product.category?.name,
-      regularPrice: product.regular_price,
-      discountPrice: product.discount_price,
-      stockQuantity: product.stock_quantity,
-    });
-  }
-
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-xl">
       <Link
@@ -55,10 +34,11 @@ export function ProductCard({ product }: { product: Product }) {
           alt={product.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          loading="lazy"
           unoptimized={!isOptimizableImageSrc(primaryImage)}
           className={`object-cover transition-all duration-500 ${
             secondaryImage
-              ? "group-hover:opacity-0 group-hover:scale-105"
+              ? "md:group-hover:opacity-0 group-hover:scale-105"
               : "group-hover:scale-105"
           }`}
         />
@@ -68,8 +48,9 @@ export function ProductCard({ product }: { product: Product }) {
             alt={`${product.name} alternate view`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            loading="lazy"
             unoptimized={!isOptimizableImageSrc(secondaryImage)}
-            className="object-cover opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-105"
+            className="hidden md:block object-cover opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-105"
           />
         )}
 
@@ -139,16 +120,16 @@ export function ProductCard({ product }: { product: Product }) {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={handleQuickAdd}
-            disabled={outOfStock}
-            aria-label={`Add ${product.name} to cart`}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-neutral-950 px-3.5 text-xs font-semibold text-white hover:bg-orange-600 disabled:bg-neutral-200 disabled:text-neutral-400 transition-colors cursor-pointer"
-          >
-            <ShoppingBag className="h-3.5 w-3.5" />
-            <span>Add</span>
-          </button>
+          <AddToCartButton
+            productId={product.id}
+            slug={product.slug}
+            name={product.name}
+            image={primaryImage}
+            categoryName={product.category?.name}
+            regularPrice={product.regular_price}
+            discountPrice={product.discount_price}
+            stockQuantity={product.stock_quantity}
+          />
         </div>
       </div>
     </article>

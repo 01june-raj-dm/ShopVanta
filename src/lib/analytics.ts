@@ -1,0 +1,137 @@
+declare global {
+  interface Window {
+    dataLayer?: Array<Record<string, unknown>>;
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() || "";
+const GOOGLE_ADS_CONVERSION_LABEL =
+  process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL?.trim() || "";
+
+export function isActiveGoogleTagId(
+  value: string,
+  placeholderPrefix: string
+): boolean {
+  if (!value) return false;
+  if (value.includes("XXXX")) return false;
+  return value.startsWith(placeholderPrefix);
+}
+
+export function pushAnalyticsEvent(
+  eventName: string,
+  params: Record<string, unknown>
+) {
+  if (typeof window === "undefined") return;
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: eventName, ...params });
+
+  if (typeof window.gtag === "function") {
+    window.gtag("event", eventName, params);
+  }
+}
+
+export function trackViewItem(item: {
+  id: string;
+  name: string;
+  category?: string;
+  price: number;
+}) {
+  pushAnalyticsEvent("view_item", {
+    currency: "INR",
+    value: item.price,
+    items: [
+      {
+        item_id: item.id,
+        item_name: item.name,
+        item_category: item.category || "General",
+        price: item.price,
+      },
+    ],
+  });
+}
+
+export function trackAddToCart(item: {
+  id: string;
+  name: string;
+  category?: string;
+  price: number;
+  quantity: number;
+}) {
+  pushAnalyticsEvent("add_to_cart", {
+    currency: "INR",
+    value: item.price * item.quantity,
+    items: [
+      {
+        item_id: item.id,
+        item_name: item.name,
+        item_category: item.category || "General",
+        price: item.price,
+        quantity: item.quantity,
+      },
+    ],
+  });
+}
+
+export function trackBeginCheckout(params: {
+  value: number;
+  items: Array<{
+    id: string;
+    name: string;
+    category?: string;
+    price: number;
+    quantity: number;
+  }>;
+}) {
+  pushAnalyticsEvent("begin_checkout", {
+    currency: "INR",
+    value: params.value,
+    items: params.items.map((item) => ({
+      item_id: item.id,
+      item_name: item.name,
+      item_category: item.category || "General",
+      price: item.price,
+      quantity: item.quantity,
+    })),
+  });
+}
+
+export function trackPurchase(params: {
+  transactionId: string;
+  value: number;
+  shipping: number;
+  items: Array<{
+    id: string;
+    name: string;
+    price: number;
+    quantity: number;
+  }>;
+}) {
+  pushAnalyticsEvent("purchase", {
+    transaction_id: params.transactionId,
+    currency: "INR",
+    value: params.value,
+    shipping: params.shipping,
+    items: params.items.map((item) => ({
+      item_id: item.id,
+      item_name: item.name,
+      price: item.price,
+      quantity: item.quantity,
+    })),
+  });
+
+  if (
+    typeof window !== "undefined" &&
+    typeof window.gtag === "function" &&
+    isActiveGoogleTagId(GOOGLE_ADS_ID, "AW-") &&
+    GOOGLE_ADS_CONVERSION_LABEL
+  ) {
+    window.gtag("event", "conversion", {
+      send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_CONVERSION_LABEL}`,
+      value: params.value,
+      currency: "INR",
+      transaction_id: params.transactionId,
+    });
+  }
+}

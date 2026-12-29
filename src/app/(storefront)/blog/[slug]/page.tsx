@@ -13,7 +13,7 @@ import {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ShareButtons } from "@/components/storefront/ShareButtons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,

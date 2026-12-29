@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateCatalogCache } from "@/lib/cache-revalidation";
 import { reviewSchema } from "@/lib/validators";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -61,6 +62,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
 
+    revalidateCatalogCache();
     return NextResponse.json({ review }, { status: 201 });
   } catch (err) {
     return NextResponse.json(

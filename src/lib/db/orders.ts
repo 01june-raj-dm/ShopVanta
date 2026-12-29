@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import type { CustomerProfile, Order } from "@/types/database";
@@ -9,6 +10,14 @@ export async function getCurrentCustomerSession(): Promise<{
   isAdmin: boolean;
 }> {
   if (!isSupabaseConfigured()) {
+    return { userId: null, email: null, profile: null, isAdmin: false };
+  }
+
+  const cookieStore = await cookies();
+  const hasAuthCookie = cookieStore
+    .getAll()
+    .some((cookie) => cookie.name.startsWith("sb-"));
+  if (!hasAuthCookie) {
     return { userId: null, email: null, profile: null, isAdmin: false };
   }
 

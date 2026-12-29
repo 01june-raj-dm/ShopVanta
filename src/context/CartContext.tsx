@@ -10,7 +10,7 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import { calculateCartTotals } from "@/lib/pricing";
-import { trackAddToCart } from "@/components/analytics/GoogleIntegrations";
+import { trackAddToCart } from "@/lib/analytics";
 import type { CartItem, CartTotals } from "@/types/database";
 
 const STORAGE_KEY = "shopvanta_cart_v1";

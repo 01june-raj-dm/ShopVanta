@@ -31,8 +31,8 @@ import type { Category, Product } from "@/types/database";
 
 interface HeaderProps {
   categories: Category[];
-  userEmail: string | null;
-  userName: string | null;
+  userEmail?: string | null;
+  userName?: string | null;
   isAdmin?: boolean;
 }
 
@@ -60,10 +60,52 @@ export function Header({
   const [searchResults, setSearchResults] = useState<Product[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searching, setSearching] = useState(false);
+  const [clientSession, setClientSession] = useState<{
+    email: string | null;
+    name: string | null;
+  }>({ email: null, name: null });
   const searchBoxRef = useRef<HTMLDivElement>(null);
 
   const mobileMenuOpen = mobileMenuPath === pathname;
   const categoryMenuOpen = categoryMenuPath === pathname;
+  const activeUserEmail = userEmail ?? clientSession.email;
+  const activeUserName = userName ?? clientSession.name;
+
+  useEffect(() => {
+    if (userEmail || typeof document === "undefined") return;
+    if (!document.cookie.includes("sb-")) return;
+
+    let cancelled = false;
+    import("@/lib/supabase/client")
+      .then(async ({ createBrowserSupabaseClient }) => {
+        const supabase = createBrowserSupabaseClient();
+        if (!supabase || cancelled) return;
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (!user || cancelled) return;
+
+        const { data: profile } = await supabase
+          .from("customers")
+          .select("full_name")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (!cancelled) {
+          setClientSession({
+            email: user.email ?? null,
+            name: profile?.full_name ?? null,
+          });
+        }
+      })
+      .catch(() => {
+        // Ignore transient client auth lookup errors in header
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [userEmail]);
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
@@ -143,7 +185,7 @@ export function Header({
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <Logo size="md" priority />
+          <Logo size="md" />
         </div>
 
         {/* Desktop Navigation */}
@@ -287,13 +329,13 @@ export function Header({
 
           {/* Account Button */}
           <Link
-            href={userEmail ? "/account" : "/login"}
+            href={activeUserEmail ? "/account" : "/login"}
             className="inline-flex h-10 items-center gap-2 rounded-full border border-neutral-200 px-3 text-sm font-medium text-neutral-900 hover:border-neutral-950 hover:bg-neutral-50 transition-colors"
-            aria-label={userEmail ? "My Account" : "Sign In"}
+            aria-label={activeUserEmail ? "My Account" : "Sign In"}
           >
             <User className="h-4 w-4" />
             <span className="hidden sm:inline max-w-[100px] truncate">
-              {userName || (userEmail ? "Account" : "Sign In")}
+              {activeUserName || (activeUserEmail ? "Account" : "Sign In")}
             </span>
           </Link>
 

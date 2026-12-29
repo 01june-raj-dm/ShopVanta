@@ -25,7 +25,7 @@ import { NewsletterSection } from "@/components/storefront/NewsletterSection";
 import { selectHomepageSections } from "@/lib/home-sections";
 import type { Product } from "@/types/database";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata = buildMetadata({
   title: `${SITE_NAME} Online Shopping — Shop Fashion & Electronics`,
@@ -221,6 +221,7 @@ export default async function HomePage() {
                 height={670}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
+                fetchPriority="high"
                 className="w-full h-auto object-cover"
               />
             </div>

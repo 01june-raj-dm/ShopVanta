@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
-import { CartDrawer } from "@/components/layout/CartDrawer";
+import { LazyCartDrawer } from "@/components/layout/LazyCartDrawer";
 import { GoogleIntegrations } from "@/components/analytics/GoogleIntegrations";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -138,7 +138,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <GoogleIntegrations />
         <CartProvider>
           {children}
-          <CartDrawer />
+          <LazyCartDrawer />
         </CartProvider>
       </body>
     </html>

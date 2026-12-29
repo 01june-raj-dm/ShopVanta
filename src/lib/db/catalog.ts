@@ -1,3 +1,6 @@
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
+import { createPublicSupabaseClient } from "@/lib/supabase/public";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
@@ -137,65 +140,82 @@ function applyClientSideFilters(
   return result;
 }
 
-export async function getCategories(): Promise<Category[]> {
+const PUBLIC_CATALOG_REVALIDATE_SECONDS = 300;
+
+const getCachedPublicCategories = unstable_cache(
+  async (): Promise<Category[]> => {
+    const supabase = createPublicSupabaseClient();
+    if (!supabase) return FALLBACK_CATEGORIES;
+
+    const [{ data: categories, error }, { data: productRows }] = await Promise.all([
+      supabase
+        .from("categories")
+        .select("*")
+        .order("display_order", { ascending: true })
+        .order("name", { ascending: true }),
+      supabase.from("products").select("category_id").eq("is_active", true),
+    ]);
+
+    if (error || !categories) {
+      console.error("Failed to fetch categories:", error?.message);
+      return [];
+    }
+
+    const counts = new Map<string, number>();
+    for (const row of productRows ?? []) {
+      if (row.category_id) {
+        counts.set(row.category_id, (counts.get(row.category_id) ?? 0) + 1);
+      }
+    }
+
+    return categories.map((cat) => ({
+      ...cat,
+      product_count: counts.get(cat.id) ?? 0,
+    }));
+  },
+  ["public-categories"],
+  { revalidate: PUBLIC_CATALOG_REVALIDATE_SECONDS, tags: ["catalog", "categories"] }
+);
+
+export const getCategories = cache(async (): Promise<Category[]> => {
   if (!isSupabaseConfigured()) {
     return FALLBACK_CATEGORIES;
   }
+  return getCachedPublicCategories();
+});
 
-  const supabase = await createServerSupabaseClient();
-  if (!supabase) return FALLBACK_CATEGORIES;
-
-  const [{ data: categories, error }, { data: productRows }] = await Promise.all([
-    supabase
-      .from("categories")
-      .select("*")
-      .order("display_order", { ascending: true })
-      .order("name", { ascending: true }),
-    supabase
-      .from("products")
-      .select("category_id")
-      .eq("is_active", true),
-  ]);
-
-  if (error || !categories) {
-    console.error("Failed to fetch categories:", error?.message);
-    return [];
-  }
-
-  const counts = new Map<string, number>();
-  for (const row of productRows ?? []) {
-    if (row.category_id) {
-      counts.set(row.category_id, (counts.get(row.category_id) ?? 0) + 1);
+export const getCategoryBySlug = cache(
+  async (slug: string): Promise<Category | null> => {
+    if (!isSupabaseConfigured()) {
+      return FALLBACK_CATEGORIES.find((c) => c.slug === slug) ?? null;
     }
+
+    const categories = await getCategories();
+    return categories.find((c) => c.slug === slug) ?? null;
   }
+);
 
-  return categories.map((cat) => ({
-    ...cat,
-    product_count: counts.get(cat.id) ?? 0,
-  }));
-}
+const getCachedPublicActiveProducts = unstable_cache(
+  async (): Promise<Product[]> => {
+    const supabase = createPublicSupabaseClient();
+    if (!supabase) return [];
 
-export async function getCategoryBySlug(slug: string): Promise<Category | null> {
-  if (!isSupabaseConfigured()) {
-    return FALLBACK_CATEGORIES.find((c) => c.slug === slug) ?? null;
-  }
+    const { data, error } = await supabase
+      .from("products")
+      .select("*, category:categories(*)")
+      .eq("is_active", true)
+      .order("created_at", { ascending: false });
 
-  const supabase = await createServerSupabaseClient();
-  if (!supabase) return null;
+    if (error || !data) {
+      console.error("Failed to fetch products:", error?.message);
+      return [];
+    }
 
-  const { data, error } = await supabase
-    .from("categories")
-    .select("*")
-    .eq("slug", slug)
-    .maybeSingle();
-
-  if (error) {
-    console.error("Failed to fetch category:", error.message);
-    return null;
-  }
-
-  return data;
-}
+    return data.map((row) => normalizeProduct(row as Record<string, unknown>));
+  },
+  ["public-active-products"],
+  { revalidate: PUBLIC_CATALOG_REVALIDATE_SECONDS, tags: ["catalog", "products"] }
+);
 
 export async function getProducts(
   filters: ProductQueryFilters = {}
@@ -204,19 +224,19 @@ export async function getProducts(
     return applyClientSideFilters(FALLBACK_PRODUCTS, filters);
   }
 
+  if (!filters.includeInactive) {
+    const activeProducts = await getCachedPublicActiveProducts();
+    return applyClientSideFilters(activeProducts, filters);
+  }
+
   const supabase = await createServerSupabaseClient();
   if (!supabase) return [];
 
-  let query = supabase
+  const { data, error } = await supabase
     .from("products")
     .select("*, category:categories(*)")
     .order("created_at", { ascending: false });
 
-  if (!filters.includeInactive) {
-    query = query.eq("is_active", true);
-  }
-
-  const { data, error } = await query;
   if (error || !data) {
     console.error("Failed to fetch products:", error?.message);
     return [];
@@ -229,65 +249,86 @@ export async function getProducts(
   return applyClientSideFilters(normalized, filters);
 }
 
-export async function getProductBySlug(slug: string): Promise<{
-  product: Product | null;
-  reviews: ProductReview[];
-  relatedProducts: Product[];
-}> {
-  if (!isSupabaseConfigured()) {
-    const product =
-      FALLBACK_PRODUCTS.find((p) => p.slug === slug && p.is_active) ?? null;
-    if (!product) return { product: null, reviews: [], relatedProducts: [] };
+const getCachedPublicProductBySlug = unstable_cache(
+  async (
+    slug: string
+  ): Promise<{
+    product: Product | null;
+    reviews: ProductReview[];
+    relatedProducts: Product[];
+  }> => {
+    const supabase = createPublicSupabaseClient();
+    if (!supabase) return { product: null, reviews: [], relatedProducts: [] };
 
-    const reviews = FALLBACK_REVIEWS.filter((r) => r.product_id === product.id);
-    const relatedProducts = FALLBACK_PRODUCTS.filter(
-      (p) =>
-        p.is_active &&
-        p.id !== product.id &&
-        p.category_id === product.category_id
-    ).slice(0, 4);
+    const { data: productRow, error } = await supabase
+      .from("products")
+      .select("*, category:categories(*)")
+      .eq("slug", slug)
+      .eq("is_active", true)
+      .maybeSingle();
 
-    return { product, reviews, relatedProducts };
+    if (error || !productRow) {
+      return { product: null, reviews: [], relatedProducts: [] };
+    }
+
+    const product = normalizeProduct(productRow as Record<string, unknown>);
+
+    const [{ data: reviewRows }, { data: relatedRows }] = await Promise.all([
+      supabase
+        .from("product_reviews")
+        .select("*")
+        .eq("product_id", product.id)
+        .order("created_at", { ascending: false }),
+      product.category_id
+        ? supabase
+            .from("products")
+            .select("*, category:categories(*)")
+            .eq("category_id", product.category_id)
+            .eq("is_active", true)
+            .neq("id", product.id)
+            .limit(4)
+        : Promise.resolve({ data: [] }),
+    ]);
+
+    return {
+      product,
+      reviews: (reviewRows as ProductReview[]) ?? [],
+      relatedProducts: (relatedRows ?? []).map((r) =>
+        normalizeProduct(r as Record<string, unknown>)
+      ),
+    };
+  },
+  ["public-product-by-slug"],
+  {
+    revalidate: PUBLIC_CATALOG_REVALIDATE_SECONDS,
+    tags: ["catalog", "products", "reviews"],
   }
+);
 
-  const supabase = await createServerSupabaseClient();
-  if (!supabase) return { product: null, reviews: [], relatedProducts: [] };
+export const getProductBySlug = cache(
+  async (
+    slug: string
+  ): Promise<{
+    product: Product | null;
+    reviews: ProductReview[];
+    relatedProducts: Product[];
+  }> => {
+    if (!isSupabaseConfigured()) {
+      const product =
+        FALLBACK_PRODUCTS.find((p) => p.slug === slug && p.is_active) ?? null;
+      if (!product) return { product: null, reviews: [], relatedProducts: [] };
 
-  const { data: productRow, error } = await supabase
-    .from("products")
-    .select("*, category:categories(*)")
-    .eq("slug", slug)
-    .eq("is_active", true)
-    .maybeSingle();
+      const reviews = FALLBACK_REVIEWS.filter((r) => r.product_id === product.id);
+      const relatedProducts = FALLBACK_PRODUCTS.filter(
+        (p) =>
+          p.is_active &&
+          p.id !== product.id &&
+          p.category_id === product.category_id
+      ).slice(0, 4);
 
-  if (error || !productRow) {
-    return { product: null, reviews: [], relatedProducts: [] };
+      return { product, reviews, relatedProducts };
+    }
+
+    return getCachedPublicProductBySlug(slug);
   }
-
-  const product = normalizeProduct(productRow as Record<string, unknown>);
-
-  const [{ data: reviewRows }, { data: relatedRows }] = await Promise.all([
-    supabase
-      .from("product_reviews")
-      .select("*")
-      .eq("product_id", product.id)
-      .order("created_at", { ascending: false }),
-    product.category_id
-      ? supabase
-          .from("products")
-          .select("*, category:categories(*)")
-          .eq("category_id", product.category_id)
-          .eq("is_active", true)
-          .neq("id", product.id)
-          .limit(4)
-      : Promise.resolve({ data: [] }),
-  ]);
-
-  return {
-    product,
-    reviews: (reviewRows as ProductReview[]) ?? [],
-    relatedProducts: (relatedRows ?? []).map((r) =>
-      normalizeProduct(r as Record<string, unknown>)
-    ),
-  };
-}
+);

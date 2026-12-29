@@ -13,19 +13,40 @@ export {
 
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() || "";
 
-export function GoogleIntegrations() {
+export function GoogleIntegrations({
+  adsenseClientId,
+}: {
+  adsenseClientId?: string;
+}) {
   const hasAds = isActiveGoogleTagId(GOOGLE_ADS_ID, "AW-");
+  const hasAdsense = Boolean(
+    adsenseClientId &&
+      adsenseClientId.startsWith("ca-pub-") &&
+      !adsenseClientId.includes("XXXX")
+  );
 
-  if (!hasAds) {
+  if (!hasAds && !hasAdsense) {
     return null;
   }
 
   return (
-    <Script id="shopvanta-gtag-ads" strategy="afterInteractive">
-      {`window.dataLayer = window.dataLayer || [];
+    <>
+      {hasAds && (
+        <Script id="shopvanta-gtag-ads" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 window.gtag = window.gtag || gtag;
 gtag('config', ${JSON.stringify(GOOGLE_ADS_ID)});`}
-    </Script>
+        </Script>
+      )}
+      {hasAdsense && (
+        <Script
+          id="shopvanta-adsense"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsenseClientId!)}`}
+          strategy="lazyOnload"
+          crossOrigin="anonymous"
+        />
+      )}
+    </>
   );
 }

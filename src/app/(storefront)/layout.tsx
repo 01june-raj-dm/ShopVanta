@@ -9,10 +9,18 @@ export default async function StorefrontLayout({
   children: React.ReactNode;
 }) {
   const categories = await getCategories();
+  const headerCategories = categories.map(
+    ({ id, name, slug, product_count }) => ({
+      id,
+      name,
+      slug,
+      product_count,
+    })
+  );
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Header categories={categories} />
+      <Header categories={headerCategories} />
       <main className="flex-1">{children}</main>
       <Footer categories={categories} />
       <WhatsAppFloatingButton />

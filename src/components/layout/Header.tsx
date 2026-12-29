@@ -29,8 +29,13 @@ import { useCart } from "@/context/CartContext";
 import { formatPrice, getEffectivePrice } from "@/lib/pricing";
 import type { Category, Product } from "@/types/database";
 
+export type HeaderCategory = Pick<
+  Category,
+  "id" | "name" | "slug" | "product_count"
+>;
+
 interface HeaderProps {
-  categories: Category[];
+  categories: HeaderCategory[];
   userEmail?: string | null;
   userName?: string | null;
   isAdmin?: boolean;

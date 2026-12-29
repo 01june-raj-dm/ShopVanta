@@ -21,7 +21,7 @@ import {
 } from "@/components/brand/SocialIcons";
 import { CategoryCard } from "@/components/storefront/CategoryCard";
 import { ProductCard } from "@/components/storefront/ProductCard";
-import { NewsletterSection } from "@/components/storefront/NewsletterSection";
+import { LazyNewsletterSection } from "@/components/storefront/LazyNewsletterSection";
 import { selectHomepageSections } from "@/lib/home-sections";
 import type { Product } from "@/types/database";
 
@@ -160,9 +160,9 @@ export default async function HomePage() {
       {/* 1. HERO BANNER */}
       <section className="relative overflow-hidden bg-neutral-950 text-white">
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-orange-600/20 blur-3xl" />
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
-          <div className="lg:col-span-6 space-y-6 animate-fade-up">
-            <h1 className="pt-14 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-20">
+          <div className="lg:col-span-6 space-y-5">
+            <h1 className="pt-2 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:pt-6 lg:text-6xl">
               {SITE_NAME} Online Shopping:{" "}
               <span className="text-orange-500">{SITE_TAGLINE}</span>
             </h1>
@@ -453,7 +453,7 @@ export default async function HomePage() {
       </section>
 
       {/* 10. NEWSLETTER SUBSCRIPTION */}
-      <NewsletterSection />
+      <LazyNewsletterSection />
     </div>
   );
 }

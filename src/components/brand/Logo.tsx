@@ -32,7 +32,6 @@ export function Logo({
             width={232}
             height={200}
             sizes="80px"
-            loading={priority ? undefined : "eager"}
             priority={priority}
             className={`${heightClass} w-auto object-contain`}
           />
@@ -44,7 +43,6 @@ export function Logo({
           width={232}
           height={200}
           sizes="80px"
-          loading={priority ? undefined : "eager"}
           priority={priority}
           className={`${heightClass} w-auto object-contain transition-transform duration-300 group-hover:scale-105`}
         />

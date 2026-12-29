@@ -104,16 +104,17 @@ export default function RootLayout({
           src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`}
         />
         <script
-          async
-          src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`}
-        />
-        <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 window.gtag = gtag;
 gtag('js', new Date());
-gtag('config', ${JSON.stringify(ga4Id)});`,
+gtag('config', ${JSON.stringify(ga4Id)});
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer',${JSON.stringify(gtmId)});`,
           }}
         />
         <script
@@ -123,6 +124,14 @@ gtag('config', ${JSON.stringify(ga4Id)});`,
         />
       </head>
       <body className="min-h-screen bg-white text-neutral-950 antialiased selection:bg-orange-500 selection:text-white">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(gtmId)}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <JsonLd data={buildOrganizationJsonLd()} />
         <JsonLd data={buildLocalBusinessJsonLd()} />
         <JsonLd data={buildWebsiteJsonLd()} />

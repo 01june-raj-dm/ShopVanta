@@ -94,13 +94,13 @@ describe("Technical SEO & Structured Data Builders", () => {
     }
   });
 
-  it("returns GTM-TTHVKSBL by default and ignores placeholder GTM IDs", () => {
+  it("returns GTM-52MD5VFP by default and ignores placeholder GTM IDs", () => {
     const prevGtm = process.env.NEXT_PUBLIC_GTM_ID;
     try {
       delete process.env.NEXT_PUBLIC_GTM_ID;
-      expect(getGtmId()).toBe("GTM-TTHVKSBL");
+      expect(getGtmId()).toBe("GTM-52MD5VFP");
       process.env.NEXT_PUBLIC_GTM_ID = "GTM-XXXXXXX";
-      expect(getGtmId()).toBe("GTM-TTHVKSBL");
+      expect(getGtmId()).toBe("GTM-52MD5VFP");
       process.env.NEXT_PUBLIC_GTM_ID = "GTM-CUSTOM99";
       expect(getGtmId()).toBe("GTM-CUSTOM99");
     } finally {

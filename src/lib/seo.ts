@@ -10,7 +10,7 @@ import { getEffectivePrice } from "./pricing";
 export const SITE_NAME = "ShopVanta";
 export const SITE_TAGLINE = "Shop Smart. Live Better.";
 export const DEFAULT_GA4_ID = "G-WD612K9FMH";
-export const DEFAULT_GTM_ID = "GTM-TTHVKSBL";
+export const DEFAULT_GTM_ID = "GTM-52MD5VFP";
 export const DEFAULT_ADSENSE_CLIENT_ID = "ca-pub-7954370346223130";
 export const DEFAULT_GSC_VERIFICATION =
   "T3maSYCQXu3tJtyPQkRptPr8PH30p8rcYY4f0fWnN9M";

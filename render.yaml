@@ -32,7 +32,7 @@ services:
       - key: NEXT_PUBLIC_GA4_ID
         value: G-WD612K9FMH
       - key: NEXT_PUBLIC_GTM_ID
-        value: GTM-TTHVKSBL
+        value: GTM-52MD5VFP
       - key: NEXT_PUBLIC_ADSENSE_CLIENT_ID
         value: ca-pub-7954370346223130
       - key: NEXT_PUBLIC_GOOGLE_ADS_ID

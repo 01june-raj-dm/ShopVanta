@@ -9,7 +9,6 @@ declare global {
   }
 }
 
-const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID?.trim() || "";
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() || "";
 const GOOGLE_ADS_CONVERSION_LABEL =
   process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL?.trim() || "";
@@ -139,27 +138,18 @@ export function trackPurchase(params: {
 }
 
 export function GoogleIntegrations() {
-  const hasGa4 = isActiveId(GA4_ID, "G-");
   const hasAds = isActiveId(GOOGLE_ADS_ID, "AW-");
-  const primaryGtagId = hasGa4 ? GA4_ID : hasAds ? GOOGLE_ADS_ID : "";
 
-  if (!primaryGtagId) {
+  if (!hasAds) {
     return null;
   }
 
   return (
-    <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${primaryGtagId}`}
-        strategy="afterInteractive"
-      />
-      <Script id="shopvanta-gtag-config" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
+    <Script id="shopvanta-gtag-ads" strategy="afterInteractive">
+      {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 window.gtag = window.gtag || gtag;
-${hasGa4 ? `gtag('config', '${GA4_ID}', { send_page_view: true });` : ""}
-${hasAds ? `gtag('config', '${GOOGLE_ADS_ID}');` : ""}`}
-      </Script>
-    </>
+gtag('config', ${JSON.stringify(GOOGLE_ADS_ID)});`}
+    </Script>
   );
 }

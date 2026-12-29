@@ -9,6 +9,7 @@ import {
   buildProductJsonLd,
   buildWebsiteJsonLd,
   getAdsenseClientId,
+  getGa4Id,
   getGscVerification,
   getGtmId,
   getSiteUrl,
@@ -75,6 +76,21 @@ describe("Technical SEO & Structured Data Builders", () => {
       else process.env.NEXT_PUBLIC_SITE_URL = prevSite;
       if (prevRender === undefined) delete process.env.RENDER_EXTERNAL_URL;
       else process.env.RENDER_EXTERNAL_URL = prevRender;
+    }
+  });
+
+  it("returns G-WD612K9FMH by default and ignores placeholder GA4 IDs", () => {
+    const prevGa4 = process.env.NEXT_PUBLIC_GA4_ID;
+    try {
+      delete process.env.NEXT_PUBLIC_GA4_ID;
+      expect(getGa4Id()).toBe("G-WD612K9FMH");
+      process.env.NEXT_PUBLIC_GA4_ID = "G-XXXXXXXXXX";
+      expect(getGa4Id()).toBe("G-WD612K9FMH");
+      process.env.NEXT_PUBLIC_GA4_ID = "G-CUSTOM1234";
+      expect(getGa4Id()).toBe("G-CUSTOM1234");
+    } finally {
+      if (prevGa4 === undefined) delete process.env.NEXT_PUBLIC_GA4_ID;
+      else process.env.NEXT_PUBLIC_GA4_ID = prevGa4;
     }
   });
 

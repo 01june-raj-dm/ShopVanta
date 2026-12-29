@@ -30,7 +30,7 @@ services:
       - key: RAZORPAY_WEBHOOK_SECRET
         sync: false
       - key: NEXT_PUBLIC_GA4_ID
-        sync: false
+        value: G-WD612K9FMH
       - key: NEXT_PUBLIC_GTM_ID
         value: GTM-TTHVKSBL
       - key: NEXT_PUBLIC_ADSENSE_CLIENT_ID

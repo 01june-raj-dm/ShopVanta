@@ -13,6 +13,7 @@ import {
   buildOrganizationJsonLd,
   buildWebsiteJsonLd,
   getAdsenseClientId,
+  getGa4Id,
   getGscVerification,
   getGtmId,
   getSiteUrl,
@@ -82,6 +83,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const ga4Id = getGa4Id();
   const gtmId = getGtmId();
   const adsenseClientId = getAdsenseClientId();
 
@@ -99,14 +101,19 @@ export default function RootLayout({
         />
         <script
           async
-          src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+          src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`}
+        />
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`}
         />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 window.gtag = gtag;
-gtag('js', new Date());`,
+gtag('js', new Date());
+gtag('config', ${JSON.stringify(ga4Id)});`,
           }}
         />
         <script

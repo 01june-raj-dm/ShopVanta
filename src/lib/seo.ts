@@ -9,6 +9,7 @@ import { getEffectivePrice } from "./pricing";
 
 export const SITE_NAME = "ShopVanta";
 export const SITE_TAGLINE = "Shop Smart. Live Better.";
+export const DEFAULT_GA4_ID = "G-WD612K9FMH";
 export const DEFAULT_GTM_ID = "GTM-TTHVKSBL";
 export const DEFAULT_ADSENSE_CLIENT_ID = "ca-pub-7954370346223130";
 export const DEFAULT_GSC_VERIFICATION =
@@ -18,6 +19,10 @@ function resolvePublicId(envValue: string | undefined, fallback: string): string
   const val = envValue?.trim() || "";
   if (!val || val.includes("XXXX")) return fallback;
   return val;
+}
+
+export function getGa4Id(): string {
+  return resolvePublicId(process.env.NEXT_PUBLIC_GA4_ID, DEFAULT_GA4_ID);
 }
 
 export function getGtmId(): string {

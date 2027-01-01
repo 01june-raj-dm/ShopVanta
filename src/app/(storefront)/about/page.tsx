@@ -9,12 +9,12 @@ import {
   Target,
   Truck,
 } from "lucide-react";
-import { buildMetadata, SITE_TAGLINE } from "@/lib/seo";
+import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: `About Our Story — ${SITE_TAGLINE}`,
+  title: `About Our Story — Company Mission & Values`,
   description:
-    "Discover the ShopVanta story, our mission and vision, core brand values, and commitment to 100% customer satisfaction across India.",
+    "Learn about ShopVanta, our story in Junagadh, Gujarat, our quality curation standards, transparent pricing, and customer-first values across India.",
   path: "/about",
 });
 
@@ -78,33 +78,32 @@ export default function AboutPage() {
             <p className="text-base leading-relaxed text-neutral-600">
               Modern shoppers are overwhelmed by cluttered marketplaces filled
               with unverified listings. We founded ShopVanta in Junagadh, Gujarat with a
-              simple thesis: build one streamlined store where every single
-              product—from a ₹899 ceramide barrier cream to flagship ANC studio
-              headphones—is carefully vetted for craftsmanship, fair value, and
-              everyday utility.
+              simple thesis: build one streamlined store where every product across
+              apparel, electronics, personal care, and home living is carefully vetted
+              for craftsmanship, fair value, and everyday utility.
             </p>
             <p className="text-base leading-relaxed text-neutral-600">
-              Today, ShopVanta serves thousands of households across India with
-              real-time inventory accuracy, fast dispatch, and effortless digital
-              and Cash on Delivery checkout.
+              Today, ShopVanta serves shoppers across India with live inventory
+              visibility, Pan-India dispatch, and secure Razorpay and Cash on
+              Delivery checkout.
             </p>
           </div>
 
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             <div className="rounded-3xl bg-neutral-950 p-7 text-white">
-              <p className="font-display text-4xl font-extrabold text-orange-500">
-                99.2%
+              <p className="font-display text-3xl font-extrabold text-orange-500">
+                Pan-India
               </p>
               <p className="mt-2 text-sm text-neutral-300">
-                On-time dispatch across all 8 curated departments
+                Tracked doorstep delivery across our curated departments
               </p>
             </div>
             <div className="rounded-3xl border border-neutral-200 bg-neutral-50 p-7">
-              <p className="font-display text-4xl font-extrabold text-neutral-950">
-                4.8★
+              <p className="font-display text-3xl font-extrabold text-neutral-950">
+                Vetted
               </p>
               <p className="mt-2 text-sm text-neutral-600">
-                Average verified buyer satisfaction rating
+                Quality-checked essentials with transparent pricing
               </p>
             </div>
             <div className="rounded-3xl border border-neutral-200 bg-neutral-50 p-7">
@@ -190,19 +189,27 @@ export default function AboutPage() {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 text-sm font-bold text-emerald-700">
               <CheckCircle2 className="h-5 w-5" />
-              100% Customer Satisfaction Pledge
+              Quality-Checked &amp; Transparent Shopping
             </div>
             <h3 className="font-display text-2xl font-extrabold text-neutral-950">
-              Ready to experience smarter everyday shopping?
+              Ready to explore our curated collections?
             </h3>
           </div>
-          <Link
-            href="/shop"
-            className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-orange-600 px-7 text-sm font-bold text-white hover:bg-orange-700 transition-colors"
-          >
-            Explore ShopVanta
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/categories"
+              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border border-neutral-300 bg-white px-6 text-sm font-bold text-neutral-950 hover:border-orange-500 hover:text-orange-600 transition-colors"
+            >
+              Browse Categories
+            </Link>
+            <Link
+              href="/shop"
+              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-orange-600 px-7 text-sm font-bold text-white hover:bg-orange-700 transition-colors"
+            >
+              Shop All Products
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>

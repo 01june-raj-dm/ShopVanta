@@ -15,6 +15,7 @@ import {
   getSiteUrl,
 } from "@/lib/seo";
 import { FALLBACK_BLOG_POSTS, FALLBACK_CATEGORIES, FALLBACK_PRODUCTS } from "@/lib/seed-fallback";
+import { getCategorySeoGuide } from "@/lib/category-guides";
 
 describe("Technical SEO & Structured Data Builders", () => {
   it("generates Organization and WebSite JSON-LD schemas", () => {
@@ -172,5 +173,37 @@ describe("SEO title formatting", () => {
     const store = buildLocalBusinessJsonLd();
     expect(JSON.stringify(org)).not.toContain("@gmail.com");
     expect(JSON.stringify(store)).not.toContain("@gmail.com");
+  });
+
+  it("ensures all fallback products have descriptive meta descriptions and omits unverified demo ratings from Product JSON-LD", () => {
+    for (const product of FALLBACK_PRODUCTS) {
+      expect(product.meta_description).toBeTruthy();
+      expect(product.meta_description!.length).toBeGreaterThanOrEqual(110);
+      expect(product.meta_description!.length).toBeLessThanOrEqual(165);
+    }
+
+    const demoSchema = buildProductJsonLd(
+      FALLBACK_PRODUCTS[0],
+      FALLBACK_CATEGORIES[0],
+      { verifiedReviewCount: 0 }
+    );
+    expect(demoSchema.aggregateRating).toBeUndefined();
+
+    const verifiedSchema = buildProductJsonLd(
+      FALLBACK_PRODUCTS[0],
+      FALLBACK_CATEGORIES[0],
+      { verifiedReviewCount: 2 }
+    );
+    expect(verifiedSchema.aggregateRating).toBeDefined();
+  });
+
+  it("provides SEO buying guides and contextual links for all 8 categories", () => {
+    for (const category of FALLBACK_CATEGORIES) {
+      const guide = getCategorySeoGuide(category.slug);
+      expect(guide).not.toBeNull();
+      expect(guide!.metaDescription.length).toBeGreaterThanOrEqual(120);
+      expect(guide!.buyingTips.length).toBeGreaterThanOrEqual(3);
+      expect(guide!.relatedBlog.slug).toBeTruthy();
+    }
   });
 });

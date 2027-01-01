@@ -235,7 +235,8 @@ export function buildBreadcrumbJsonLd(
 
 export function buildProductJsonLd(
   product: Product,
-  category?: Category | null
+  category?: Category | null,
+  options?: { verifiedReviewCount?: number }
 ) {
   const price = getEffectivePrice(product.regular_price, product.discount_price);
   const images = (product.images || []).map((img) =>
@@ -267,11 +268,19 @@ export function buildProductJsonLd(
     },
   };
 
-  if (product.rating_count > 0 && product.rating_avg > 0) {
+  const hasVerifiedReviews =
+    options?.verifiedReviewCount !== undefined
+      ? options.verifiedReviewCount > 0
+      : product.rating_count > 0;
+
+  if (hasVerifiedReviews && product.rating_count > 0 && product.rating_avg > 0) {
     schema.aggregateRating = {
       "@type": "AggregateRating",
       ratingValue: Number(product.rating_avg).toFixed(1),
-      reviewCount: product.rating_count,
+      reviewCount:
+        options?.verifiedReviewCount !== undefined
+          ? options.verifiedReviewCount
+          : product.rating_count,
     };
   }
 

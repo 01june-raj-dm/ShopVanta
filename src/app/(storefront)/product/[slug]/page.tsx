@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { getProductBySlug } from "@/lib/db/catalog";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   buildBreadcrumbJsonLd,
   buildMetadata,
@@ -31,10 +32,16 @@ export async function generateMetadata({
   }
 
   const title = product.meta_title || product.name;
+  const rawDescription =
+    product.meta_description || product.short_description || product.description;
+  const description =
+    rawDescription.length >= 110
+      ? rawDescription
+      : `${product.name}${product.category ? ` in ${product.category.name}` : ""} at ShopVanta. ${rawDescription} Fast Pan-India delivery & secure checkout.`;
 
   return buildMetadata({
     title,
-    description: product.meta_description || product.short_description,
+    description,
     path: `/product/${product.slug}`,
     image: product.images[0],
     absoluteTitle: title.toLowerCase().includes("shopvanta"),
@@ -68,7 +75,11 @@ export default async function ProductPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-16">
-      <JsonLd data={buildProductJsonLd(product, product.category)} />
+      <JsonLd
+        data={buildProductJsonLd(product, product.category, {
+          verifiedReviewCount: isSupabaseConfigured() ? reviews.length : 0,
+        })}
+      />
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbItems)} />
 
       {/* Breadcrumbs */}

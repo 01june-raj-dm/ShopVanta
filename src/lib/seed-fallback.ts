@@ -111,7 +111,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_count: 3,
     meta_title: "VantaApex Tailored Merino Overshirt | ShopVanta",
     meta_description:
-      "Shop the VantaApex Tailored Merino Overshirt in breathable brushed cotton-merino blend.",
+      "Shop the VantaApex Tailored Merino Overshirt at ShopVanta. Breathable brushed merino-cotton blend with concealed placket, twin pockets & Pan-India delivery.",
     created_at: NOW,
   },
   {
@@ -136,7 +136,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.7,
     rating_count: 3,
     meta_title: "Obsidian Selvedge Stretch Chinos | ShopVanta",
-    meta_description: "Tailored 4-way stretch men's chinos for smart everyday wear.",
+    meta_description:
+      "Buy Obsidian Selvedge Stretch Chinos at ShopVanta. Tailored 280gsm twill men's chinos with 4-way comfort stretch and hidden zip security pocket for daily wear.",
     created_at: NOW,
   },
   {
@@ -161,7 +162,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.9,
     rating_count: 3,
     meta_title: "Sienna Belted Linen Midi Dress | ShopVanta",
-    meta_description: "Breathable European flax linen midi dress with sculpted waist belt.",
+    meta_description:
+      "Shop Sienna Belted Linen Midi Dress at ShopVanta. Crafted from breathable pre-washed European flax linen with deep side pockets and adjustable waist tie.",
     created_at: NOW,
   },
   {
@@ -186,7 +188,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.8,
     rating_count: 3,
     meta_title: "Atelier Double-Breasted Wool Blazer | ShopVanta",
-    meta_description: "Structured women's double-breasted blazer for work and evening styling.",
+    meta_description:
+      "Explore Atelier Double-Breasted Wool Blazer at ShopVanta. Structured wrinkle-resistant women's blazer with satin lining and peak lapels for work or evening.",
     created_at: NOW,
   },
   {
@@ -213,9 +216,9 @@ export const FALLBACK_PRODUCTS: Product[] = [
     is_active: true,
     rating_avg: 4.9,
     rating_count: 3,
-    meta_title: "VantaSound ANC Studio Headphones | ShopVanta",
+    meta_title: "VantaSound ANC Studio Headphones & Wireless Headset | ShopVanta",
     meta_description:
-      "Wireless hybrid ANC studio headphones with 50-hour battery and lossless USB-C audio.",
+      "Shop VantaSound ANC Studio Headphones at ShopVanta. Wireless hybrid 45dB noise cancelling headset with 40mm drivers, 50-hour battery & USB-C lossless audio.",
     created_at: NOW,
   },
   {
@@ -240,7 +243,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.7,
     rating_count: 3,
     meta_title: "PulseWatch AMOLED Smart Titanium | ShopVanta",
-    meta_description: "Titanium sapphire AMOLED smartwatch with GPS and 14-day battery.",
+    meta_description:
+      "Buy PulseWatch AMOLED Smart Titanium smartwatch at ShopVanta. 1.43-inch sapphire AMOLED display, dual-band GPS, 5ATM waterproofing, and 14-day battery.",
     created_at: NOW,
   },
   {
@@ -265,7 +269,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.8,
     rating_count: 3,
     meta_title: "VoltCore 100W GaN Fast Charger | ShopVanta",
-    meta_description: "Compact 100W 4-port GaN USB-C PD fast charger for laptops and phones.",
+    meta_description:
+      "Shop VoltCore 100W GaN Fast Charger at ShopVanta. Compact 4-port USB-C PD 3.0 and USB-A GaN III power adapter for laptops, tablets, and smartphones.",
     created_at: NOW,
   },
   {
@@ -290,7 +295,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.8,
     rating_count: 3,
     meta_title: "LumiGlow Vitamin C 15% + Ferulic Serum | ShopVanta",
-    meta_description: "Dermatologist-tested Vitamin C brightening serum for daily skincare.",
+    meta_description:
+      "Shop LumiGlow Vitamin C 15% + Ferulic Acid Serum at ShopVanta. Stabilized daily brightening skincare serum in amber glass for radiant, even-toned skin.",
     created_at: NOW,
   },
   {
@@ -315,7 +321,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.7,
     rating_count: 3,
     meta_title: "PureBotanics Ceramide Barrier Cream | ShopVanta",
-    meta_description: "Deep-hydration fragrance-free ceramide moisturizer for all skin types.",
+    meta_description:
+      "Buy PureBotanics Ceramide Barrier Cream at ShopVanta. Fragrance-free daily moisturizer with 5 bio-identical ceramides, squalane, and niacinamide for dry skin.",
     created_at: NOW,
   },
   {
@@ -340,7 +347,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.8,
     rating_count: 3,
     meta_title: "NordicArc Matte Desk & Reading Lamp | ShopVanta",
-    meta_description: "Architectural dimmable LED desk lamp with CRI 95+ eye-comfort lighting.",
+    meta_description:
+      "Shop NordicArc Matte Desk & Reading Lamp at ShopVanta. Milled aluminum architectural LED lamp with stepless dimming and CRI 95+ eye-comfort illumination.",
     created_at: NOW,
   },
   {
@@ -365,7 +373,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.9,
     rating_count: 3,
     meta_title: "Kanso Stoneware 12-Piece Dinner Set | ShopVanta",
-    meta_description: "Kiln-fired matte stoneware 12-piece dinnerware collection.",
+    meta_description:
+      "Explore Kanso Stoneware 12-Piece Dinner Set at ShopVanta. Kiln-fired lead-free matte ceramic dinnerware safe for dishwasher, microwave, and oven use.",
     created_at: NOW,
   },
   {
@@ -390,7 +399,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.8,
     rating_count: 3,
     meta_title: "AeroStride Carbon Cloud Runners | ShopVanta",
-    meta_description: "Lightweight cushioned running sneakers with breathable knit upper.",
+    meta_description:
+      "Shop AeroStride Carbon Cloud Runners at ShopVanta. Lightweight running & training sneakers with breathable knit upper, dual-density foam & carbon rubber grip.",
     created_at: NOW,
   },
   {
@@ -415,7 +425,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.7,
     rating_count: 3,
     meta_title: "Verona Handcrafted Leather Loafers | ShopVanta",
-    meta_description: "Classic handcrafted full-grain leather penny loafers.",
+    meta_description:
+      "Buy Verona Handcrafted Leather Loafers at ShopVanta. Full-grain Blake-stitched penny loafers with cushioned orthotic insole for office and weekend wear.",
     created_at: NOW,
   },
   {
@@ -443,7 +454,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.9,
     rating_count: 3,
     meta_title: "NomadPro 24L Weatherproof Laptop Pack | ShopVanta",
-    meta_description: "Weatherproof 24L commuter & travel laptop backpack.",
+    meta_description:
+      "Shop NomadPro 24L Weatherproof Laptop Backpack at ShopVanta. Ballistic nylon commuter pack with 16-inch suspended sleeve, waterproof zippers & travel strap.",
     created_at: NOW,
   },
   {
@@ -471,7 +483,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.8,
     rating_count: 3,
     meta_title: "Helios Polarized Acetate Sunglasses | ShopVanta",
-    meta_description: "UV400 polarized sunglasses crafted from hand-polished bio-acetate.",
+    meta_description:
+      "Shop Helios Polarized Acetate Sunglasses at ShopVanta. Anti-glare UV400 Japanese TAC polarized lenses in hand-polished Italian bio-acetate frames with case.",
     created_at: NOW,
   },
   {
@@ -496,7 +509,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.9,
     rating_count: 3,
     meta_title: "LittleExplorer Organic Knit Pullover Set | ShopVanta",
-    meta_description: "Organic cotton knit 2-piece kids outfit.",
+    meta_description:
+      "Shop LittleExplorer Organic Knit Pullover Set at ShopVanta. Soft 100% GOTS organic cotton 2-piece kids outfit gentle on sensitive skin and machine washable.",
     created_at: NOW,
   },
   {
@@ -521,7 +535,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     rating_avg: 4.7,
     rating_count: 3,
     meta_title: "JuniorDash Canvas Cloud Sneakers | ShopVanta",
-    meta_description: "Lightweight breathable canvas sneakers for kids.",
+    meta_description:
+      "Buy JuniorDash Canvas Cloud Sneakers at ShopVanta. Easy-on lightweight kids canvas shoes with wide toe box, breathable upper & flexible non-marking sole.",
     created_at: NOW,
   },
 ];

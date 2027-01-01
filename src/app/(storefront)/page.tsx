@@ -66,7 +66,7 @@ const HOME_FAQS = [
   {
     question: "How fast does ShopVanta ship orders across India?",
     answer:
-      "ShopVanta dispatches 99.2% of in-stock orders within 24 hours from our fulfillment network. Express Pan-India delivery takes 2–5 business days, and shipping is free on all orders above ₹999.",
+      "ShopVanta dispatches in-stock orders promptly from our fulfillment network. Express Pan-India delivery takes 2–5 business days, and shipping is free on all orders above ₹999.",
   },
   {
     question: "What payment methods are accepted on ShopVanta?",
@@ -357,7 +357,92 @@ export default async function HomePage() {
         bgClass="bg-neutral-50 border-y border-neutral-200"
       />
 
-      {/* 8. CUSTOMER TESTIMONIALS */}
+      {/* 8. EDITORIAL GUIDES & INTERNAL LINKS */}
+      <section className="border-t border-neutral-200 bg-white py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+                ShopVanta Journal
+              </span>
+              <h2 className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-neutral-950 sm:text-3xl">
+                Buying Guides &amp; Smart Living Tips
+              </h2>
+            </div>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-neutral-950 hover:text-orange-600 transition-colors"
+            >
+              Read All Guides
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <Link
+              href="/blog/anc-headphones-vs-earbuds-buying-guide"
+              className="group rounded-2xl border border-neutral-200 bg-neutral-50 p-5 hover:border-orange-500 transition-colors"
+            >
+              <span className="text-[11px] font-bold uppercase tracking-wider text-orange-600">
+                Electronics &amp; Audio
+              </span>
+              <h3 className="mt-1.5 font-display text-base font-bold text-neutral-950 group-hover:text-orange-600">
+                ANC Headphones vs Earbuds Buying Guide
+              </h3>
+              <p className="mt-2 text-xs text-neutral-600">
+                Compare active noise cancellation, driver size, and USB-C audio before choosing your next headset.
+              </p>
+            </Link>
+
+            <Link
+              href="/blog/build-versatile-capsule-wardrobe-work-weekends"
+              className="group rounded-2xl border border-neutral-200 bg-neutral-50 p-5 hover:border-orange-500 transition-colors"
+            >
+              <span className="text-[11px] font-bold uppercase tracking-wider text-orange-600">
+                Fashion Essentials
+              </span>
+              <h3 className="mt-1.5 font-display text-base font-bold text-neutral-950 group-hover:text-orange-600">
+                Build a Versatile Capsule Wardrobe
+              </h3>
+              <p className="mt-2 text-xs text-neutral-600">
+                Pair merino overshirts, stretch chinos, and European flax linen dresses for work and weekends.
+              </p>
+            </Link>
+
+            <Link
+              href="/blog/smart-skincare-layering-morning-evening-routine"
+              className="group rounded-2xl border border-neutral-200 bg-neutral-50 p-5 hover:border-orange-500 transition-colors"
+            >
+              <span className="text-[11px] font-bold uppercase tracking-wider text-orange-600">
+                Beauty &amp; Skincare
+              </span>
+              <h3 className="mt-1.5 font-display text-base font-bold text-neutral-950 group-hover:text-orange-600">
+                Morning vs Evening Skincare Layering
+              </h3>
+              <p className="mt-2 text-xs text-neutral-600">
+                Learn how to pair stabilized Vitamin C serum with bio-identical ceramide barrier cream.
+              </p>
+            </Link>
+
+            <Link
+              href="/blog/minimalist-home-living-upgrades-transform-room"
+              className="group rounded-2xl border border-neutral-200 bg-neutral-50 p-5 hover:border-orange-500 transition-colors"
+            >
+              <span className="text-[11px] font-bold uppercase tracking-wider text-orange-600">
+                Home &amp; Living
+              </span>
+              <h3 className="mt-1.5 font-display text-base font-bold text-neutral-950 group-hover:text-orange-600">
+                5 Minimalist Home &amp; Living Upgrades
+              </h3>
+              <p className="mt-2 text-xs text-neutral-600">
+                Explore CRI 95+ architectural lighting and kiln-fired stoneware for calm everyday spaces.
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. CUSTOMER TESTIMONIALS */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">

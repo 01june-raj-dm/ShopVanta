@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { getCategoryBySlug, getProducts } from "@/lib/db/catalog";
+import { getCategorySeoGuide } from "@/lib/category-guides";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CatalogFilters } from "@/components/storefront/CatalogFilters";
@@ -12,10 +13,12 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const [{ slug }, sp] = await Promise.all([params, searchParams]);
   const category = await getCategoryBySlug(slug);
   if (!category) {
     return buildMetadata({
@@ -26,11 +29,22 @@ export async function generateMetadata({
     });
   }
 
+  const hasFilterParams = Boolean(
+    sp.q ||
+      sp.minPrice ||
+      sp.maxPrice ||
+      sp.onSale === "true" ||
+      sp.inStock === "true" ||
+      (typeof sp.sort === "string" && sp.sort !== "featured")
+  );
+  const guide = getCategorySeoGuide(category.slug);
+
   return buildMetadata({
-    title: `${category.name} — Shop Online`,
-    description: category.description,
+    title: guide?.metaTitle || `${category.name} — Shop Online`,
+    description: guide?.metaDescription || category.description,
     path: `/category/${category.slug}`,
     image: category.image_url,
+    noIndex: hasFilterParams,
   });
 }
 
@@ -68,6 +82,8 @@ export default async function CategoryDetailPage({
     inStock,
     sort,
   });
+
+  const guide = getCategorySeoGuide(category.slug);
 
   const breadcrumbData = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
@@ -144,6 +160,59 @@ export default async function CategoryDetailPage({
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
+      )}
+
+      {guide && (
+        <section className="rounded-3xl border border-neutral-200 bg-neutral-50 p-6 sm:p-10 space-y-6">
+          <div className="max-w-3xl space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+              {category.name} Buying Guide
+            </span>
+            <h2 className="font-display text-2xl font-extrabold text-neutral-950">
+              {guide.guideHeading}
+            </h2>
+            <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">
+              {guide.guideIntro}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {guide.buyingTips.map((tip) => (
+              <div
+                key={tip.title}
+                className="rounded-2xl border border-neutral-200 bg-white p-5 space-y-1.5"
+              >
+                <h3 className="font-display text-sm font-bold text-neutral-950">
+                  {tip.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-neutral-600">
+                  {tip.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200 pt-5 text-xs sm:text-sm">
+            <Link
+              href={`/blog/${guide.relatedBlog.slug}`}
+              className="font-bold text-orange-600 hover:underline"
+            >
+              Read Guide: {guide.relatedBlog.title}
+            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-neutral-500">Related Departments:</span>
+              {guide.relatedCategories.map((relCat) => (
+                <Link
+                  key={relCat.slug}
+                  href={`/category/${relCat.slug}`}
+                  className="rounded-full border border-neutral-300 bg-white px-3.5 py-1 text-xs font-semibold text-neutral-900 hover:border-orange-500 hover:text-orange-600 transition-colors"
+                >
+                  {relCat.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       )}
     </div>
   );

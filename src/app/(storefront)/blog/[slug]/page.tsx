@@ -43,6 +43,44 @@ export async function generateMetadata({
   });
 }
 
+function getBlogDepartmentLink(category: string): {
+  href: string;
+  label: string;
+  description: string;
+} {
+  const normalized = category.toLowerCase();
+  if (normalized.includes("tech") || normalized.includes("audio")) {
+    return {
+      href: "/category/electronics",
+      label: "Explore Electronics & ANC Headphones",
+      description:
+        "Browse wireless ANC studio headphones, AMOLED smartwatches, and 100W GaN chargers curated by ShopVanta.",
+    };
+  }
+  if (normalized.includes("home")) {
+    return {
+      href: "/category/home-living",
+      label: "Explore Home & Living Collection",
+      description:
+        "Shop architectural CRI 95+ LED desk lamps and kiln-fired stoneware dinner sets at ShopVanta.",
+    };
+  }
+  if (normalized.includes("beauty") || normalized.includes("skin")) {
+    return {
+      href: "/category/beauty-personal-care",
+      label: "Explore Beauty & Personal Care",
+      description:
+        "Discover stabilized Vitamin C serums and fragrance-free 5-ceramide barrier creams at ShopVanta.",
+    };
+  }
+  return {
+    href: "/category/mens-fashion",
+    label: "Explore Fashion Essentials",
+    description:
+      "Browse tailored overshirts, stretch chinos, and European flax linen dresses across ShopVanta.",
+  };
+}
+
 function renderContentBlocks(content: string) {
   return content.split(/\n{2,}/).map((block, index) => {
     const trimmed = block.trim();
@@ -154,6 +192,37 @@ export default async function BlogDetailPage({
       )}
 
       <div className="max-w-none">{renderContentBlocks(post.content)}</div>
+
+      {(() => {
+        const dept = getBlogDepartmentLink(post.category);
+        return (
+          <section className="rounded-3xl border border-neutral-200 bg-neutral-50 p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+                Shop Featured Department
+              </span>
+              <h2 className="font-display text-xl font-extrabold text-neutral-950">
+                {dept.label}
+              </h2>
+              <p className="text-sm text-neutral-600">{dept.description}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                href={dept.href}
+                className="inline-flex h-11 items-center rounded-full bg-orange-600 px-6 text-xs font-bold text-white hover:bg-orange-700 transition-colors"
+              >
+                {dept.label}
+              </Link>
+              <Link
+                href="/shop"
+                className="inline-flex h-11 items-center rounded-full border border-neutral-300 bg-white px-5 text-xs font-bold text-neutral-950 hover:border-orange-500 transition-colors"
+              >
+                Shop All
+              </Link>
+            </div>
+          </section>
+        );
+      })()}
 
       {relatedPosts.length > 0 && (
         <section className="border-t border-neutral-200 pt-12 space-y-6">

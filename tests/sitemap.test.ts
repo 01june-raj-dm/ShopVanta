@@ -160,6 +160,16 @@ describe("XML sitemap generation", () => {
         "User-agent: *",
         "Allow: /",
         "",
+        "Disallow: /admin",
+        "Disallow: /admin.html",
+        "Disallow: /cart",
+        "Disallow: /cart.html",
+        "Disallow: /checkout",
+        "Disallow: /checkout.html",
+        "Disallow: /*?*search=",
+        "Disallow: /*?*sort=",
+        "Disallow: /*?*filter=",
+        "",
         "Sitemap: https://shopvanta.onrender.com/sitemap.xml",
       ].join("\n")
     );
